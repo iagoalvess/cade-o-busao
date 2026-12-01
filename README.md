@@ -51,7 +51,7 @@ docs/       validação dos dados, decisões e imagens do README
 
 ## Como desenvolver
 
-Requer Node 22.18 ou mais novo. Situação atual, pendências e manutenção: [`docs/status-e-proximos-passos.md`](docs/status-e-proximos-passos.md).
+Requer Node 22.18 ou mais novo.
 
 ```sh
 npm install                 # instala os três pacotes (npm workspaces)

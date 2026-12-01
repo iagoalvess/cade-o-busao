@@ -168,7 +168,7 @@ O D30 nunca fica pior que o perfil e melhora sozinho. A regra ATUAL piora justam
 
 ### Margem de segurança e assimetria (4.2)
 
-> **Saiu em 01/12/2026:** a extensão não tem mais notificação do Chrome (decisão do usuário), então a margem × 0,85 do aviso também saiu do código e de `PARAMETROS_ETA`. O ícone e o popup continuam com o D30 sem margem. A análise abaixo fica como registro.
+> **Saiu em 01/12/2026:** a extensão não tem mais notificação do Chrome (decisão de produto), então a margem × 0,85 do aviso também saiu do código e de `PARAMETROS_ETA`. O ícone e o popup continuam com o D30 sem margem. A análise abaixo fica como registro.
 
 O D30 ainda prevê mais de 1 min tarde em 28% das previsões de 5–15 min. O erro relativo (erro ÷ tempo real, 5–20 min) tem p80 = **+0,15** e p90 = +0,25. Daí a margem: **o aviso usa 85% da previsão**.
 

@@ -1,7 +1,7 @@
 # Fase 0 — validação dos dados
 
 **Data:** 01/12/2026 (coletas entre 11:27 e 11:35, horário de Brasília, terça-feira, dia útil)
-**Escopo:** fechar a checklist "Fase 0" do §5 do `PLANO.md` com evidência real, sem implementar nada.
+**Escopo:** fechar a checklist da Fase 0 (validar os dados da PBH antes de construir) com evidência real, sem implementar nada.
 
 ## Como foi feito
 

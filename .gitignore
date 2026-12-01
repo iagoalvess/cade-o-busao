@@ -33,3 +33,6 @@ marca/referencias/**/*.png
 marca/referencias/**/*.jpg
 marca/referencias/**/*.jpeg
 marca/referencias/**/*.webp
+
+# Bastidores do projeto (planos, rascunhos, explorações): só locais
+privado/

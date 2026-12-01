@@ -1,6 +1,6 @@
 import { LINKS, Pilula } from './base'
 
-// Só linhas convencionais (azul), conferidas no GTFS: o número precisa combinar com a pintura (marca/GOSTO.md).
+// Só linhas convencionais (azul), conferidas no GTFS: o número precisa combinar com a pintura (marca/manual.md).
 const LETREIRO = ['9202', '4103', '9105', '9202', '1502', '9202']
 
 const PONTOS = [

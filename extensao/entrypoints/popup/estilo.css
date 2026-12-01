@@ -9,7 +9,7 @@
   src: url('/fontes/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');
 }
 
-/* Paleta da marca (PLANO.md, seção 2). Os mesmos tokens estão em site/src/estilo.css. */
+/* Paleta da marca (marca/marca.json). Os mesmos tokens estão em site/src/estilo.css. */
 @theme {
   --color-fundo: #f5f1e8;
   --color-cartao: #fffdf8;

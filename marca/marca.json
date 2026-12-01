@@ -100,7 +100,7 @@
   },
   "mascote": {
     "nome": "Busão",
-    "base": "mascote/exploracao/v01-convencional.png",
+    "base": "mascote/base-convencional.png",
     "descricao": "Frente de um ônibus convencional de BH: corpo azul-escuro, faixa cinza em diagonal, para-brisa como testa, letreiro de LED âmbar com a linha 9202 e faróis como olhos.",
     "linha_no_letreiro": {
       "numero": "9202",
@@ -116,7 +116,7 @@
       "confuso": "mascote/confuso.png"
     },
     "fundo": "transparente",
-    "alternativa_guardada": "mascote/exploracao/v01-move.png"
+    "alternativa_guardada": "mascote/base-move.png"
   },
   "contraste": {
     "metodo": "Luminância relativa sRGB (WCAG); razão arredondada para duas casas decimais.",

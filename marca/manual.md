@@ -1,6 +1,6 @@
 # Manual do Uai, cadê o busão?
 
-Consolidado em **01/12/2026**, ao fim da exploração do mascote (`mascote/exploracao/`). Os tokens ficam em [marca.json](marca.json); o histórico de escolhas, em [GOSTO.md](GOSTO.md).
+Consolidado em **01/12/2026**. Os tokens ficam em [marca.json](marca.json); o mascote base, em `mascote/base-convencional.png`.
 
 ## Essência
 
