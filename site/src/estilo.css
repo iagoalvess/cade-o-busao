@@ -1,5 +1,14 @@
 @import 'tailwindcss';
 
+/* Plus Jakarta Sans variável (OFL), copiada de marca/fontes para public/fontes. */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/fontes/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');
+}
+
 /* Paleta da marca (PLANO.md, seção 2). Os mesmos tokens estão em extensao/entrypoints/popup/estilo.css. */
 @theme {
   --color-fundo: #f5f1e8;
@@ -10,4 +19,109 @@
   --color-linha: #d9d3c7;
   --color-acao: #ffb020;
   --color-cinza: #a7a59d;
+
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background: var(--color-fundo);
+    color: var(--color-texto);
+    font-weight: 500;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-texto);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* Sublinhado âmbar levemente torto, por trás da palavra em destaque. */
+.sublinhado {
+  position: relative;
+  z-index: 0;
+  white-space: nowrap;
+}
+
+.sublinhado::after {
+  content: '';
+  position: absolute;
+  inset-inline: -0.04em;
+  bottom: 0.02em;
+  height: 0.2em;
+  border-radius: 999px;
+  background: var(--color-acao);
+  transform: rotate(-1.5deg);
+  z-index: -1;
+}
+
+/* Contagem regressiva da demonstração: uma faixa de valores que sobe um degrau a cada 2 s. */
+.contador {
+  display: inline-block;
+  height: 1em;
+  line-height: 1;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.contador-faixa {
+  display: block;
+  animation: contar 10s steps(5, jump-end) infinite;
+}
+
+.contador-faixa > span {
+  display: block;
+  height: 1em;
+}
+
+@keyframes contar {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-5em);
+  }
+}
+
+/* O aviso "hora de sair" acende quando faltam 2 min ou menos. */
+.aviso-sair {
+  animation: acender 10s infinite;
+}
+
+@keyframes acender {
+  0%,
+  39% {
+    background-color: var(--color-fundo);
+    color: var(--color-texto);
+  }
+  40%,
+  100% {
+    background-color: var(--color-texto);
+    color: #ffe3a3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .contador-faixa,
+  .aviso-sair {
+    animation: none;
+  }
 }
