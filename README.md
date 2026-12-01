@@ -71,6 +71,7 @@ Para testar a build no navegador: `chrome://extensions` → Modo do desenvolvedo
 
 ## Dados e licenças
 
+- **Código:** [MIT](LICENSE). Pode usar, copiar e adaptar, mantendo o aviso de autoria.
 - **Dados:** Prefeitura de Belo Horizonte / SUMOB, Portal de Dados Abertos ([dados.pbh.gov.br](https://dados.pbh.gov.br)), conjuntos "GTFS" e "Tempo Real Ônibus - Coordenada atualizada", licença [Creative Commons Atribuição (CC-BY)](http://www.opendefinition.org/licenses/cc-by).
 - **Fonte:** Plus Jakarta Sans, sob a SIL Open Font License 1.1 (licença em [`marca/fontes/`](marca/fontes/Plus-Jakarta-Sans-LICENSE.txt)).
 - **Mascote, ícones e marca:** feitos para este projeto, em [`marca/`](marca/manual.md).

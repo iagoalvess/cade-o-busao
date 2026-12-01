@@ -1,5 +1,6 @@
 {
   "name": "cade-o-busao",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "engines": {
