@@ -1,7 +1,10 @@
 // O que a extensão guarda. Configuração no local (fica); o resto no session (some ao fechar o navegador).
 import { storage } from 'wxt/utils/storage'
+import { montarRecorte, type Recorte } from './dados'
 import type { MemoriaEta } from './eta'
 import type { EstadoDoManual, Situacao } from './regras'
+import type { DadosBH } from './tipos-dados'
+import { VERSAO_DADOS } from './versao-dados'
 
 export interface Configuracao {
   pontoId: string
@@ -55,3 +58,14 @@ export const totaisFeed = storage.defineItem<number[]>('session:totais-feed', { 
 export const ultimaConsulta = storage.defineItem<UltimaConsulta | null>('session:ultima-consulta', {
   fallback: null,
 })
+/** O pedaço do bh.json da linha escolhida (dados.ts, Recorte), gravado junto com a configuração. */
+export const recorte = storage.defineItem<Recorte | null>('local:recorte', { fallback: null })
+
+/** Salva a configuração e, no mesmo momento, o recorte dos dados que ela usa. */
+export async function salvarConfiguracao(
+  nova: Configuracao,
+  dados: DadosBH,
+  versao = VERSAO_DADOS,
+): Promise<void> {
+  await Promise.all([configuracao.setValue(nova), recorte.setValue(montarRecorte(dados, nova, versao))])
+}

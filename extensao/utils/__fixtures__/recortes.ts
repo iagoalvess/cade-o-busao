@@ -19,6 +19,7 @@ import { lerHorarioFeed } from '../horario'
 import type { Padrao } from '../tipos-dados'
 
 export interface Esperado {
+  ponto: string
   indicePonto: number
   distPonto: number
   chegadaFisica: string

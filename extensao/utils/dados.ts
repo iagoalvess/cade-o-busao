@@ -1,7 +1,7 @@
 // Dados fixos (bh.json): carregamento e buscas usadas na configuração.
 import { browser } from 'wxt/browser'
 import type { AlvoDoGrupo } from './eta'
-import { filtroDoPadrao } from './feed'
+import { filtroDoPadrao, type FiltroFeed } from './feed'
 import type { DadosBH, Linha, Padrao, Ponto } from './tipos-dados'
 
 export type ResultadoDados = { ok: true; dados: DadosBH } | { ok: false; detalhe: string }
@@ -122,4 +122,85 @@ export function montarAlvos(dados: DadosBH, pontoId: string, padraoIds: readonly
       filtro: filtroDoPadrao(padrao, dados.padroes),
     }))
     .filter((a) => a.indices.length > 0)
+}
+
+// ---------- Recorte: só o que o ciclo precisa da linha escolhida ----------
+
+/**
+ * O pedaço do bh.json que o service worker usa a cada ciclo, salvo em `local:recorte` junto com a
+ * configuração. Evita reler e processar o bh.json inteiro (2,9 MB) a cada 30 s.
+ */
+export interface Recorte {
+  /** identidade do bh.json de onde saiu (ver VERSAO_DADOS em versao-dados.ts) */
+  versao: string
+  pontoId: string
+  padraoIds: string[]
+  /** os padrões da configuração, completos, na ordem guardada */
+  padroes: Padrao[]
+  /** só o ponto escolhido: a conta usa as coordenadas dele (GPS do caso 1.2) */
+  pontos: Ponto[]
+  /** filtro do feed de cada padrão, calculado com todos os padrões (o sentido único da linha depende deles) */
+  filtros: Record<string, FiltroFeed>
+}
+
+export interface OrigemDoRecorte {
+  pontoId: string
+  padraoIds: readonly string[]
+}
+
+export function montarRecorte(dados: DadosBH, config: OrigemDoRecorte, versao: string): Recorte {
+  const padroes = padroesPorId(dados, config.padraoIds)
+  return {
+    versao,
+    pontoId: config.pontoId,
+    padraoIds: [...config.padraoIds],
+    padroes,
+    pontos: dados.pontos.filter((p) => p.id === config.pontoId),
+    filtros: Object.fromEntries(padroes.map((p) => [p.id, filtroDoPadrao(p, dados.padroes)])),
+  }
+}
+
+/** O recorte salvo serve para esta configuração e para o bh.json empacotado? */
+export function recorteServe(
+  recorte: Recorte | null,
+  config: OrigemDoRecorte,
+  versao: string,
+): recorte is Recorte {
+  return (
+    recorte !== null &&
+    recorte.versao === versao &&
+    recorte.pontoId === config.pontoId &&
+    recorte.padraoIds.length === config.padraoIds.length &&
+    recorte.padraoIds.every((id, i) => id === config.padraoIds[i])
+  )
+}
+
+/** Os alvos da conta a partir do recorte: o mesmo que `montarAlvos` faria com o bh.json inteiro. */
+export function alvosDoRecorte(recorte: Recorte): AlvoDoGrupo[] {
+  const ponto = recorte.pontos.find((p) => p.id === recorte.pontoId)
+  if (!ponto) return []
+  return recorte.padroes
+    .map((padrao) => ({
+      padrao,
+      indices: indicesDoPonto(padrao, recorte.pontoId),
+      ponto: { lat: ponto.lat, lon: ponto.lon },
+      filtro: recorte.filtros[padrao.id] ?? { nl: padrao.nl, sv: [1, 2] },
+    }))
+    .filter((a) => a.indices.length > 0)
+}
+
+/**
+ * Usa o recorte salvo se ele serve; senão (ausente, bh.json de outra versão ou configuração trocada)
+ * carrega o bh.json e monta outro. `remontado` diz se é preciso gravar.
+ */
+export async function garantirRecorte(
+  salvo: Recorte | null,
+  config: OrigemDoRecorte,
+  versao: string,
+  carregar: () => Promise<ResultadoDados>,
+): Promise<{ ok: true; recorte: Recorte; remontado: boolean } | { ok: false; detalhe: string }> {
+  if (recorteServe(salvo, config, versao)) return { ok: true, recorte: salvo, remontado: false }
+  const carregados = await carregar()
+  if (!carregados.ok) return carregados
+  return { ok: true, recorte: montarRecorte(carregados.dados, config, versao), remontado: true }
 }

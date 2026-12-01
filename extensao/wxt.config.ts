@@ -1,11 +1,30 @@
+import { readFileSync } from 'node:fs'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'wxt'
+
+/**
+ * Identidade do bh.json empacotado ("feed_version|geradoEm"), para o service worker saber se o
+ * recorte salvo ainda vale sem abrir o arquivo inteiro (utils/versao-dados.ts).
+ */
+function versaoDosDados(): string {
+  try {
+    const caminho = new URL('./public/dados/bh.json', import.meta.url)
+    const { versao, geradoEm } = JSON.parse(readFileSync(caminho, 'utf8')) as {
+      versao: string
+      geradoEm: string
+    }
+    return `${versao}|${geradoEm}`
+  } catch {
+    return 'desconhecida'
+  }
+}
 
 // Referência: https://wxt.dev/api/reference/wxt/interfaces/inlineconfig.html
 export default defineConfig({
   modules: ['@wxt-dev/module-react'],
   vite: () => ({
     plugins: [tailwindcss()],
+    define: { VERSAO_DADOS_EMPACOTADOS: JSON.stringify(versaoDosDados()) },
   }),
   manifest: {
     name: 'Uai, Cadê o Busão?',

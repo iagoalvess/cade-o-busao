@@ -4,13 +4,15 @@ import {
   configuracao,
   estadoManual,
   memoriaEta,
+  recorte as recorteItem,
   totaisFeed,
   ultimaConsulta,
   type UltimaConsulta,
 } from './armazenamento'
-import { carregarDados, montarAlvos } from './dados'
-import { buscarFeed, filtroDoGrupo } from './feed'
+import { alvosDoRecorte, carregarDados, garantirRecorte } from './dados'
+import { buscarFeed } from './feed'
 import { passoDoCiclo } from './passo'
+import { VERSAO_DADOS } from './versao-dados'
 import {
   coresDoBadge,
   aoAbrirPopup,
@@ -69,17 +71,19 @@ export async function executarCiclo(agora = Date.now()): Promise<UltimaConsulta 
   const config = await configuracao.getValue()
   if (!config) return null
 
-  const carregados = await carregarDados()
-  if (!carregados.ok) {
+  // Só o recorte da linha escolhida; o bh.json inteiro só é aberto se o recorte não servir
+  // (ausente, dados de outra versão ou configuração trocada).
+  const obtido = await garantirRecorte(await recorteItem.getValue(), config, VERSAO_DADOS, carregarDados)
+  if (!obtido.ok) {
     const consulta: UltimaConsulta = {
       instante: agora,
-      situacao: { tipo: 'fora-do-ar', detalhe: carregados.detalhe },
+      situacao: { tipo: 'fora-do-ar', detalhe: obtido.detalhe },
     }
     await ultimaConsulta.setValue(consulta)
     return consulta
   }
-  const { dados } = carregados
-  const alvos = montarAlvos(dados, config.pontoId, config.padraoIds)
+  if (obtido.remontado) await recorteItem.setValue(obtido.recorte)
+  const alvos = alvosDoRecorte(obtido.recorte)
   const linha = alvos[0]?.padrao.linha
   if (linha === undefined) {
     const detalhe = 'O ponto ou a linha escolhidos não existem mais nos dados. Escolha de novo.'
@@ -89,11 +93,8 @@ export async function executarCiclo(agora = Date.now()): Promise<UltimaConsulta 
   }
 
   // Lê os dois sentidos dos NL do grupo: a troca de SV sem zerar o DT (2.3) só aparece assim.
-  const filtro = filtroDoGrupo(
-    alvos.map((a) => a.padrao),
-    dados.padroes,
-  )
-  const feed = await buscarFeed({ nl: filtro.nl, sv: [1, 2] }, agora)
+  const nl = [...new Set(alvos.flatMap((a) => a.filtro.nl))]
+  const feed = await buscarFeed({ nl, sv: [1, 2] }, agora)
   const [memoria, totais, manual] = await Promise.all([
     memoriaEta.getValue(),
     totaisFeed.getValue(),

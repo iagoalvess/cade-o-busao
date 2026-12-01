@@ -1,5 +1,11 @@
 import { useCallback, useEffect, useState } from 'react'
-import { configuracao, ultimaConsulta, type Configuracao, type UltimaConsulta } from '@/utils/armazenamento'
+import {
+  configuracao,
+  salvarConfiguracao,
+  ultimaConsulta,
+  type Configuracao,
+  type UltimaConsulta,
+} from '@/utils/armazenamento'
 import { executarCiclo, ligarAoAbrir } from '@/utils/ciclo'
 import { carregarDados, padroesPorId, type ResultadoDados } from '@/utils/dados'
 import { NOME_DO_PRODUTO } from '@/utils/produto'
@@ -52,8 +58,10 @@ export function App() {
     }
   }, [chaveConsulta, consultar])
 
+  // Grava a configuração e, junto, o recorte da linha que o service worker usa a cada ciclo.
   const guardar = async (nova: Configuracao) => {
-    await configuracao.setValue(nova)
+    if (dados?.ok) await salvarConfiguracao(nova, dados.dados)
+    else await configuracao.setValue(nova)
     setConfig(nova)
   }
 
