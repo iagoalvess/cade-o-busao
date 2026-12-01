@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marca · Cadê o Busão</title>
+<style>
+  @font-face { font-family: "Plus Jakarta Sans"; src: url("fontes/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; }
+  :root { --fundo:#F5F1E8; --cartao:#FFFDF8; --texto:#12263F; --suave:#55606B; --linha:#D9D3C7; --acao:#FFB020; --cinza:#A7A59D; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--fundo); color:var(--texto); font:500 15px/1.5 "Plus Jakarta Sans", system-ui, sans-serif; }
+  .w { max-width:1080px; margin:0 auto; padding:0 16px; }
+  header { padding:28px 0 8px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  header img { height:44px; width:auto; }
+  .pilula { display:inline-block; background:var(--acao); color:var(--texto); font-weight:800; border-radius:999px; padding:10px 20px; text-decoration:none; }
+  h1 { font-weight:800; font-size:clamp(32px, 6vw, 56px); letter-spacing:-0.02em; line-height:1.05; margin:24px 0 8px; }
+  h2 { font-weight:800; font-size:24px; letter-spacing:-0.01em; margin:40px 0 12px; }
+  p.sub { color:var(--suave); margin:0 0 8px; max-width:640px; }
+  .cartao { background:var(--cartao); border:1px solid var(--linha); border-radius:20px; padding:20px; }
+  .grade { display:grid; gap:16px; grid-template-columns:repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+  small, .leg { color:var(--suave); font-size:13px; }
+  /* barras do Chrome */
+  .barra { display:flex; align-items:center; gap:10px; padding:8px 12px; border-radius:12px; margin-top:10px; }
+  .barra.claro { background:#f1f3f4; color:#5f6368; }
+  .barra.escuro { background:#202124; color:#9aa0a6; }
+  .barra .url { flex:1; height:28px; border-radius:14px; background:#fff; }
+  .barra.escuro .url { background:#35363a; }
+  .barra .ic { position:relative; width:16px; height:16px; }
+  .barra .ic img { width:16px; height:16px; display:block; }
+  .barra .ic em { position:absolute; right:-8px; bottom:-6px; background:var(--acao); color:var(--texto); font:800 9px/1 "Plus Jakarta Sans", sans-serif; font-style:normal; padding:2px 3px; border-radius:4px; }
+  .barra .outro { width:16px; height:16px; border-radius:50%; background:currentColor; opacity:.35; }
+  .icones { display:flex; align-items:flex-end; gap:24px; flex-wrap:wrap; }
+  .icones figure { margin:0; text-align:center; }
+  .zoom { image-rendering:pixelated; }
+  .duplo { display:grid; grid-template-columns:1fr 1fr; border-radius:16px; overflow:hidden; }
+  .duplo > div { padding:18px; display:flex; justify-content:center; align-items:center; gap:16px; flex-wrap:wrap; }
+  .duplo .c { background:var(--fundo); } .duplo .e { background:#202124; }
+  .poses { display:grid; gap:12px; grid-template-columns:repeat(auto-fill, minmax(min(100%, 190px), 1fr)); }
+  .pose { background:var(--cartao); border:1px solid var(--linha); border-radius:18px; padding:12px; text-align:center; }
+  .pose img { width:100%; height:auto; aspect-ratio:1; }
+  .pose b { display:block; font-weight:800; }
+  .cores { display:grid; gap:10px; grid-template-columns:repeat(auto-fill, minmax(min(100%, 150px), 1fr)); }
+  .cor i { display:block; height:56px; border-radius:12px; border:1px solid rgba(0,0,0,.08); margin-bottom:6px; }
+  .cor code { font:12px ui-monospace, Consolas, monospace; }
+  .demo { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .badge { background:var(--acao); color:var(--texto); font-weight:800; font-size:28px; border-radius:999px; padding:4px 16px; }
+  .badge small { color:var(--texto); font-size:14px; font-weight:800; }
+  footer { padding:40px 0; color:var(--suave); font-size:13px; }
+  @media (max-width:560px) { .duplo { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="w">
+  <header>
+    <img src="logos/logo.png" alt="Uai, Cadê o Busão?">
+    <a class="pilula" href="manual.md">Ver o manual</a>
+  </header>
+
+  <h1>Já vem.</h1>
+  <p class="sub">Assets finais da marca (rodada 6, 01/12/2026), feitos a partir da <b>v01-convencional</b>, com o letreiro 9202. Tokens em <code>marca.json</code>, regras em <code>manual.md</code>.</p>
+
+  <h2>Ícones da extensão</h2>
+  <div class="grade">
+    <div class="cartao">
+      <b>Na barra do Chrome, tamanho real</b>
+      <div class="barra claro"><span class="outro"></span><span class="url"></span><span class="ic"><img src="icones/icone-16.png" alt=""><em>4</em></span><span class="outro"></span></div>
+      <div class="barra escuro"><span class="outro"></span><span class="url"></span><span class="ic"><img src="icones/icone-16.png" alt=""><em>4</em></span><span class="outro"></span></div>
+      <p class="leg">Ícone de 16 px com o badge âmbar "4" (minutos). O contorno creme mantém o ícone visível na barra escura.</p>
+    </div>
+    <div class="cartao">
+      <b>Os quatro tamanhos</b>
+      <div class="duplo" style="margin-top:10px;grid-template-columns:1fr">
+        <div class="c icones">
+          <figure><img src="icones/icone-16.png" width="16" height="16" alt=""><br><small>16</small></figure>
+          <figure><img src="icones/icone-32.png" width="32" height="32" alt=""><br><small>32</small></figure>
+          <figure><img src="icones/icone-48.png" width="48" height="48" alt=""><br><small>48</small></figure>
+          <figure><img src="icones/icone-128.png" width="128" height="128" alt=""><br><small>128</small></figure>
+        </div>
+        <div class="e icones">
+          <figure><img src="icones/icone-16.png" width="16" height="16" alt=""><br><small style="color:#9aa0a6">16</small></figure>
+          <figure><img src="icones/icone-32.png" width="32" height="32" alt=""><br><small style="color:#9aa0a6">32</small></figure>
+          <figure><img src="icones/icone-48.png" width="48" height="48" alt=""><br><small style="color:#9aa0a6">48</small></figure>
+          <figure><img src="icones/icone-128.png" width="128" height="128" alt=""><br><small style="color:#9aa0a6">128</small></figure>
+        </div>
+      </div>
+      <p class="leg">16 e 32 px: redesenhados na grade, sem número. 48 e 128 px: recorte da arte completa.</p>
+    </div>
+    <div class="cartao">
+      <b>16 e 32 px ampliados (pixelado)</b>
+      <div class="icones" style="margin-top:10px">
+        <figure><img class="zoom" src="icones/icone-16.png" width="128" height="128" alt=""><br><small>16 × 8</small></figure>
+        <figure><img class="zoom" src="icones/icone-32.png" width="128" height="128" alt=""><br><small>32 × 4</small></figure>
+      </div>
+    </div>
+  </div>
+
+  <h2>Poses do mascote</h2>
+  <div class="poses">
+    <div class="pose"><img src="mascote/esperando.png" alt=""><b>Esperando</b><small>vazio e configuração</small></div>
+    <div class="pose"><img src="mascote/chegando.png" alt=""><b>Chegando</b><small>próximo ônibus</small></div>
+    <div class="pose"><img src="mascote/correndo.png" alt=""><b>Correndo</b><small>hora de sair</small></div>
+    <div class="pose"><img src="mascote/dormindo.png" alt=""><b>Dormindo</b><small>fora de operação</small></div>
+    <div class="pose"><img src="mascote/confuso.png" alt=""><b>Confuso</b><small>erro, sem sinal</small></div>
+  </div>
+  <div class="duplo" style="margin-top:12px">
+    <div class="c"><img src="mascote/chegando.png" width="120" height="120" alt=""><img src="mascote/dormindo.png" width="120" height="120" alt=""></div>
+    <div class="e"><img src="mascote/chegando.png" width="120" height="120" alt=""><img src="mascote/dormindo.png" width="120" height="120" alt=""></div>
+  </div>
+  <p class="leg">Fundo transparente. No tema escuro o corpo azul se perde e o "zzz" some: use um cartão creme por trás.</p>
+
+  <h2>Logo</h2>
+  <div class="grade">
+    <div class="cartao"><img src="logos/logo.png" alt="" style="width:100%;height:auto"><p class="leg">logo.png · logo.svg</p></div>
+    <div class="cartao"><img src="logos/logo-horizontal.png" alt="" style="width:100%;height:auto"><p class="leg">logo-horizontal.png · logo-horizontal.svg (só o texto)</p></div>
+    <div class="cartao" style="display:flex;gap:16px;align-items:center"><img src="logos/simbolo.png" alt="" width="96" height="96"><p class="leg">simbolo.png<br>Plus Jakarta Sans ExtraBold (800)</p></div>
+  </div>
+
+  <h2>Cores e uso</h2>
+  <div class="cores">
+    <div class="cor"><i style="background:#12263F"></i><b>Texto e marca</b><br><code>#12263F</code></div>
+    <div class="cor"><i style="background:#FFB020"></i><b>Ação</b><br><code>#FFB020</code></div>
+    <div class="cor"><i style="background:#F5F1E8"></i><b>Fundo</b><br><code>#F5F1E8</code></div>
+    <div class="cor"><i style="background:#FFFDF8"></i><b>Cartão</b><br><code>#FFFDF8</code></div>
+    <div class="cor"><i style="background:#55606B"></i><b>Texto suave</b><br><code>#55606B</code></div>
+    <div class="cor"><i style="background:#D9D3C7"></i><b>Linha</b><br><code>#D9D3C7</code></div>
+    <div class="cor"><i style="background:#A7A59D"></i><b>Cinza da frota</b><br><code>#A7A59D</code></div>
+  </div>
+  <div class="cartao" style="margin-top:16px">
+    <div class="demo">
+      <img src="mascote/chegando.png" width="88" height="88" alt="">
+      <div>
+        <div style="font-weight:800;font-size:22px">9202 · Pompéia/Jardim América</div>
+        <small>Praça Sete, sentido Jardim América</small>
+      </div>
+      <span class="badge">4 <small>min</small></span>
+      <a class="pilula" href="#">Sair agora</a>
+    </div>
+  </div>
+
+  <footer>Exploração completa em <a href="mascote/exploracao/index.html">mascote/exploracao/</a>. Referências de BH em <code>referencias/bh/FONTES.md</code>.</footer>
+</div>
+</body>
+</html>

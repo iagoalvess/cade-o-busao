@@ -1,0 +1,136 @@
+{
+  "nome": "Uai, Cadê o Busão?",
+  "nome_curto": "Cadê o Busão",
+  "tagline": "Já vem.",
+  "tagline_alternativas": [
+    "Uai, já vem.",
+    "Quantos minutos pro busão."
+  ],
+  "cores": {
+    "primaria": "#12263F",
+    "acao": "#FFB020",
+    "sobre-acao": "#12263F",
+    "texto": "#12263F",
+    "texto-suave": "#55606B",
+    "fundo": "#F5F1E8",
+    "cartao": "#FFFDF8",
+    "linha": "#D9D3C7",
+    "cinza-frota": "#A7A59D",
+    "apoio": [
+      "#FBF4E6",
+      "#2B3138"
+    ],
+    "origem": {
+      "#12263F": "Azul escuro da frota convencional (Pantone 296C, manual Sumob mai/2026), ajustado para tela",
+      "#A7A59D": "Cinza claro da frota convencional (Pantone 422C, manual Sumob mai/2026)",
+      "#FFB020": "Âmbar do letreiro de LED dos ônibus (estimado; o manual não especifica)",
+      "#F5F1E8": "Creme quente de fundo, inspirado no tucano.sh"
+    }
+  },
+  "fonte": {
+    "familia": "Plus Jakarta Sans",
+    "arquivos": {
+      "200 800": "fontes/plus-jakarta-sans-latin-wght-normal.woff2"
+    },
+    "licenca": "fontes/Plus-Jakarta-Sans-LICENSE.txt",
+    "pesos": [
+      400,
+      500,
+      600,
+      700,
+      800
+    ],
+    "peso_titulo_padrao": 800,
+    "peso_logo": 800,
+    "origem": "Copiada de kapa/marca/fontes (pacote @fontsource-variable/plus-jakarta-sans, OFL)"
+  },
+  "logo": "logos/logo.png",
+  "logos": {
+    "completo": "logos/logo.png",
+    "completo_svg": "logos/logo.svg",
+    "texto": "logos/logo-horizontal.png",
+    "texto_svg": "logos/logo-horizontal.svg",
+    "simbolo": "logos/simbolo.png"
+  },
+  "icones": {
+    "16": "icones/icone-16.png",
+    "32": "icones/icone-32.png",
+    "48": "icones/icone-48.png",
+    "128": "icones/icone-128.png",
+    "fontes_vetoriais": [
+      "icones/icone-16.svg",
+      "icones/icone-32.svg"
+    ],
+    "regra": "16 e 32 px: frente redesenhada na grade, sem número no letreiro e com contorno creme fino. 48 e 128 px: a v01-convencional completa, com o 9202."
+  },
+  "plataformas": [
+    "Chrome (extensão)",
+    "Página de apresentação",
+    "LinkedIn"
+  ],
+  "revisao": "2026-12-01",
+  "idioma": "pt-BR",
+  "descricao": "Extensão do Chrome que mostra quantos minutos faltam para o ônibus chegar no ponto, em Belo Horizonte.",
+  "publico": [
+    "Quem pega ônibus em Belo Horizonte e trabalha ou estuda no computador",
+    "Quem quer sair na hora certa para o ponto, sem abrir o celular"
+  ],
+  "voz": {
+    "atributos": [
+      "próxima",
+      "mineira leve",
+      "direta"
+    ],
+    "vocabulario": [
+      "busão",
+      "ponto",
+      "linha",
+      "uai",
+      "já vem",
+      "minutos",
+      "sair agora"
+    ],
+    "evitar": [
+      "caricatura de mineirês (\"uai sô\" em toda frase, trem, nóis)",
+      "promessa de horário exato",
+      "jargão técnico (GPS, API, tempo real) na interface",
+      "urgência artificial"
+    ]
+  },
+  "mascote": {
+    "nome": "Busão",
+    "base": "mascote/exploracao/v01-convencional.png",
+    "descricao": "Frente de um ônibus convencional de BH: corpo azul-escuro, faixa cinza em diagonal, para-brisa como testa, letreiro de LED âmbar com a linha 9202 e faróis como olhos.",
+    "linha_no_letreiro": {
+      "numero": "9202",
+      "nome": "Pompéia/Jardim América",
+      "tipo": "diametral convencional, passa pelo Centro",
+      "fonte": "bdlinha e GTFS da BHTrans (route_color 012841); citada pela PBH em 14/07/2025"
+    },
+    "poses": {
+      "esperando": "mascote/esperando.png",
+      "chegando": "mascote/chegando.png",
+      "correndo": "mascote/correndo.png",
+      "dormindo": "mascote/dormindo.png",
+      "confuso": "mascote/confuso.png"
+    },
+    "fundo": "transparente",
+    "alternativa_guardada": "mascote/exploracao/v01-move.png"
+  },
+  "contraste": {
+    "metodo": "Luminância relativa sRGB (WCAG); razão arredondada para duas casas decimais.",
+    "razoes": {
+      "texto_sobre_fundo": 13.55,
+      "texto_sobre_cartao": 15.03,
+      "texto_suave_sobre_fundo": 5.69,
+      "texto_suave_sobre_cartao": 6.31,
+      "azul_sobre_ambar": 8.35,
+      "ambar_sobre_fundo": 1.62,
+      "cinza_frota_sobre_fundo": 2.19,
+      "linha_sobre_fundo": 1.32,
+      "creme_sobre_barra_escura": 14.71,
+      "azul_sobre_barra_escura": 1.05
+    },
+    "observacao": "Âmbar nunca é cor de texto sobre fundo claro (1,62:1): é superfície de botão, badge e destaque, sempre com texto azul-escuro por cima (8,35:1). Cinza da frota e linha são decorativos. O azul some na barra escura do Chrome (1,05:1): por isso o ícone pequeno tem contorno creme (14,71:1)."
+  }
+}

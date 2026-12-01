@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <!-- Ícone de 16 px redesenhado na grade a partir da v01-convencional: contorno creme de 1 px, letreiro só como faixa âmbar -->
+  <path fill="#FBF4E6" d="M3 0h10v1h1v1h1v1h1v10h-1v1h-1v1h-1v1H3v-1H2v-1H1v-1H0V3h1V2h1V1h1z"/>
+  <path fill="#12263F" d="M3 1h10v1h1v1h1v11h-1v1H2v-1H1V3h1V2h1z"/>
+  <rect fill="#FFB020" x="4" y="2" width="8" height="2"/>
+  <rect fill="#2B3138" x="2" y="5" width="12" height="2"/>
+  <path fill="#FFFFFF" d="M4 8h2v1h1v2H6v1H4v-1H3V9h1zM10 8h2v1h1v2h-1v1h-2v-1H9V9h1z"/>
+  <path fill="#000000" d="M4 9h2v2H4zM10 9h2v2h-2z"/>
+  <path fill="#A7A59D" d="M1 13h7v-1h6v2h-1v1H2v-1H1z"/>
+</svg>
