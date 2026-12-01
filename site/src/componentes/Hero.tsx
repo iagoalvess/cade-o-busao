@@ -1,5 +1,19 @@
 import { LINKS, Pilula } from './base'
 
+// Só linhas convencionais (azul), conferidas no GTFS: o número precisa combinar com a pintura (marca/GOSTO.md).
+const LETREIRO = ['9202', '4103', '9105', '9202', 'AGORA', '9202']
+
+const PONTOS = [
+  { linha: '9202', lugar: 'Av. Amazonas', minutos: ['4 min', '3 min', '2 min', 'agora'], classe: 'ponto-1' },
+  {
+    linha: '4103',
+    lugar: 'Av. Afonso Pena',
+    minutos: ['12 min', '11 min', '10 min', '9 min'],
+    classe: 'ponto-2',
+  },
+  { linha: '9105', lugar: 'Rua da Bahia', minutos: ['2 min', '1 min', 'agora', '15 min'], classe: 'ponto-3' },
+]
+
 export function Hero() {
   return (
     <section
@@ -30,16 +44,47 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="mx-auto w-full max-w-[300px] sm:max-w-[400px]">
+        <div className="relative mx-auto w-full max-w-[300px] sm:max-w-[400px]">
           <div className="bg-acao relative aspect-square rotate-[4deg] rounded-[3rem]">
-            <img
-              src="/mascote/chegando.webp"
-              alt="O Busão, mascote da extensão: a frente de um ônibus azul-escuro de BH, com faróis no lugar dos olhos e o letreiro 9202, chegando animado."
-              width={640}
-              height={640}
-              className="absolute -top-[12%] left-1/2 w-[96%] -translate-x-1/2"
-            />
+            <div className="mascote-hero absolute -top-[12%] left-1/2 aspect-square w-[96%] -translate-x-1/2">
+              <img
+                src="/mascote/chegando.webp"
+                alt="O Busão, mascote da extensão: a frente de um ônibus azul-escuro de BH, com faróis no lugar dos olhos e o letreiro de LED mostrando a linha, chegando animado."
+                width={640}
+                height={640}
+                className="w-full"
+              />
+              {/* Letreiro de LED por cima do desenhado na pose "chegando": roda linhas convencionais reais. */}
+              <span aria-hidden="true" className="letreiro-led">
+                <span className="letreiro-faixa">
+                  {LETREIRO.map((v, i) => (
+                    <span key={i} className={v === 'AGORA' ? 'letreiro-msg' : undefined}>
+                      {v}
+                    </span>
+                  ))}
+                </span>
+              </span>
+            </div>
           </div>
+
+          {/* Pontos de BH flutuando em volta, cada um contando até "agora". */}
+          {PONTOS.map((p) => (
+            <div key={p.linha} aria-hidden="true" className={`ponto-flutuante ${p.classe}`}>
+              <span className="bg-texto text-acao rounded-lg px-2 py-0.5 text-sm font-extrabold">
+                {p.linha}
+              </span>
+              <span>
+                <b className="block text-sm font-bold">{p.lugar}</b>
+                <span className="ponto-min">
+                  <span>
+                    {p.minutos.map((m) => (
+                      <span key={m}>{m}</span>
+                    ))}
+                  </span>
+                </span>
+              </span>
+            </div>
+          ))}
         </div>
       </div>
     </section>
