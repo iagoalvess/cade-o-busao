@@ -57,6 +57,7 @@ export async function ligarAoAbrir(agora = Date.now()): Promise<void> {
   await sincronizarAlarmes(agora)
 }
 
+// ponytail: sem botão na tela desde 01/12 (o acompanhamento só dura 30 min); fica porque `habitualParadoAte` está no estado salvo. Tirar junto com uma migração do estado.
 /** "parar": desliga até a próxima abertura do popup (ou a próxima janela habitual). */
 export async function pararAcompanhamento(agora = Date.now()): Promise<void> {
   await estadoManual.setValue(aoParar(await acompanhamentoAtual(agora)))

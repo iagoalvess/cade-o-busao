@@ -6,7 +6,7 @@ import { lerHoraMinuto, minutosDoDia } from './horario'
 const MINUTO_MS = 60_000
 export const ANTES_DO_HABITUAL_MIN = 30
 export const DEPOIS_DO_HABITUAL_MIN = 60
-export const DURACAO_MANUAL_MS = 60 * MINUTO_MS
+export const DURACAO_MANUAL_MS = 30 * MINUTO_MS
 /** Avisa quando o ônibus está a (caminhada + isto) minutos. */
 export const FOLGA_AVISO_MIN = 2
 /** O alvo do "acompanhar agora" que some com menos disto para chegar é dado como passado. */

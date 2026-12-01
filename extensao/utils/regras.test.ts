@@ -52,15 +52,16 @@ describe('decidirAcompanhamento', () => {
 describe('abrir e parar', () => {
   const parado = { ate: null, alvo: null, habitualParadoAte: null }
 
-  it('abrir o popup liga o acompanhamento por 1 h', () => {
+  it('abrir o popup liga o acompanhamento por 30 min', () => {
     const estado = aoAbrirPopup(parado, br(12, 0))
-    expect(estado).toEqual({ ate: br(13, 0), alvo: null, habitualParadoAte: null })
-    expect(decidirAcompanhamento(null, estado, br(12, 59)).ativo).toBe(true)
+    expect(estado).toEqual({ ate: br(12, 30), alvo: null, habitualParadoAte: null })
+    expect(decidirAcompanhamento(null, estado, br(12, 29)).ativo).toBe(true)
+    expect(decidirAcompanhamento(null, estado, br(12, 31)).ativo).toBe(false)
   })
 
-  it('abrir de novo estende para agora + 1 h e segue o mesmo ônibus', () => {
-    const ligado = { ate: br(12, 40), alvo: { veiculo: 'A', segundos: 300 }, habitualParadoAte: null }
-    expect(aoAbrirPopup(ligado, br(12, 10))).toEqual({ ...ligado, ate: br(13, 10) })
+  it('abrir de novo estende para agora + 30 min e segue o mesmo ônibus', () => {
+    const ligado = { ate: br(12, 20), alvo: { veiculo: 'A', segundos: 300 }, habitualParadoAte: null }
+    expect(aoAbrirPopup(ligado, br(12, 10))).toEqual({ ...ligado, ate: br(12, 40) })
   })
 
   it('parar desliga até a próxima abertura, inclusive a janela habitual em curso', () => {

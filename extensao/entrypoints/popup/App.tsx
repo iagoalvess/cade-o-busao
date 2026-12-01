@@ -1,16 +1,8 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
-import {
-  configuracao,
-  estadoManual,
-  ultimaConsulta,
-  type Configuracao,
-  type EstadoManual,
-  type UltimaConsulta,
-} from '@/utils/armazenamento'
-import { executarCiclo, ligarAoAbrir, pararAcompanhamento } from '@/utils/ciclo'
+import { useCallback, useEffect, useState } from 'react'
+import { configuracao, ultimaConsulta, type Configuracao, type UltimaConsulta } from '@/utils/armazenamento'
+import { executarCiclo, ligarAoAbrir } from '@/utils/ciclo'
 import { carregarDados, padroesPorId, type ResultadoDados } from '@/utils/dados'
 import { NOME_DO_PRODUTO } from '@/utils/produto'
-import { decidirAcompanhamento } from '@/utils/regras'
 import { Ajustes } from './Ajustes'
 import { Configurar } from './Configurar'
 import { Mascote } from './componentes'
@@ -22,7 +14,6 @@ const INTERVALO_MS = 30_000
 export function App() {
   const [dados, setDados] = useState<ResultadoDados | null>(null)
   const [config, setConfig] = useState<Configuracao | null | undefined>(undefined)
-  const [manual, setManual] = useState<EstadoManual>({ ate: null, alvo: null, habitualParadoAte: null })
   const [consulta, setConsulta] = useState<UltimaConsulta | null>(null)
   const [consultando, setConsultando] = useState(false)
   const [tela, setTela] = useState<Tela>('principal')
@@ -32,13 +23,8 @@ export function App() {
   useEffect(() => {
     void carregarDados().then(setDados)
     void configuracao.getValue().then(setConfig)
-    void estadoManual.getValue().then(setManual)
     void ultimaConsulta.getValue().then(setConsulta)
-    const desligar = [
-      configuracao.watch(setConfig),
-      estadoManual.watch(setManual),
-      ultimaConsulta.watch(setConsulta),
-    ]
+    const desligar = [configuracao.watch(setConfig), ultimaConsulta.watch(setConsulta)]
     return () => desligar.forEach((f) => f())
   }, [])
 
@@ -65,17 +51,6 @@ export function App() {
       clearInterval(id)
     }
   }, [chaveConsulta, consultar])
-
-  const acompanhamento = useMemo(
-    () =>
-      config ? decidirAcompanhamento(config.horarioHabitual, manual, agora) : ({ ativo: false } as const),
-    [config, manual, agora],
-  )
-
-  const parar = async () => {
-    await pararAcompanhamento()
-    setAgora(Date.now())
-  }
 
   const guardar = async (nova: Configuracao) => {
     await configuracao.setValue(nova)
@@ -132,9 +107,7 @@ export function App() {
         padrao={padroesPorId(dados.dados, config.padraoIds)[0]}
         consulta={consulta}
         consultando={consultando}
-        acompanhamento={acompanhamento}
         agora={agora}
-        aoParar={() => void parar()}
       />
     )
   }

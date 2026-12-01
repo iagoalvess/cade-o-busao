@@ -1,13 +1,6 @@
 import type { Configuracao, UltimaConsulta } from '@/utils/armazenamento'
 import { formatarHora } from '@/utils/horario'
-import {
-  horaDeSair,
-  minutosAte,
-  onibusParaSair,
-  poseDoMascote,
-  type Acompanhamento,
-  type Situacao,
-} from '@/utils/regras'
+import { horaDeSair, minutosAte, onibusParaSair, poseDoMascote, type Situacao } from '@/utils/regras'
 import type { Padrao, Ponto } from '@/utils/tipos-dados'
 import { Aviso, Cartao, Letreiro, Mascote } from './componentes'
 
@@ -36,18 +29,14 @@ export function Principal({
   padrao,
   consulta,
   consultando,
-  acompanhamento,
   agora,
-  aoParar,
 }: {
   config: Configuracao
   ponto: Ponto | undefined
   padrao: Padrao | undefined
   consulta: UltimaConsulta | null
   consultando: boolean
-  acompanhamento: Acompanhamento
   agora: number
-  aoParar: () => void
 }) {
   const situacao = consulta?.situacao ?? null
 
@@ -69,23 +58,6 @@ export function Principal({
           agora={agora}
         />
       </Cartao>
-
-      <small className="text-suave flex items-center gap-1.5 px-1 text-xs">
-        <span
-          aria-hidden="true"
-          className={`inline-block size-2 shrink-0 rounded-full ${acompanhamento.ativo ? 'bg-acao' : 'bg-cinza'}`}
-        />
-        {acompanhamento.ativo ? (
-          <span>
-            Acompanhando até {formatarHora(acompanhamento.ate)} ·{' '}
-            <button type="button" onClick={aoParar} className="cursor-pointer underline underline-offset-2">
-              parar
-            </button>
-          </span>
-        ) : (
-          <span>Parado · o ícone volta a contar quando você abrir de novo</span>
-        )}
-      </small>
     </div>
   )
 }
