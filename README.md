@@ -2,7 +2,7 @@
 
 Extensão do Chrome (e do Edge) para quem pega ônibus em Belo Horizonte e passa o dia no computador. Você escolhe o seu ponto e a sua linha, e o ícone na barra mostra quantos minutos faltam para o ônibus chegar. Quando está na hora de ir para o ponto, levando em conta quanto tempo você leva a pé, chega um aviso: "Linha 9202 chega em 8 min. Hora de sair!". Não tem servidor, cadastro nem coleta de dados: a extensão lê direto os dados abertos da Prefeitura.
 
-Página: [cade-o-busao-k93.pages.dev](https://cade-o-busao-k93.pages.dev)
+Página: [cadeobusao.pages.dev](https://cadeobusao.pages.dev)
 
 ![Popup da extensão com a linha 9202 no ponto da Avenida Amazonas 1518: 8 min, depois 15 e 23 min, e "Hora de sair às 17:54 (6 min a pé)"](docs/img/popup.png)
 
