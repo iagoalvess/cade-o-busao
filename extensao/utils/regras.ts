@@ -35,6 +35,27 @@ export function decidirAcompanhamento(
   return { ativo: true, motivo: 'habitual', ate: fimHabitual }
 }
 
+/** O estado do acompanhamento guardado (o mesmo de EstadoManual, sem depender do armazenamento). */
+export interface EstadoDoManual {
+  ate: number | null
+  alvo: Alvo | null
+  habitualParadoAte: number | null
+}
+
+/**
+ * Abrir o popup liga o acompanhamento por 1 h, ou estende para agora + 1 h se já estava ligado
+ * (mantendo o ônibus seguido). Desfaz um "parar" anterior: abrir de novo é querer acompanhar.
+ */
+export function aoAbrirPopup(estado: EstadoDoManual, agora: number): EstadoDoManual {
+  const ligado = estado.ate !== null && estado.ate > agora
+  return { ate: agora + DURACAO_MANUAL_MS, alvo: ligado ? estado.alvo : null, habitualParadoAte: null }
+}
+
+/** "parar": desliga o manual e a janela habitual em curso (até o fim dela). */
+export function aoParar(acompanhamento: Acompanhamento): EstadoDoManual {
+  return { ate: null, alvo: null, habitualParadoAte: acompanhamento.ativo ? acompanhamento.ate : null }
+}
+
 function fimDaJanelaHabitual(horario: string | null, agora: number): number | null {
   const alvo = horario ? lerHoraMinuto(horario) : null
   if (alvo === null) return null

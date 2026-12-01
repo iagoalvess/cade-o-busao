@@ -1,7 +1,7 @@
 // O que a extensão guarda. Configuração no local (fica); o resto no session (some ao fechar o navegador).
 import { storage } from 'wxt/utils/storage'
 import type { Historico } from './eta'
-import type { Alvo, Notificados, Situacao } from './regras'
+import type { EstadoDoManual, Notificados, Situacao } from './regras'
 
 export interface Configuracao {
   pontoId: string
@@ -15,14 +15,8 @@ export interface Configuracao {
 
 export const CAMINHADA_PADRAO_MIN = 5
 
-export interface EstadoManual {
-  /** fim do "acompanhar agora" (epoch ms), ou null */
-  ate: number | null
-  /** ônibus que o "acompanhar agora" está seguindo */
-  alvo: Alvo | null
-  /** "parar" apertado na janela habitual: ignora o horário habitual até este instante */
-  habitualParadoAte: number | null
-}
+/** Estado do acompanhamento: o "acompanhar" de 1 h que o popup liga e o "parar". */
+export type EstadoManual = EstadoDoManual
 
 export interface UltimaConsulta {
   instante: number

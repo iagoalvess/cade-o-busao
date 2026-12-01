@@ -7,7 +7,7 @@ import {
   type EstadoManual,
   type UltimaConsulta,
 } from '@/utils/armazenamento'
-import { definirAcompanharAgora, executarCiclo } from '@/utils/ciclo'
+import { executarCiclo, ligarAoAbrir, pararAcompanhamento } from '@/utils/ciclo'
 import { carregarDados, padroesPorId, type ResultadoDados } from '@/utils/dados'
 import { NOME_DO_PRODUTO } from '@/utils/produto'
 import { decidirAcompanhamento } from '@/utils/regras'
@@ -53,11 +53,12 @@ export function App() {
     }
   }, [])
 
-  // Com configuração, consulta o feed ao abrir e depois a cada 30 s enquanto o popup está aberto.
+  // Com configuração, abrir liga (ou estende) o acompanhamento por 1 h e consulta na hora, o que já
+  // atualiza o ícone. Depois consulta a cada 30 s enquanto o popup está aberto.
   const chaveConsulta = config ? `${config.padraoIds.join(',')}|${config.pontoId}` : null
   useEffect(() => {
     if (!chaveConsulta) return
-    const primeira = setTimeout(() => void consultar(), 0)
+    const primeira = setTimeout(() => void ligarAoAbrir().then(consultar), 0)
     const id = setInterval(() => void consultar(), INTERVALO_MS)
     return () => {
       clearTimeout(primeira)
@@ -71,11 +72,9 @@ export function App() {
     [config, manual, agora],
   )
 
-  const alternarAcompanhar = async () => {
-    const ligar = !acompanhamento.ativo
-    await definirAcompanharAgora(ligar)
+  const parar = async () => {
+    await pararAcompanhamento()
     setAgora(Date.now())
-    if (ligar) void consultar()
   }
 
   const guardar = async (nova: Configuracao) => {
@@ -120,9 +119,7 @@ export function App() {
       return (
         <Ajustes
           config={config}
-          acompanhamento={acompanhamento}
           aoMudar={(c) => void guardar(c)}
-          aoAlternarAcompanhar={() => void alternarAcompanhar()}
           aoTrocarPonto={() => setTela('configurar')}
           aoVoltar={() => setTela('principal')}
         />
@@ -137,7 +134,7 @@ export function App() {
         consultando={consultando}
         acompanhamento={acompanhamento}
         agora={agora}
-        aoAlternarAcompanhar={() => void alternarAcompanhar()}
+        aoParar={() => void parar()}
       />
     )
   }

@@ -9,7 +9,7 @@ import {
   type Situacao,
 } from '@/utils/regras'
 import type { Padrao, Ponto } from '@/utils/tipos-dados'
-import { Aviso, Cartao, Letreiro, Mascote, Pilula } from './componentes'
+import { Aviso, Cartao, Letreiro, Mascote } from './componentes'
 
 const MENSAGENS: Record<Exclude<Situacao['tipo'], 'chegadas'>, { titulo: string; texto: string }> = {
   'nenhum-a-caminho': {
@@ -38,7 +38,7 @@ export function Principal({
   consultando,
   acompanhamento,
   agora,
-  aoAlternarAcompanhar,
+  aoParar,
 }: {
   config: Configuracao
   ponto: Ponto | undefined
@@ -47,7 +47,7 @@ export function Principal({
   consultando: boolean
   acompanhamento: Acompanhamento
   agora: number
-  aoAlternarAcompanhar: () => void
+  aoParar: () => void
 }) {
   const situacao = consulta?.situacao ?? null
 
@@ -70,17 +70,22 @@ export function Principal({
         />
       </Cartao>
 
-      <div className="flex items-center justify-between gap-2 px-1">
-        <small className="text-suave flex items-center gap-1.5 text-xs">
-          <span
-            className={`inline-block size-2 rounded-full ${acompanhamento.ativo ? 'bg-acao' : 'bg-cinza'}`}
-          />
-          {acompanhamento.ativo ? `Acompanhando até ${formatarHora(acompanhamento.ate)}` : 'Parado'}
-        </small>
-        <Pilula onClick={aoAlternarAcompanhar} secundaria={acompanhamento.ativo}>
-          {acompanhamento.ativo ? 'Parar' : 'Acompanhar agora'}
-        </Pilula>
-      </div>
+      <small className="text-suave flex items-center gap-1.5 px-1 text-xs">
+        <span
+          aria-hidden="true"
+          className={`inline-block size-2 shrink-0 rounded-full ${acompanhamento.ativo ? 'bg-acao' : 'bg-cinza'}`}
+        />
+        {acompanhamento.ativo ? (
+          <span>
+            Acompanhando até {formatarHora(acompanhamento.ate)} ·{' '}
+            <button type="button" onClick={aoParar} className="cursor-pointer underline underline-offset-2">
+              parar
+            </button>
+          </span>
+        ) : (
+          <span>Parado · o ícone volta a contar quando você abrir de novo</span>
+        )}
+      </small>
     </div>
   )
 }

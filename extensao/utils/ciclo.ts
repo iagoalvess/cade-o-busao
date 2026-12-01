@@ -15,8 +15,9 @@ import {
   atualizarAlvo,
   classificarSituacao,
   coresDoBadge,
+  aoAbrirPopup,
+  aoParar,
   decidirAcompanhamento,
-  DURACAO_MANUAL_MS,
   podarNotificados,
   proximoInicioHabitual,
   quemNotificar,
@@ -49,15 +50,17 @@ export async function sincronizarAlarmes(agora = Date.now()): Promise<Acompanham
   return acompanhamento
 }
 
-/** Começa o "acompanhar agora" ou para tudo (inclusive a janela habitual em curso). */
-export async function definirAcompanharAgora(ligar: boolean, agora = Date.now()): Promise<void> {
-  if (ligar) {
-    await estadoManual.setValue({ ate: agora + DURACAO_MANUAL_MS, alvo: null, habitualParadoAte: null })
-  } else {
-    const atual = await acompanhamentoAtual(agora)
-    await estadoManual.setValue({ ate: null, alvo: null, habitualParadoAte: atual.ativo ? atual.ate : null })
-    await notificadosItem.setValue({})
-  }
+/** Abrir o popup: liga (ou estende) o acompanhamento por 1 h e religa o alarme. */
+export async function ligarAoAbrir(agora = Date.now()): Promise<void> {
+  if (!(await configuracao.getValue())) return
+  await estadoManual.setValue(aoAbrirPopup(await estadoManual.getValue(), agora))
+  await sincronizarAlarmes(agora)
+}
+
+/** "parar": desliga até a próxima abertura do popup (ou a próxima janela habitual). */
+export async function pararAcompanhamento(agora = Date.now()): Promise<void> {
+  await estadoManual.setValue(aoParar(await acompanhamentoAtual(agora)))
+  await notificadosItem.setValue({})
   await sincronizarAlarmes(agora)
 }
 
@@ -66,7 +69,7 @@ export async function acompanhamentoAtual(agora = Date.now()): Promise<Acompanha
   return config ? decidirAcompanhamento(config.horarioHabitual, manual, agora) : { ativo: false }
 }
 
-/** Consulta o feed, calcula e guarda a situação. Atualiza ícone e avisos só se está acompanhando. */
+/** Consulta o feed, calcula e guarda a situação. Atualiza ícone e avisos enquanto acompanha. */
 export async function executarCiclo(agora = Date.now()): Promise<UltimaConsulta | null> {
   const config = await configuracao.getValue()
   if (!config) return null

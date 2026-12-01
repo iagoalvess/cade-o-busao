@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import type { Chegada } from './eta'
 import {
+  aoAbrirPopup,
+  aoParar,
   atualizarAlvo,
   classificarSituacao,
   coresDoBadge,
@@ -36,7 +38,7 @@ describe('decidirAcompanhamento', () => {
     expect(decidirAcompanhamento('00:10', semManual, br(23, 50)).ativo).toBe(true)
   })
 
-  it('"acompanhar agora" vale até o fim marcado', () => {
+  it('o acompanhamento ligado ao abrir vale até o fim marcado', () => {
     const manual = { ate: br(12, 30), habitualParadoAte: null }
     expect(decidirAcompanhamento(null, manual, br(12, 0))).toEqual({
       ativo: true,
@@ -45,11 +47,35 @@ describe('decidirAcompanhamento', () => {
     })
     expect(decidirAcompanhamento(null, manual, br(12, 30)).ativo).toBe(false)
   })
+})
 
-  it('"parar" na janela habitual desliga até o fim dela', () => {
-    expect(decidirAcompanhamento('18:00', { ate: null, habitualParadoAte: br(19, 0) }, br(18, 0)).ativo).toBe(
-      false,
+describe('abrir e parar', () => {
+  const parado = { ate: null, alvo: null, habitualParadoAte: null }
+
+  it('abrir o popup liga o acompanhamento por 1 h', () => {
+    const estado = aoAbrirPopup(parado, br(12, 0))
+    expect(estado).toEqual({ ate: br(13, 0), alvo: null, habitualParadoAte: null })
+    expect(decidirAcompanhamento(null, estado, br(12, 59)).ativo).toBe(true)
+  })
+
+  it('abrir de novo estende para agora + 1 h e segue o mesmo ônibus', () => {
+    const ligado = { ate: br(12, 40), alvo: { veiculo: 'A', segundos: 300 }, habitualParadoAte: null }
+    expect(aoAbrirPopup(ligado, br(12, 10))).toEqual({ ...ligado, ate: br(13, 10) })
+  })
+
+  it('parar desliga até a próxima abertura, inclusive a janela habitual em curso', () => {
+    const ligado = aoAbrirPopup(parado, br(17, 50))
+    const acompanhamento = decidirAcompanhamento('18:00', ligado, br(18, 0))
+    const depoisDeParar = aoParar(acompanhamento)
+    expect(decidirAcompanhamento('18:00', depoisDeParar, br(18, 10)).ativo).toBe(false)
+    expect(decidirAcompanhamento('18:00', aoAbrirPopup(depoisDeParar, br(18, 20)), br(18, 20)).ativo).toBe(
+      true,
     )
+  })
+
+  it('o horário habitual volta sozinho no dia seguinte, sem abrir', () => {
+    const depoisDeParar = aoParar(decidirAcompanhamento('18:00', semManual, br(18, 0)))
+    expect(decidirAcompanhamento('18:00', depoisDeParar, br(18, 0) + 24 * 3600_000).ativo).toBe(true)
   })
 })
 
