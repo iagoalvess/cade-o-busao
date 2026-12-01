@@ -1,0 +1,128 @@
+// Uma rodada de consulta: feed → tempo → ícone, aviso e alarme. Usada pelo service worker e pelo popup.
+import { browser } from 'wxt/browser'
+import {
+  configuracao,
+  estadoManual,
+  historicoLeituras,
+  notificados as notificadosItem,
+  ultimaConsulta,
+  type UltimaConsulta,
+} from './armazenamento'
+import { carregarDados } from './dados'
+import { atualizarHistorico, estimarChegadas } from './eta'
+import { buscarFeed, filtroDoPadrao } from './feed'
+import {
+  atualizarAlvo,
+  classificarSituacao,
+  decidirAcompanhamento,
+  DURACAO_MANUAL_MS,
+  podarNotificados,
+  proximoInicioHabitual,
+  quemNotificar,
+  textoBadge,
+  textoNotificacao,
+  type Acompanhamento,
+} from './regras'
+
+export const ALARME_ACOMPANHAR = 'acompanhar'
+export const ALARME_DESPERTAR = 'despertar'
+const COR_BADGE = '#FFB020'
+const COR_TEXTO_BADGE = '#12263F'
+
+/** Liga o alarme de 30 s só enquanto acompanha; fora disso, agenda o despertar do horário habitual. */
+export async function sincronizarAlarmes(agora = Date.now()): Promise<Acompanhamento> {
+  const config = await configuracao.getValue()
+  const acompanhamento = await acompanhamentoAtual(agora)
+
+  if (acompanhamento.ativo) {
+    const existente = await browser.alarms.get(ALARME_ACOMPANHAR)
+    if (!existente)
+      await browser.alarms.create(ALARME_ACOMPANHAR, { periodInMinutes: 0.5, delayInMinutes: 0.5 })
+  } else {
+    await browser.alarms.clear(ALARME_ACOMPANHAR)
+    await browser.action.setBadgeText({ text: '' })
+  }
+
+  const despertar = config ? proximoInicioHabitual(config.horarioHabitual, agora) : null
+  if (despertar === null) await browser.alarms.clear(ALARME_DESPERTAR)
+  else await browser.alarms.create(ALARME_DESPERTAR, { when: despertar })
+
+  return acompanhamento
+}
+
+/** Começa o "acompanhar agora" ou para tudo (inclusive a janela habitual em curso). */
+export async function definirAcompanharAgora(ligar: boolean, agora = Date.now()): Promise<void> {
+  if (ligar) {
+    await estadoManual.setValue({ ate: agora + DURACAO_MANUAL_MS, alvo: null, habitualParadoAte: null })
+  } else {
+    const atual = await acompanhamentoAtual(agora)
+    await estadoManual.setValue({ ate: null, alvo: null, habitualParadoAte: atual.ativo ? atual.ate : null })
+    await notificadosItem.setValue({})
+  }
+  await sincronizarAlarmes(agora)
+}
+
+export async function acompanhamentoAtual(agora = Date.now()): Promise<Acompanhamento> {
+  const [config, manual] = await Promise.all([configuracao.getValue(), estadoManual.getValue()])
+  return config ? decidirAcompanhamento(config.horarioHabitual, manual, agora) : { ativo: false }
+}
+
+/** Consulta o feed, calcula e guarda a situação. Atualiza ícone e avisos só se está acompanhando. */
+export async function executarCiclo(agora = Date.now()): Promise<UltimaConsulta | null> {
+  const config = await configuracao.getValue()
+  if (!config) return null
+
+  const carregados = await carregarDados()
+  if (!carregados.ok) {
+    const consulta: UltimaConsulta = {
+      instante: agora,
+      situacao: { tipo: 'fora-do-ar', detalhe: carregados.detalhe },
+    }
+    await ultimaConsulta.setValue(consulta)
+    return consulta
+  }
+  const { dados } = carregados
+  const padrao = dados.padroes.find((p) => p.id === config.padraoId)
+  const indicePonto = padrao ? padrao.pontos.indexOf(config.pontoId) : -1
+  if (!padrao || indicePonto < 0) {
+    const detalhe = 'O ponto ou a linha escolhidos não existem mais nos dados. Escolha de novo.'
+    const consulta: UltimaConsulta = { instante: agora, situacao: { tipo: 'fora-do-ar', detalhe } }
+    await ultimaConsulta.setValue(consulta)
+    return consulta
+  }
+
+  const feed = await buscarFeed(filtroDoPadrao(padrao, dados.padroes), agora)
+  const historico = await historicoLeituras.getValue()
+  const chegadas = feed.ok ? estimarChegadas(padrao, indicePonto, feed.leituras, historico, agora) : []
+  if (feed.ok) await historicoLeituras.setValue(atualizarHistorico(historico, feed.leituras, agora))
+
+  const consulta: UltimaConsulta = { instante: agora, situacao: classificarSituacao(feed, chegadas) }
+  await ultimaConsulta.setValue(consulta)
+
+  // "Acompanhar agora" para sozinho quando o ônibus passa.
+  const manual = await estadoManual.getValue()
+  if (manual.ate !== null && manual.ate > agora && feed.ok) {
+    const { alvo, passou } = atualizarAlvo(manual.alvo, chegadas)
+    await estadoManual.setValue({ ...manual, ate: passou ? null : manual.ate, alvo })
+  }
+
+  const acompanhamento = await sincronizarAlarmes(agora)
+  if (!acompanhamento.ativo) return consulta
+
+  await browser.action.setBadgeBackgroundColor({ color: COR_BADGE })
+  await browser.action.setBadgeTextColor?.({ color: COR_TEXTO_BADGE })
+  await browser.action.setBadgeText({ text: textoBadge(consulta.situacao) })
+
+  const jaAvisados = podarNotificados(await notificadosItem.getValue(), agora)
+  for (const chegada of quemNotificar(chegadas, config.caminhadaMin, jaAvisados)) {
+    jaAvisados[chegada.veiculo] = agora
+    await browser.notifications.create(`chegada-${chegada.veiculo}-${agora}`, {
+      type: 'basic',
+      iconUrl: browser.runtime.getURL('/icon/128.png'),
+      title: 'Uai, cadê o busão?',
+      message: textoNotificacao(padrao.linha, chegada.segundos),
+    })
+  }
+  await notificadosItem.setValue(jaAvisados)
+  return consulta
+}
