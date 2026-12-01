@@ -89,6 +89,7 @@ export function Principal({
 export function CabecalhoPrincipal({
   consulta,
   consultando,
+  aoAbrirAjustes,
 }: {
   consulta: UltimaConsulta | null
   consultando: boolean
