@@ -1,0 +1,201 @@
+<!doctype html>
+<!--
+  Imagem de compartilhamento (og:image) 1200×630 da landing.
+  Renderizar a partir da raiz do repositório:
+    chrome --headless --hide-scrollbars --allow-file-access-from-files --virtual-time-budget=3000 \
+      --force-device-scale-factor=1 --window-size=1200,630 \
+      --screenshot=site/public/og.png file:///<caminho absoluto>/marca/criativos/og/og.html
+  (--allow-file-access-from-files deixa a fonte local carregar; --virtual-time-budget espera por ela.)
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>og</title>
+    <style>
+      @font-face {
+        font-family: 'Plus Jakarta Sans';
+        font-weight: 200 800;
+        src: url('../../fontes/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');
+      }
+
+      :root {
+        --fundo: #f5f1e8;
+        --cartao: #fffdf8;
+        --texto: #12263f;
+        --suave: #55606b;
+        --linha: #d9d3c7;
+        --acao: #ffb020;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+
+      html,
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+
+      body {
+        position: relative;
+        background: var(--fundo);
+        color: var(--texto);
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-weight: 500;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .texto {
+        position: absolute;
+        left: 80px;
+        top: 92px;
+        width: 640px;
+      }
+
+      .selo {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 18px;
+        border: 1px solid var(--linha);
+        border-radius: 999px;
+        background: var(--cartao);
+        color: var(--suave);
+        font-size: 20px;
+        font-weight: 600;
+      }
+
+      .selo i {
+        width: 22px;
+        height: 12px;
+        border-radius: 999px;
+        background: var(--acao);
+      }
+
+      h1 {
+        margin-top: 30px;
+        font-size: 112px;
+        font-weight: 800;
+        line-height: 0.95;
+        letter-spacing: -0.03em;
+      }
+
+      .sublinhado {
+        position: relative;
+        z-index: 0;
+        white-space: nowrap;
+      }
+
+      .sublinhado::after {
+        content: '';
+        position: absolute;
+        inset-inline: -0.04em;
+        bottom: 0.02em;
+        height: 0.2em;
+        border-radius: 999px;
+        background: var(--acao);
+        transform: rotate(-1.5deg);
+        z-index: -1;
+      }
+
+      .virgula {
+        margin-left: -0.06em;
+      }
+
+      .apoio {
+        margin-top: 30px;
+        max-width: 560px;
+        color: var(--suave);
+        font-size: 30px;
+        line-height: 1.35;
+      }
+
+      .dominio {
+        position: absolute;
+        left: 80px;
+        bottom: 52px;
+        color: var(--suave);
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+      }
+
+      .quadro {
+        position: absolute;
+        right: 92px;
+        top: 150px;
+        width: 360px;
+        height: 360px;
+        border-radius: 72px;
+        background: var(--acao);
+        transform: rotate(4deg);
+      }
+
+      .mascote {
+        position: absolute;
+        right: 98px;
+        top: 92px;
+        width: 348px;
+      }
+
+      .cartao {
+        position: absolute;
+        left: 690px;
+        top: 452px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 22px 12px 12px;
+        border: 1px solid var(--linha);
+        border-radius: 20px;
+        background: var(--cartao);
+        box-shadow: 0 18px 30px -20px rgb(18 38 63 / 0.5);
+        transform: rotate(-3deg);
+        white-space: nowrap;
+      }
+
+      .linha {
+        padding: 4px 10px;
+        border-radius: 10px;
+        background: var(--texto);
+        color: var(--acao);
+        font-size: 22px;
+        font-weight: 800;
+      }
+
+      .cartao b {
+        display: block;
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      .cartao span.min {
+        display: block;
+        font-size: 26px;
+        font-weight: 800;
+        line-height: 1.15;
+        letter-spacing: -0.01em;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="texto">
+      <p class="selo"><i></i>Extensão do Chrome · grátis · só para BH</p>
+      <h1>Uai<span class="virgula">,</span> cadê o <span class="sublinhado">busão</span>?</h1>
+      <p class="apoio">O ícone do Chrome conta os minutos até o ônibus chegar ao seu ponto.</p>
+    </div>
+
+    <div class="quadro"></div>
+    <img class="mascote" src="../../mascote/chegando.png" alt="" />
+
+    <div class="cartao">
+      <span class="linha">9202</span>
+      <span><b>Av. Amazonas</b><span class="min">4 min</span></span>
+    </div>
+
+    <p class="dominio">cade-o-busao.pages.dev</p>
+  </body>
+</html>

@@ -39,7 +39,7 @@ export function App() {
     }
   }, [])
 
-  // Com configuração, abrir liga (ou estende) o acompanhamento por 1 h e consulta na hora, o que já
+  // Com configuração, abrir liga (ou estende) o acompanhamento por 30 min e consulta na hora, o que já
   // atualiza o ícone. Depois consulta a cada 30 s enquanto o popup está aberto.
   const chaveConsulta = config ? `${config.padraoIds.join(',')}|${config.pontoId}` : null
   useEffect(() => {

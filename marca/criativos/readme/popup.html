@@ -1,0 +1,201 @@
+<!doctype html>
+<!--
+  Print do popup para o README (docs/img/popup.png): cópia estática da tela principal
+  (extensao/entrypoints/popup/App.tsx, Principal.tsx e componentes.tsx), com os tokens de
+  extensao/entrypoints/popup/estilo.css e dados de exemplo da 9202 na Av. Amazonas 1518.
+  Renderizar a partir da raiz do repositório:
+    chrome --headless --hide-scrollbars --allow-file-access-from-files --virtual-time-budget=3000 \
+      --force-device-scale-factor=2 --window-size=340,300 \
+      --screenshot=docs/img/popup.png file:///<caminho absoluto>/marca/criativos/readme/popup.html
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>popup</title>
+    <style>
+      @font-face {
+        font-family: 'Plus Jakarta Sans';
+        font-weight: 200 800;
+        src: url('../../fontes/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');
+      }
+
+      :root {
+        --fundo: #f5f1e8;
+        --cartao: #fffdf8;
+        --texto: #12263f;
+        --marca: #12263f;
+        --suave: #55606b;
+        --linha: #d9d3c7;
+        --acao: #ffb020;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+
+      body {
+        background: var(--fundo);
+        color: var(--texto);
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-weight: 500;
+        -webkit-font-smoothing: antialiased;
+        overflow: hidden;
+      }
+
+      /* App.tsx: <main className="w-[340px] p-4"> */
+      main {
+        width: 340px;
+        padding: 16px;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      h1 {
+        font-size: 16px;
+        line-height: 24px;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+      }
+
+      .status {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--suave);
+        font-size: 12px;
+        line-height: 16px;
+      }
+
+      /* componentes.tsx: Cartao */
+      .cartao {
+        padding: 16px;
+        border-radius: 16px;
+        background: var(--cartao);
+        box-shadow:
+          0 1px 0 var(--linha),
+          0 12px 30px -18px rgb(0 0 0 / 0.4);
+      }
+
+      .topo {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .topo small {
+        color: var(--suave);
+        font-size: 12px;
+        line-height: 16px;
+      }
+
+      .topo small span.sentido {
+        display: block;
+        padding-top: 4px;
+      }
+
+      /* componentes.tsx: Letreiro */
+      .letreiro {
+        display: inline-block;
+        margin-right: 6px;
+        padding: 2px 8px;
+        border-radius: 8px;
+        background: var(--marca);
+        color: var(--acao);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      /* componentes.tsx: Mascote */
+      .mascote {
+        flex-shrink: 0;
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        transform: rotate(-3deg);
+      }
+
+      .minutos {
+        margin-top: 8px;
+        font-size: 48px;
+        line-height: 1;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+      }
+
+      .seguintes {
+        display: flex;
+        gap: 6px;
+        margin: 12px 0;
+      }
+
+      .seguintes span {
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: var(--fundo);
+        font-size: 14px;
+        line-height: 20px;
+      }
+
+      /* componentes.tsx: Aviso */
+      .aviso {
+        padding: 8px 12px;
+        border-radius: 12px;
+        background: var(--marca);
+        color: #ffe3a3;
+        font-size: 12px;
+        line-height: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Uai, Cadê o Busão?</h1>
+        <div class="status">
+          <span>Atualizado às 17:52</span>
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"
+            />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        </div>
+      </header>
+
+      <section class="cartao">
+        <div class="topo">
+          <small>
+            <span class="letreiro">9202</span>Avenida Amazonas 1518
+            <span class="sentido">sentido Pompeia (Principal)</span>
+          </small>
+          <!-- 8 min com 6 min a pé: dentro da folga do aviso, então a pose é "correndo" (regras.ts) -->
+          <img class="mascote" src="../../mascote/correndo.png" alt="" />
+        </div>
+        <p class="minutos">8 min</p>
+        <div class="seguintes">
+          <span>depois 15 min</span>
+          <span>23 min</span>
+        </div>
+        <div class="aviso">Hora de sair às 17:54 (6 min a pé)</div>
+      </section>
+    </main>
+  </body>
+</html>

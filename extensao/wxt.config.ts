@@ -12,5 +12,21 @@ export default defineConfig({
     description: 'Os minutos até o seu ônibus chegar ao ponto, direto no ícone. Feito para BH.',
     permissions: ['storage', 'alarms', 'notifications'],
     host_permissions: ['https://temporeal.pbh.gov.br/*'],
+    // Ícones em public/icon/ (fontes em marca/icones/). O de 24 px é só da barra, para telas em 150%.
+    action: {
+      default_icon: { 16: 'icon/16.png', 24: 'icon/24.png', 32: 'icon/32.png' },
+    },
+  },
+  hooks: {
+    // O WXT acharia o 24.png em public/icon/ e o juntaria aos `icons`; lá ficam só 16, 32, 48 e 128.
+    'build:manifestGenerated': (_wxt, manifest) => {
+      manifest.icons = { 16: 'icon/16.png', 32: 'icon/32.png', 48: 'icon/48.png', 128: 'icon/128.png' }
+    },
+  },
+  // O .zip do GitHub Releases: sem source maps e sem o zip de código-fonte.
+  zip: {
+    artifactTemplate: 'cade-o-busao-v{{version}}.zip',
+    exclude: ['**/*.map'],
+    zipSources: false,
   },
 })
