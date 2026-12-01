@@ -72,8 +72,9 @@
 /* Contagem regressiva da demonstração: uma faixa de valores que sobe um degrau a cada 2 s. */
 .contador {
   display: inline-block;
-  height: 1em;
-  line-height: 1;
+  /* 1.2em: deixa espaço para letras que descem da linha (g, p, q) */
+  height: 1.2em;
+  line-height: 1.2;
   overflow: hidden;
   vertical-align: top;
 }
@@ -85,7 +86,7 @@
 
 .contador-faixa > span {
   display: block;
-  height: 1em;
+  height: 1.2em;
 }
 
 @keyframes contar {
@@ -93,7 +94,7 @@
     transform: translateY(0);
   }
   to {
-    transform: translateY(-5em);
+    transform: translateY(-6em);
   }
 }
 

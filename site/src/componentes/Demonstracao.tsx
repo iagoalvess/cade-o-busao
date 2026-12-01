@@ -56,7 +56,7 @@ function Popup() {
         <span className="bg-texto text-acao rounded-lg px-2 py-0.5 font-extrabold">9202</span>
         Av. Amazonas, 1500
       </p>
-      <p className="mt-3 text-5xl font-extrabold tracking-tight">
+      <p className="mt-3 text-6xl font-extrabold tracking-tighter">
         <Contador valores={MINUTOS.map((m) => (m === 'já' ? 'agora' : `${m} min`))} />
       </p>
       <p className="mt-3 flex flex-wrap gap-1.5 text-sm">
