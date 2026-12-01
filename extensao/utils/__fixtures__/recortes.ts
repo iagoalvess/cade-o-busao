@@ -5,6 +5,7 @@ import dtRecuaMuito from '../../../dados/fixtures/dt-recua-muito.json'
 import dtRecuaPouco from '../../../dados/fixtures/dt-recua-pouco.json'
 import paradoNoPonto from '../../../dados/fixtures/parado-no-ponto.json'
 import pontoRepetido from '../../../dados/fixtures/ponto-repetido.json'
+import someAntesDeChegar from '../../../dados/fixtures/some-antes-de-chegar.json'
 import terminalDtZero from '../../../dados/fixtures/terminal-dt-zero.json'
 import {
   atualizarMemoria,
@@ -33,6 +34,8 @@ export interface Recorte {
   padrao: Padrao & { coords: number[][] }
   leituras: (string | number)[][]
   esperado: Esperado[]
+  /** só nos recortes do pico: [hora da coleta, HR do ônibus nela ou null se ele não veio] (respostas completas) */
+  coletas?: [string, string | null][]
 }
 
 export const RECORTES = {
@@ -42,6 +45,7 @@ export const RECORTES = {
   dtRecuaPouco,
   paradoNoPonto,
   pontoRepetido,
+  someAntesDeChegar,
   terminalDtZero,
 } as unknown as Record<string, Recorte>
 

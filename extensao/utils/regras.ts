@@ -116,6 +116,16 @@ export function atualizarAlvo(
   return { alvo: primeiro ? seguir(primeiro) : null, passou: false, semSinal: false }
 }
 
+/**
+ * Frase do popup para o ônibus seguido que sumiu sem ter passado (caso 2.4, "sem sinal").
+ * `segundos`: a última previsão dele, de quando ainda aparecia.
+ */
+export function textoAlvoSemSinal(segundos: number): string {
+  const minutos = minutosAte(segundos)
+  const quem = minutos < 1 ? 'O busão que estava chegando' : `O busão que vinha a ${minutos} min`
+  return `${quem} parou de dar sinal. Fica de olho na rua.`
+}
+
 // ---------- O que mostrar ----------
 
 export type Situacao =

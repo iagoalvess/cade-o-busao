@@ -104,7 +104,12 @@ export async function executarCiclo(agora = Date.now()): Promise<UltimaConsulta 
   // Resposta parcial: nada muda (nem badge, nem memória).
   if (passo.descartado || !passo.situacao) return ultimaConsulta.getValue()
 
-  const consulta: UltimaConsulta = { instante: agora, situacao: passo.situacao }
+  const alvo = passo.estado.manual.alvo
+  const consulta: UltimaConsulta = {
+    instante: agora,
+    situacao: passo.situacao,
+    ...(passo.alvoSemSinal && alvo ? { alvoSemSinal: { segundos: alvo.segundos } } : {}),
+  }
   await Promise.all([
     memoriaEta.setValue(passo.estado.memoria),
     totaisFeed.setValue(passo.estado.totais),

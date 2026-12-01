@@ -6,6 +6,7 @@ import {
   minutosAte,
   onibusParaSair,
   poseDoMascote,
+  textoAlvoSemSinal,
   type Situacao,
 } from '@/utils/regras'
 import type { Padrao, Ponto } from '@/utils/tipos-dados'
@@ -64,6 +65,7 @@ export function Principal({
           caminhadaMin={config.caminhadaMin}
           agora={agora}
         />
+        {consulta?.alvoSemSinal && <SemSinal segundos={consulta.alvoSemSinal.segundos} />}
       </Cartao>
     </div>
   )
@@ -170,6 +172,15 @@ function Conteudo({
         <HoraDeSair saida={saida} chegada={agora + paraSair.segundos * 1000} agora={agora} />
       )}
     </>
+  )
+}
+
+/** O ônibus seguido sumiu sem passar (caso 2.4): pode estar chegando sem mandar a posição. */
+function SemSinal({ segundos }: { segundos: number }) {
+  return (
+    <output className="bg-fundo mt-2 block rounded-xl px-3 py-2 text-xs">
+      {textoAlvoSemSinal(segundos)}
+    </output>
   )
 }
 

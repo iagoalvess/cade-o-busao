@@ -1,6 +1,6 @@
 # Recortes reais do feed para testes
 
-Leituras reais do feed da PBH, coletadas em 01/12/2026 entre 12:32 e 14:47, uma a cada 30 s. É a rodada 1 do backtest; o método está em [`docs/algoritmo-eta.md`](../../docs/algoritmo-eta.md). Cada arquivo traz um caso de borda e serve de entrada para os testes do Vitest de `extensao/utils/eta.ts` e `regras.ts`.
+Leituras reais do feed da PBH, coletadas em 01/12/2026, uma a cada 30 s: a rodada 1 do backtest (meio-dia, 12:32–14:47) e, no `some-antes-de-chegar.json`, a rodada 2 (pico, 16:55–19:10); o método está em [`docs/algoritmo-eta.md`](../../docs/algoritmo-eta.md). Cada arquivo traz um caso de borda e serve de entrada para os testes do Vitest de `extensao/utils/eta.ts` e `regras.ts`.
 
 | Arquivo | Caso (`docs/backtest-casos.md`) | O que mostra |
 |---|---|---|
@@ -11,6 +11,7 @@ Leituras reais do feed da PBH, coletadas em 01/12/2026 entre 12:32 e 14:47, uma 
 | `dt-recua-pouco.json` | 1.3 | O `DT` cai 35 m (2874 → 2839) sem viagem nova. É ruído, e o ônibus não pode "voltar" |
 | `dt-recua-muito.json` | 1.3, 2.3 | O `DT` cai de 29506 para 20510 sem voltar ao início. Raro (11 em 440 mil pares de leituras) |
 | `dt-preso-no-fim.json` | 2.2 | `1502-01:0` chega ao fim da rota, e o `DT` fica no comprimento total até a próxima viagem |
+| `some-antes-de-chegar.json` | 2.4 (pico) | `8208-01:1`, NV 11377, fica fora de 7 respostas completas seguidas (17:21–17:24) a ~950 m do ponto, volta e passa às 17:24:38. É o "sem sinal" do ônibus seguido. Tem também `coletas` |
 
 ## Formato (JSON, um caso por arquivo)
 
@@ -45,4 +46,5 @@ Leituras reais do feed da PBH, coletadas em 01/12/2026 entre 12:32 e 14:47, uma 
 
 - Os horários estão em `AAAAMMDDhhmmss`, horário de Brasília, como o `HR` do feed. Leia com `lerHorarioFeed`.
 - `chegadaFisica` e `saidaFisica` são a verdade de campo: o GPS do ônibus a menos de 35 m do ponto. Um teste da regra "passou" deve dar o ônibus como passado depois de `saidaFisica`, nunca antes de `chegadaFisica`.
-- Os arquivos foram gerados por `bt_fixtures.py`, fora do repositório (caminho em `docs/algoritmo-eta.md`). Tamanho total: ~53 KB.
+- Só no recorte do pico: `coletas` = `[hora da coleta, HR do ônibus nela ou null]`, uma por resposta **completa** do feed (as parciais, caso 2.4, ficam de fora). `null` = o ônibus não veio naquela resposta. A `dist` desse recorte já vem com o fator do padrão juntando as duas rodadas (`fator` 0,9688), sem `fatorProposto`.
+- Os arquivos foram gerados por `bt_fixtures.py` e `bt_fixture_semsinal.py` (pico), fora do repositório (caminho em `docs/algoritmo-eta.md`). Tamanho total: ~60 KB.

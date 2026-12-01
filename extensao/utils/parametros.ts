@@ -1,5 +1,5 @@
-// Todos os números do tempo de chegada, num lugar só. Origem: docs/algoritmo-eta.md (rodada 1, meio-dia).
-// A rodada 2 (pico) só troca valores aqui.
+// Todos os números do tempo de chegada, num lugar só. Origem: docs/algoritmo-eta.md, rodadas 1 (meio-dia)
+// e 2 (pico). A rodada 2 confirmou todos os valores: um parâmetro só para as duas faixas horárias.
 export const PARAMETROS_ETA = {
   /** GPS a menos disto do ponto = ônibus no ponto (verdade de campo do backtest). */
   raioGpsM: 35,

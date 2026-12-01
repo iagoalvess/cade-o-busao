@@ -24,6 +24,8 @@ export type EstadoManual = EstadoDoManual
 export interface UltimaConsulta {
   instante: number
   situacao: Situacao
+  /** o ônibus seguido sumiu sem passar há mais de 60 s: a última previsão dele, em segundos */
+  alvoSemSinal?: { segundos: number }
 }
 
 /** Versão 1 (até 01/12/2026) guardava um padrão só. */

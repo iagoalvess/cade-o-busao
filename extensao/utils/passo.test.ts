@@ -56,4 +56,15 @@ describe('passoDoCiclo', () => {
     expect(r.estado.memoria.veiculos.A?.dt).toBe(1500)
     expect(r.estado.manual.alvo).toMatchObject({ veiculo: 'A', segundos: 960 })
   })
+
+  it('o ônibus seguido some por mais de 60 s sem passar: alvo sem sinal, ainda seguido', () => {
+    const outro = { ...onibus, veiculo: 'B', distancia: 500 }
+    const semOA: FeedLido = { ...feed(2570), leituras: [outro] }
+    const alvo = { veiculo: 'A', segundos: 120, padraoId: IDA.id, indice: 3, vistoEm: AGORA - 90_000 }
+    const sumido = { ...estado.manual, alvo }
+    const r = passoDoCiclo({ ...estado, manual: sumido }, alvos, semOA, AGORA)
+    expect(r.alvoSemSinal).toBe(true)
+    expect(r.estado.manual.alvo).toMatchObject({ veiculo: 'A', segundos: 120 })
+    expect(r.situacao?.tipo).toBe('chegadas')
+  })
 })

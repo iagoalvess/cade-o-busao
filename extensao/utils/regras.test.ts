@@ -1,15 +1,18 @@
 import { describe, expect, it } from 'vitest'
-import { memoriaVazia, type Chegada, type MemoriaEta } from './eta'
+import { RECORTES, alvoDo, instante, leiturasDo } from './__fixtures__/recortes'
+import { atualizarMemoria, estimarChegadasDoGrupo, memoriaVazia, type Chegada, type MemoriaEta } from './eta'
 import {
   aoAbrirPopup,
   aoParar,
   atualizarAlvo,
   classificarSituacao,
+  type Alvo,
   coresDoBadge,
   decidirAcompanhamento,
   horaDeSairAgora,
   poseDoMascote,
   proximoInicioHabitual,
+  textoAlvoSemSinal,
   textoBadge,
 } from './regras'
 
@@ -147,6 +150,46 @@ describe('atualizarAlvo', () => {
       alvo: { veiculo: 'B' },
       passou: false,
     })
+  })
+})
+
+describe('textoAlvoSemSinal', () => {
+  it('diz a última previsão do ônibus que sumiu, em minutos', () => {
+    expect(textoAlvoSemSinal(150)).toBe('O busão que vinha a 3 min parou de dar sinal. Fica de olho na rua.')
+    expect(textoAlvoSemSinal(20)).toBe('O busão que estava chegando parou de dar sinal. Fica de olho na rua.')
+  })
+})
+
+describe('recorte real do pico: o ônibus seguido some antes de chegar', () => {
+  it('fica "sem sinal" depois de 60 s sumido, nunca "passou" sumido e passa depois de voltar', () => {
+    // 8208-01:1, NV 11377: fora de 7 respostas completas seguidas (17:21–17:24) antes de chegar às 17:24:38.
+    const r = RECORTES.someAntesDeChegar!
+    const e = r.esperado[0]!
+    const grupo = alvoDo(r, [e.indicePonto])
+    const porHr = new Map(leiturasDo(r).map((l) => [l.instante, l]))
+    let memoria = memoriaVazia()
+    let alvo: Alvo | null = null
+    const ciclos = (r.coletas ?? []).map(([coleta, hrOnibus]) => {
+      const agora = instante(coleta)
+      const lida = hrOnibus === null ? undefined : porHr.get(instante(hrOnibus))
+      const leituras = lida ? [lida] : []
+      memoria = atualizarMemoria(memoria, [grupo], leituras, agora)
+      const resultado = atualizarAlvo(
+        alvo,
+        estimarChegadasDoGrupo([grupo], leituras, memoria, agora),
+        memoria,
+        agora,
+      )
+      alvo = resultado.alvo
+      return { agora, presente: lida !== undefined, ...resultado }
+    })
+
+    const sumido = ciclos.filter((c) => !c.presente)
+    expect(sumido.length).toBeGreaterThanOrEqual(3)
+    expect(sumido.some((c) => c.semSinal)).toBe(true)
+    expect(ciclos.filter((c) => c.semSinal && c.presente)).toEqual([])
+    expect(ciclos.filter((c) => c.passou && c.agora < instante(e.chegadaFisica))).toEqual([])
+    expect(ciclos.some((c) => c.passou && c.agora > instante(e.saidaFisica))).toBe(true)
   })
 })
 
