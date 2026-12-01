@@ -1,0 +1,10 @@
+{
+  "name": "dados",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "gerar": "node src/gerar.ts",
+    "typecheck": "tsc --noEmit"
+  }
+}

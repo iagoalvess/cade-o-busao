@@ -1,0 +1,12 @@
+node_modules
+package-lock.json
+.output
+.wxt
+dist
+coverage
+extensao/public/dados
+
+# Fora do escopo do código: cuidados à mão
+marca
+docs
+PLANO.md

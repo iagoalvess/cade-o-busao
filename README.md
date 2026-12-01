@@ -1,120 +1,38 @@
-# BusTracker
+# Uai, Cadê o Busão?
 
-Sistema de rastreamento de ônibus em tempo real para Belo Horizonte, utilizando dados da API pública da PBH (Prefeitura de Belo Horizonte).
+Extensão do Chrome (e do Edge) para quem pega ônibus em Belo Horizonte: você escolhe o seu ponto e a sua linha, e o ícone mostra quantos minutos faltam para o ônibus chegar. Sem servidor e sem conta: a extensão lê direto o feed público da PBH.
 
-## Descrição
+**Status:** em construção. O plano completo está em [`PLANO.md`](PLANO.md). A versão anterior (BusTracker, em .NET) está na tag `v1`.
 
-O BusTracker é composto por três componentes principais:
-
-- **BusTracker.API** - API REST para consulta de paradas, linhas e previsões de chegada
-- **BusTracker.Worker** - Serviço em background que coleta posições dos ônibus em tempo real
-- **BusTracker.DataImporter** - Utilitário para importar dados GTFS (paradas, linhas e rotas)
-
-## Tecnologias
-
-- .NET 10
-- PostgreSQL com PostGIS (suporte geoespacial)
-- Entity Framework Core
-- NetTopologySuite
-
-## Estrutura do Projeto
+## Estrutura
 
 ```
-BusTracker/
-   BusTracker.API/            # API REST
-   BusTracker.Worker/         # Serviço de coleta de dados
-   BusTracker.DataImporter/   # Importador de dados GTFS
-   BusTracker.Core/           # Entidades, interfaces e DTOs
-   BusTracker.Infrastructure/ # Repositórios e serviços
+extensao/   extensão (WXT, React, TypeScript, Tailwind, Manifest V3)
+dados/      script que transforma o GTFS da PBH em JSON para a extensão
+site/       página de apresentação (Vite, React, Tailwind)
+marca/      identidade visual: mascote, paleta e referências
+docs/       investigações e decisões (fase 0)
 ```
 
-## Pré-requisitos
+## Comandos
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download)
-- [PostgreSQL](https://www.postgresql.org/download/) com extensão PostGIS
-- Dados GTFS da BHTrans (para importação inicial)
+Requer Node 22.18 ou mais novo.
 
-## Como Executar
+```sh
+npm install                 # instala os três pacotes (npm workspaces)
+npm run dev -w extensao     # extensão em modo de desenvolvimento
+npm run dev -w site         # página de apresentação
+npm run gerar -w dados      # gera extensao/public/dados/*.json
 
-### 1. Configurar o Banco de Dados
-
-Crie um banco PostgreSQL com PostGIS:
-
-```sql
-CREATE DATABASE bustrackerdb;
-\c bustrackerdb
-CREATE EXTENSION postgis;
+npm run lint                # oxlint
+npm run format              # Prettier (format:check só confere)
+npm run typecheck           # tsc --noEmit em cada pacote
+npm run test                # Vitest
+npm run build               # extensão em extensao/.output/chrome-mv3 e site em site/dist
 ```
 
-### 2. Configurar Connection String
+Para testar a extensão no navegador: `chrome://extensions` → modo do desenvolvedor → "Carregar sem compactação" → `extensao/.output/chrome-mv3`.
 
-Edite os arquivos `appsettings.json` nos projetos `BusTracker.API` e `BusTracker.Worker` se necessário:
+## Dados
 
-```json
-{
-  "ConnectionStrings": {
-    "DefaultConnection": "Host=localhost;Port=5432;Database=bustrackerdb;Username=postgres;Password=123"
-  }
-}
-```
-
-### 3. Aplicar Migrations
-
-```bash
-cd BusTracker.API
-dotnet ef database update --project ../BusTracker.Infrastructure
-```
-
-### 4. Importar Dados GTFS
-
-Coloque os arquivos GTFS (`stops.txt`, `routes.txt`, `trips.txt`, `stop_times.txt`) na pasta `BusTracker.DataImporter/Data/` e execute:
-
-```bash
-cd BusTracker.DataImporter
-dotnet run
-```
-
-### 5. Executar os Serviços
-
-**Terminal 1 - API:**
-```bash
-cd BusTracker.API
-dotnet run
-```
-
-**Terminal 2 - Worker:**
-```bash
-cd BusTracker.Worker
-dotnet run
-```
-
-## Documentação da API
-
-Após iniciar a API, acesse a documentação Swagger em:
-
-- http://localhost:5286/swagger
-
-## Endpoints Principais
-
-| Método | Endpoint | Descrição |
-|--------|----------|-----------|
-| GET | `/api/bus/stops` | Busca as paradas |
-| GET | `/api/bus/stops/{stopId}/lines` | Lista linhas que passam em uma parada |
-| GET | `/api/bus/lines/{lineNumber}/stops` | Lista paradas de uma linha |
-| GET | `/api/bus/lines` | Lista todas as linhas |
-| GET | `/api/bus/predictions` | Previsão de chegada de ônibus |
-
-## Configurações
-
-As principais configurações estão em `appsettings.json`:
-
-```json
-{
-  "BusTracker": {
-    "PbhDataUrl": "https://temporeal.pbh.gov.br/?param=C",
-    "UpdateIntervalSeconds": 30,
-    "PositionRetentionMinutes": 10,
-    "PredictionTimeWindowMinutes": 5
-  }
-}
-```
+Os dados vêm da Prefeitura de Belo Horizonte, no portal [dados.pbh.gov.br](https://dados.pbh.gov.br): o GTFS estático e a posição dos ônibus em tempo real (SUMOB), sob licença CC-BY. Detalhes, endereços e limitações em [`docs/fase-0.md`](docs/fase-0.md).

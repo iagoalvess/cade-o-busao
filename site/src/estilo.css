@@ -1,0 +1,13 @@
+@import 'tailwindcss';
+
+/* Paleta da marca (PLANO.md, seção 2). Os mesmos tokens estão em extensao/entrypoints/popup/estilo.css. */
+@theme {
+  --color-fundo: #f5f1e8;
+  --color-cartao: #fffdf8;
+  --color-texto: #12263f;
+  --color-marca: #12263f;
+  --color-suave: #55606b;
+  --color-linha: #d9d3c7;
+  --color-acao: #ffb020;
+  --color-cinza: #a7a59d;
+}
