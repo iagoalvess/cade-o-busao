@@ -1,0 +1,219 @@
+<!doctype html>
+<!--
+  Chrome Web Store, print 3 de 3 (1280×800): a primeira configuração, em dois passos lado a lado.
+  Copia a tela Configurar (extensao/entrypoints/popup/Configurar.tsx). Dados reais do bh.json:
+  a busca "amazonas 15" devolve estes 6 pontos nesta ordem, e as linhas são as convencionais que
+  passam na Avenida Amazonas 1518 (as do MOVE, 5250 e 5401, ficaram de fora do recorte).
+  Os sentidos foram encurtados (o GTFS traz variantes como "Carnaval" no nome).
+  Renderizar: sh render.sh 03-configurar
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>03-configurar</title>
+    <link rel="stylesheet" href="../linkedin/carrossel/base.css" />
+    <link rel="stylesheet" href="loja.css" />
+    <style>
+      .texto {
+        width: 330px;
+      }
+
+      .texto h1 {
+        font-size: 54px;
+      }
+
+      .texto p {
+        font-size: 24px;
+      }
+
+      /* Cada popup em 1,12 do tamanho real; left e top também são multiplicados pelo zoom. */
+      .passo {
+        position: absolute;
+        zoom: 1.12;
+      }
+
+      .passo.um {
+        left: calc(420px / 1.12);
+        top: calc(150px / 1.12);
+      }
+
+      .passo.dois {
+        left: calc(835px / 1.12);
+        top: calc(110px / 1.12);
+      }
+
+      .rotulo {
+        position: absolute;
+        top: -34px;
+        left: 4px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--suave);
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      .rotulo b {
+        display: grid;
+        width: 24px;
+        height: 24px;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--texto);
+        color: var(--fundo);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .intro {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .intro h3 {
+        font-size: 18px;
+        line-height: 1.25;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+      }
+
+      .intro small {
+        color: var(--suave);
+        font-size: 14px;
+      }
+
+      .busca {
+        width: 100%;
+        padding: 8px 16px;
+        border: 1px solid var(--acao);
+        border-radius: 999px;
+        background: var(--fundo);
+        font-size: 14px;
+        line-height: 20px;
+      }
+
+      .busca::after {
+        content: '';
+        display: inline-block;
+        width: 1.5px;
+        height: 16px;
+        margin-left: 1px;
+        background: var(--texto);
+        vertical-align: -3px;
+      }
+
+      ul {
+        margin-top: 8px;
+        padding: 0;
+        list-style: none;
+      }
+
+      li {
+        padding: 6px 8px;
+        border-radius: 8px;
+        font-size: 14px;
+        line-height: 20px;
+      }
+
+      li.ativo {
+        background: var(--fundo);
+        box-shadow: inset 0 0 0 2px var(--acao);
+      }
+
+      li small {
+        display: block;
+        color: var(--suave);
+        font-size: 12px;
+        line-height: 16px;
+      }
+
+      .botoes {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 12px;
+      }
+
+      .pilula {
+        padding: 10px 16px;
+        border-radius: 999px;
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 700;
+        box-shadow: inset 0 0 0 2px var(--linha);
+      }
+
+      .seta {
+        position: absolute;
+        left: 0;
+        top: 0;
+        overflow: visible;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="selo"><img src="../../logos/simbolo.png" alt="" />Uai, Cadê o Busão?</div>
+
+    <div class="texto">
+      <h1>Escolha o ponto e a <span class="sublinhado">linha</span><span class="p">.</span> Uma vez só<span class="p">.</span></h1>
+      <p>Busque pelo endereço, escolha a linha e diga quantos minutos leva a pé.</p>
+    </div>
+
+    <div class="passo um">
+      <span class="rotulo"><b>1</b>O seu ponto</span>
+      <div class="popup">
+        <header><h2>Uai, Cadê o Busão?</h2></header>
+        <div class="intro">
+          <img class="mascote" src="../../mascote/esperando.png" alt="" />
+          <div>
+            <h3>Qual é o seu ponto?</h3>
+            <small>Busque por um trecho do endereço.</small>
+          </div>
+        </div>
+        <section class="cartao">
+          <div class="busca">amazonas 15</div>
+          <ul>
+            <li>Avenida Amazonas 5154</li>
+            <li>Avenida Amazonas 5155</li>
+            <li>Avenida Amazonas 3155</li>
+            <li>Avenida Amazonas 9615</li>
+            <li>Avenida Amazonas 1580</li>
+            <li class="ativo">Avenida Amazonas 1518</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <div class="passo dois">
+      <span class="rotulo"><b>2</b>A sua linha</span>
+      <div class="popup">
+        <header><h2>Uai, Cadê o Busão?</h2></header>
+        <div class="intro">
+          <img class="mascote" src="../../mascote/esperando.png" alt="" />
+          <div>
+            <h3>E a sua linha?</h3>
+            <small>Avenida Amazonas 1518</small>
+          </div>
+        </div>
+        <section class="cartao">
+          <ul style="margin-top: 0">
+            <li><span class="letreiro">8203</span>Renascença/Buritis<small>sentido Buritis</small></li>
+            <li><span class="letreiro">8205</span>Maria Goretti/Nova Granada<small>sentido Nova Granada</small></li>
+            <li><span class="letreiro">9201</span>Baleia/Nova Granada<small>sentido Nova Granada</small></li>
+            <li class="ativo"><span class="letreiro">9202</span>Pompéia/Jardim América<small>sentido Pompeia (Principal)</small></li>
+            <li><span class="letreiro">9204</span>Santa Efigênia/Estoril<small>sentido Estoril</small></li>
+          </ul>
+        </section>
+        <div class="botoes"><span class="pilula">Voltar</span></div>
+      </div>
+    </div>
+
+    <svg class="seta" width="1280" height="800" aria-hidden="true">
+      <path d="M806 560 C 828 560, 836 520, 843 492" fill="none" stroke="#FFB020" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 11" />
+    </svg>
+
+    <p class="rodape"><i></i>Grátis · sem cadastro · só para BH</p>
+  </body>
+</html>

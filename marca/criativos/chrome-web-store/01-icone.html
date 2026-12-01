@@ -1,0 +1,146 @@
+<!doctype html>
+<!--
+  Chrome Web Store, print 1 de 3 (1280×800): o ícone com os minutos na barra.
+  Cena igual à da imagem 1 do carrossel (../linkedin/carrossel/01-icone.html). Agora 15:46, ônibus em 4 min.
+  Renderizar: sh render.sh 01-icone
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>01-icone</title>
+    <link rel="stylesheet" href="../linkedin/carrossel/base.css" />
+    <link rel="stylesheet" href="loja.css" />
+    <style>
+      .foco {
+        position: absolute;
+        left: 798px;
+        top: 66px;
+        width: 76px;
+        height: 76px;
+        border: 5px solid var(--acao);
+        border-radius: 50%;
+      }
+
+      .fio {
+        position: absolute;
+        left: 0;
+        top: 0;
+        overflow: visible;
+      }
+
+      .lupa {
+        position: absolute;
+        left: 470px;
+        top: 250px;
+        display: grid;
+        width: 380px;
+        height: 380px;
+        place-items: center;
+        border: 6px solid var(--acao);
+        border-radius: 50%;
+        background: var(--cartao);
+        box-shadow: var(--sombra);
+      }
+
+      .lupa .extensao {
+        width: 210px;
+        height: 210px;
+      }
+
+      .lupa .extensao img {
+        width: 136px;
+        height: 136px;
+      }
+
+      .lupa .badge {
+        right: -26px;
+        bottom: -14px;
+        min-width: 96px;
+        padding: 4px 18px;
+        border-radius: 22px;
+        font-size: 66px;
+      }
+
+      .legenda {
+        position: absolute;
+        left: 40px;
+        top: 520px;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 18px 28px 18px 18px;
+        border: 1.5px solid var(--linha);
+        border-radius: 26px;
+        background: var(--cartao);
+        box-shadow: var(--sombra);
+        transform: rotate(-2deg);
+      }
+
+      .legenda .letreiro {
+        margin: 0;
+        padding: 6px 14px;
+        border-radius: 12px;
+        font-size: 28px;
+      }
+
+      .legenda b {
+        display: block;
+        font-size: 24px;
+        font-weight: 700;
+      }
+
+      .legenda span.min {
+        display: block;
+        font-size: 36px;
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="selo"><img src="../../logos/simbolo.png" alt="" />Uai, Cadê o Busão?</div>
+
+    <div class="texto">
+      <h1>Você trabalhando<span class="p">.</span> O <span class="sublinhado">busão</span> vindo<span class="p">.</span></h1>
+      <p>O ícone na barra conta os minutos até o seu ônibus chegar ao ponto.</p>
+    </div>
+
+    <div class="palco">
+      <div class="janela">
+        <div class="abas">
+          <span class="semaforo"><i style="background: #ff5f57"></i><i style="background: #febc2e"></i><i style="background: #28c840"></i></span>
+          <span class="aba">Planilha do trabalho</span>
+        </div>
+        <div class="barra">
+          <span class="endereco">docs.exemplo.com/planilha</span>
+          <span class="bolinha"></span>
+          <span class="extensao"><img src="../../icones/icone-32.svg" alt="" /><span class="badge">4</span></span>
+          <span class="perfil"></span>
+        </div>
+        <div class="planilha">
+          <div class="menu"><i style="width: 60px"></i><i style="width: 80px"></i><i style="width: 52px"></i><i style="width: 90px"></i><i style="width: 70px"></i></div>
+          <div class="grade" id="grade"></div>
+        </div>
+      </div>
+
+      <span class="foco"></span>
+      <svg class="fio" width="936" height="790" aria-hidden="true">
+        <path d="M836 146 C 836 200, 780 220, 740 256" fill="none" stroke="#FFB020" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 12" />
+      </svg>
+
+      <div class="lupa">
+        <span class="extensao"><img src="../../icones/icone-32.svg" alt="" /><span class="badge">4</span></span>
+      </div>
+
+      <div class="legenda">
+        <span class="letreiro">9202</span>
+        <span><b>Av. Amazonas</b><span class="min">chega em 4 min</span></span>
+      </div>
+    </div>
+
+    <p class="rodape"><i></i>Grátis · sem cadastro · só para BH</p>
+
+    <script src="planilha.js"></script>
+  </body>
+</html>

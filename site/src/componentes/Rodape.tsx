@@ -81,6 +81,11 @@ export function Rodape() {
               </a>
             </li>
             <li>
+              <a href="/privacidade" className="text-texto underline">
+                Privacidade
+              </a>
+            </li>
+            <li>
               Feito em BH por{' '}
               <a
                 href={LINKS.autor}

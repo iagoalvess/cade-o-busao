@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacidade · Uai, Cadê o Busão?</title>
+    <meta
+      name="description"
+      content="Política de privacidade da extensão Uai, Cadê o Busão?: nada é coletado, a configuração fica só no seu navegador."
+    />
+    <meta name="theme-color" content="#f5f1e8" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icones/icone-32.png" />
+    <style>
+      @font-face {
+        font-family: 'Plus Jakarta Sans';
+        font-style: normal;
+        font-weight: 200 800;
+        font-display: swap;
+        src: url('/fontes/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');
+      }
+
+      :root {
+        --fundo: #f5f1e8;
+        --cartao: #fffdf8;
+        --texto: #12263f;
+        --suave: #55606b;
+        --linha: #d9d3c7;
+        --acao: #ffb020;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--fundo);
+        color: var(--texto);
+        font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
+        font-weight: 500;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 40px 16px 80px;
+      }
+
+      .marca {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--texto);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        text-decoration: none;
+      }
+
+      .marca img {
+        width: 36px;
+        height: 36px;
+      }
+
+      h1,
+      h2 {
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+      }
+
+      h1 {
+        margin: 40px 0 8px;
+        font-size: clamp(2.25rem, 7vw, 3.25rem);
+      }
+
+      .data {
+        margin: 0 0 32px;
+        color: var(--suave);
+      }
+
+      .cartao {
+        padding: 24px;
+        border: 1px solid var(--linha);
+        border-radius: 24px;
+        background: var(--cartao);
+      }
+
+      .cartao + .cartao {
+        margin-top: 16px;
+      }
+
+      h2 {
+        margin: 0 0 8px;
+        font-size: 1.25rem;
+      }
+
+      p,
+      ul {
+        margin: 0;
+        color: var(--suave);
+      }
+
+      p + p,
+      p + ul,
+      ul + p {
+        margin-top: 10px;
+      }
+
+      ul {
+        padding-left: 1.2em;
+      }
+
+      li + li {
+        margin-top: 4px;
+      }
+
+      strong,
+      a {
+        color: var(--texto);
+      }
+
+      a {
+        font-weight: 700;
+      }
+
+      code {
+        font-family: ui-monospace, Consolas, monospace;
+        font-size: 0.9em;
+        overflow-wrap: anywhere;
+      }
+
+      .resumo {
+        margin-bottom: 16px;
+        border: 2px solid var(--acao);
+      }
+
+      .resumo p {
+        color: var(--texto);
+        font-size: 1.125rem;
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--texto);
+        outline-offset: 3px;
+        border-radius: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="marca" href="/"
+        ><img src="/simbolo-96.png" alt="" width="36" height="36" />Uai, Cadê o Busão?</a
+      >
+
+      <h1>Privacidade</h1>
+      <p class="data">Atualizada em 1º de dezembro de 2026.</p>
+
+      <section class="cartao resumo">
+        <p>
+          <strong>Em uma frase:</strong> a extensão não coleta nenhum dado seu. O que você configura fica só
+          no seu navegador, e a única coisa que ela busca na internet é o feed público dos ônibus da
+          Prefeitura de Belo Horizonte.
+        </p>
+      </section>
+
+      <section class="cartao">
+        <h2>O que a extensão guarda, e onde</h2>
+        <ul>
+          <li>
+            <strong>A sua configuração</strong>: o ponto, a linha, os minutos a pé até o ponto e o horário
+            habitual (se você informar). Fica no armazenamento local da extensão no seu navegador
+            (<code>chrome.storage.local</code>).
+          </li>
+          <li>
+            <strong>O estado do acompanhamento</strong>: a última leitura dos ônibus da sua linha e a memória
+            que a conta do tempo usa. Fica no armazenamento de sessão (<code>chrome.storage.session</code>) e
+            some quando você fecha o navegador.
+          </li>
+        </ul>
+        <p>Nada disso é enviado para lugar nenhum.</p>
+      </section>
+
+      <section class="cartao">
+        <h2>O que sai do navegador</h2>
+        <p>
+          Só a leitura do feed público de posição dos ônibus da PBH (<code>temporeal.pbh.gov.br</code>), a
+          cada 30 segundos e apenas enquanto a extensão está acompanhando: por 30 minutos depois que você abre
+          o popup, ou na janela do seu horário habitual. É um pedido de leitura comum, sem o seu ponto, a sua
+          linha ou qualquer dado seu. Como em qualquer acesso a um site, o servidor da Prefeitura recebe o
+          endereço IP da conexão.
+        </p>
+        <p>
+          Os dados de pontos e linhas já vêm dentro da extensão. Os dados são da Prefeitura de Belo Horizonte
+          / SUMOB, em dados abertos com licença CC-BY.
+        </p>
+      </section>
+
+      <section class="cartao">
+        <h2>O que não existe</h2>
+        <ul>
+          <li>Servidor próprio, conta ou cadastro.</li>
+          <li>Cookies, analytics, anúncios ou qualquer rastreamento.</li>
+          <li>Venda, compartilhamento ou transferência de dados para terceiros.</li>
+          <li>Acesso a abas, histórico ou ao conteúdo de outros sites.</li>
+        </ul>
+        <p>
+          As permissões pedidas são só <code>storage</code> (guardar a configuração),
+          <code>alarms</code> (consultar a cada 30 segundos) e acesso a
+          <code>https://temporeal.pbh.gov.br/*</code>.
+        </p>
+      </section>
+
+      <section class="cartao">
+        <h2>Como apagar</h2>
+        <p>
+          Desinstale a extensão: o Chrome apaga junto tudo o que ela guardou. Para só recomeçar a
+          configuração, abra o popup, vá às configurações (a engrenagem) e troque o ponto e a linha.
+        </p>
+      </section>
+
+      <section class="cartao">
+        <h2>Contato</h2>
+        <p>
+          Dúvidas ou pedidos: abra uma issue no
+          <a
+            href="https://github.com/iagoalvess/cade-o-busao/issues"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub do projeto</a
+          >. O código é aberto (licença MIT), então dá para conferir tudo isto lá.
+        </p>
+        <p>
+          Este não é um aplicativo oficial da Prefeitura de Belo Horizonte, da SUMOB ou da BHTrans. Se esta
+          política mudar, a data no topo muda junto.
+        </p>
+      </section>
+
+      <p style="margin-top: 32px"><a href="/">← Voltar para a página inicial</a></p>
+    </main>
+  </body>
+</html>

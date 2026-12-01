@@ -36,6 +36,7 @@ A previsão é uma estimativa a partir da posição que os ônibus informam, nã
 - Não há servidor nem conta. A configuração (ponto, linha, caminhada e horário) fica salva só no seu navegador.
 - A única chamada de rede é para o feed público da PBH, e só enquanto o acompanhamento está ligado.
 - Permissões: `storage`, `alarms` e acesso apenas a `https://temporeal.pbh.gov.br/*`. A extensão não lê abas, histórico nem outros sites.
+- Política de privacidade completa: [cadeobusao.pages.dev/privacidade](https://cadeobusao.pages.dev/privacidade).
 
 ## Estrutura do repositório
 

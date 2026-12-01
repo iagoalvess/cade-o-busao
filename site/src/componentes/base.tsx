@@ -4,7 +4,9 @@ export const LINKS = {
   github: 'https://github.com/iagoalvess/cade-o-busao',
   release: 'https://github.com/iagoalvess/cade-o-busao/releases/latest',
   dadosPbh: 'https://dados.pbh.gov.br/',
-  autor: 'https://blog-iago-alves.vercel.app',
+  autor: 'https://www.linkedin.com/in/iago-alvess',
+  // TODO: trocar pelo link do item quando a loja gerar o ID
+  chromeWebStore: 'https://chromewebstore.google.com/',
 } as const
 
 type PilulaProps = {

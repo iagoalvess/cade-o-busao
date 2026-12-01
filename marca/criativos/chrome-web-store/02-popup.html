@@ -1,0 +1,178 @@
+<!doctype html>
+<!--
+  Chrome Web Store, print 2 de 3 (1280×800): o popup aberto saindo do ícone.
+  Popup igual à tela principal da extensão (extensao/entrypoints/popup/Principal.tsx) e à imagem 2 do
+  carrossel. Horários coerentes com o print 1: agora 15:46, ônibus em 4 min, 2 min a pé,
+  saia às 15:48, chega às 15:50 (4 min ≤ 2 + 2 de folga, então a pose é "correndo").
+  Renderizar: sh render.sh 02-popup
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>02-popup</title>
+    <link rel="stylesheet" href="../linkedin/carrossel/base.css" />
+    <link rel="stylesheet" href="loja.css" />
+    <style>
+      .barra .extensao {
+        background: #d3d6da;
+      }
+
+      /* Dentro do palco (zoom 0,72), o popup em 1,75 fica em ~1,26 do tamanho real (left e top x 1,75). */
+      .palco .popup {
+        position: absolute;
+        left: 174px;
+        top: 86px;
+        zoom: 1.75;
+      }
+
+      .topo {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .topo small {
+        color: var(--suave);
+        font-size: 12px;
+        line-height: 16px;
+      }
+
+      .topo small .sentido {
+        display: block;
+        padding-top: 4px;
+      }
+
+      .minutos {
+        margin-top: 8px;
+        font-size: 48px;
+        line-height: 1;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+      }
+
+      .seguintes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 12px 0;
+      }
+
+      .seguintes span {
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: var(--fundo);
+        font-size: 14px;
+        line-height: 20px;
+      }
+
+      .sair {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .balao {
+        padding: 8px 12px;
+        border-radius: 16px 16px 16px 2px;
+        background: var(--marca);
+        color: var(--acao);
+        font-size: 15px;
+        line-height: 22px;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+      }
+
+      .horas {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .horas > div {
+        padding: 6px 12px;
+        border-radius: 12px;
+      }
+
+      .horas small {
+        display: block;
+        font-size: 10px;
+        line-height: 15px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        opacity: 0.7;
+      }
+
+      .horas b {
+        font-size: 20px;
+        line-height: 28px;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="selo"><img src="../../logos/simbolo.png" alt="" />Uai, Cadê o Busão?</div>
+
+    <div class="texto">
+      <h1>Um clique<span class="p">:</span> quanto falta e a que horas <span class="sublinhado">sair</span><span class="p">.</span></h1>
+      <p>O popup mostra o próximo ônibus, o seguinte e a hora de sair a pé até o ponto.</p>
+    </div>
+
+    <div class="palco">
+      <div class="janela">
+        <div class="abas">
+          <span class="semaforo"><i style="background: #ff5f57"></i><i style="background: #febc2e"></i><i style="background: #28c840"></i></span>
+          <span class="aba">Planilha do trabalho</span>
+        </div>
+        <div class="barra">
+          <span class="endereco">docs.exemplo.com/planilha</span>
+          <span class="bolinha"></span>
+          <span class="extensao"><img src="../../icones/icone-32.svg" alt="" /><span class="badge">4</span></span>
+          <span class="perfil"></span>
+        </div>
+        <div class="planilha">
+          <div class="menu"><i style="width: 60px"></i><i style="width: 80px"></i><i style="width: 52px"></i><i style="width: 90px"></i><i style="width: 70px"></i></div>
+          <div class="grade" id="grade"></div>
+        </div>
+      </div>
+
+      <div class="popup">
+        <header>
+          <h2>Uai, Cadê o Busão?</h2>
+          <div class="status">
+            <span>Atualizado às 15:46</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </div>
+        </header>
+
+        <section class="cartao">
+          <div class="topo">
+            <small>
+              <span class="letreiro">9202</span>Avenida Amazonas 1518
+              <span class="sentido">sentido Pompeia (Principal)</span>
+            </small>
+            <img class="mascote" src="../../mascote/correndo.png" alt="" />
+          </div>
+          <p class="minutos">4 min</p>
+          <div class="seguintes"><span>depois 12 min</span></div>
+          <div class="sair">
+            <p class="balao">Corre que o trem já vem!</p>
+            <div class="horas">
+              <div style="background: var(--acao); color: var(--marca)"><small>Saia a pé às</small><b>15:48</b></div>
+              <div style="background: var(--fundo)"><small>Ônibus chega</small><b>15:50</b></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <p class="rodape"><i></i>Grátis · sem cadastro · só para BH</p>
+
+    <script src="planilha.js"></script>
+  </body>
+</html>

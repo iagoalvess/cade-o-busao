@@ -1,0 +1,56 @@
+<!doctype html>
+<!--
+  Chrome Web Store, bloco promocional pequeno (440×280): o símbolo e o nome, legíveis em tamanho pequeno.
+  Renderizar: sh render.sh promo-440
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>promo-440</title>
+    <link rel="stylesheet" href="../linkedin/carrossel/base.css" />
+    <style>
+      html,
+      body {
+        width: 440px;
+        height: 280px;
+      }
+
+      body {
+        display: flex;
+        align-items: center;
+        gap: 26px;
+        padding: 0 32px;
+      }
+
+      .simbolo {
+        flex-shrink: 0;
+        width: 150px;
+        height: 150px;
+        border-radius: 34px;
+        transform: rotate(-4deg);
+        box-shadow: 0 22px 34px -22px rgb(18 38 63 / 0.6);
+      }
+
+      .nome {
+        font-size: 42px;
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.03em;
+      }
+
+      .tag {
+        margin-top: 18px;
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+    </style>
+  </head>
+  <body>
+    <img class="simbolo" src="../../logos/simbolo.png" alt="" />
+    <div>
+      <p class="nome">Uai<span style="margin-left: -0.09em">,</span><br />Cadê o<br />Busão<span style="margin-left: -0.05em">?</span></p>
+      <p class="tag"><span class="sublinhado">Já vem.</span></p>
+    </div>
+  </body>
+</html>

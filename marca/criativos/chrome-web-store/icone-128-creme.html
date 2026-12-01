@@ -1,0 +1,33 @@
+<!doctype html>
+<!--
+  Ícone da loja (128×128): o símbolo em 96×96 com 16 px de margem transparente em cada lado,
+  como pede developer.chrome.com/docs/webstore/images. O icon/128.png da extensão tem 112 px de arte
+  com 8 px de margem e serve para o Chrome, mas não segue essa regra.
+  Renderizar: sh render.sh icone-128-creme (reserva sem alfa, fundo creme)
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>icone-128</title>
+    <style>
+      html,
+      body {
+        width: 128px;
+        height: 128px;
+        margin: 0;
+        overflow: hidden;
+        background: #f5f1e8;
+      }
+
+      img {
+        display: block;
+        width: 96px;
+        height: 96px;
+        margin: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <img src="../../logos/simbolo.png" alt="" />
+  </body>
+</html>

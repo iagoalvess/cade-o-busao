@@ -1,0 +1,118 @@
+<!doctype html>
+<!--
+  Chrome Web Store, bloco de promoção de letreiro (marquee, opcional, 1400×560).
+  Nome e tagline à esquerda; à direita, o Busão chegando no quadrado âmbar (como no hero da landing)
+  e o cartão da linha 9202 a 4 min, coerente com os prints.
+  Renderizar: sh render.sh marquee-1400
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>marquee-1400</title>
+    <link rel="stylesheet" href="../linkedin/carrossel/base.css" />
+    <style>
+      html,
+      body {
+        width: 1400px;
+        height: 560px;
+      }
+
+      .selo {
+        left: 96px;
+        top: 72px;
+      }
+
+      .texto {
+        position: absolute;
+        left: 96px;
+        top: 168px;
+        width: 760px;
+      }
+
+      .texto h1 {
+        position: static;
+        width: auto;
+        font-size: 80px;
+      }
+
+      .sub {
+        max-width: 620px;
+        margin-top: 28px;
+        color: var(--suave);
+        font-size: 30px;
+        line-height: 1.35;
+      }
+
+      .quadro {
+        position: absolute;
+        left: 930px;
+        top: 110px;
+        width: 340px;
+        height: 340px;
+        border-radius: 64px;
+        background: var(--acao);
+        transform: rotate(4deg);
+      }
+
+      .busao {
+        position: absolute;
+        left: 905px;
+        top: 50px;
+        width: 390px;
+        height: 390px;
+      }
+
+      .cartao {
+        position: absolute;
+        left: 800px;
+        top: 380px;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 18px 28px 18px 18px;
+        border: 1.5px solid var(--linha);
+        border-radius: 26px;
+        background: var(--cartao);
+        box-shadow: var(--sombra);
+        transform: rotate(-2deg);
+      }
+
+      .letreiro {
+        padding: 6px 14px;
+        border-radius: 12px;
+        background: var(--marca);
+        color: var(--acao);
+        font-size: 28px;
+        font-weight: 800;
+      }
+
+      .cartao b {
+        display: block;
+        font-size: 22px;
+        font-weight: 700;
+      }
+
+      .cartao .min {
+        display: block;
+        font-size: 34px;
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="selo"><img src="../../logos/simbolo.png" alt="" />Uai, Cadê o Busão?</div>
+    <div class="texto">
+      <h1>O busão de BH<span class="p">,</span> no ícone do <span class="sublinhado">Chrome</span><span class="p">.</span></h1>
+      <p class="sub">Já vem: quantos minutos faltam e a hora de sair a pé até o ponto.</p>
+    </div>
+
+    <div class="quadro"></div>
+    <img class="busao" src="../../mascote/chegando.png" alt="" />
+    <div class="cartao">
+      <span class="letreiro">9202</span>
+      <span><b>Av. Amazonas</b><span class="min">chega em 4 min</span></span>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,111 @@
+/*
+  Prints da Chrome Web Store (1280×800, paisagem). Reaproveita a grade do carrossel do LinkedIn
+  (../linkedin/carrossel/base.css: janela do Chrome, badge, planilha) e muda só o enquadramento:
+  texto à esquerda e a cena à direita. A loja reduz tudo para 640×400, então o título é grande.
+*/
+html,
+body {
+  width: 1280px;
+  height: 800px;
+}
+
+.selo {
+  left: 64px;
+  top: 56px;
+}
+
+.texto {
+  position: absolute;
+  left: 64px;
+  top: 176px;
+  width: 440px;
+}
+
+.texto h1 {
+  position: static;
+  width: auto;
+  font-size: 60px;
+}
+
+.texto p {
+  margin-top: 28px;
+  color: var(--suave);
+  font-size: 26px;
+  line-height: 1.4;
+}
+
+.rodape {
+  left: 64px;
+  bottom: 56px;
+}
+
+/* A cena do carrossel (936 px de largura) em 72%: left e top também são multiplicados pelo zoom. */
+.palco {
+  left: calc(540px / 0.72);
+  top: calc(104px / 0.72);
+  zoom: 0.72;
+}
+
+/* ---------- Popup (copiado de ../linkedin/carrossel/02-popup.html, medidas do popup real) ---------- */
+
+.popup {
+  width: 340px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--fundo);
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.08),
+    0 30px 60px -24px rgb(18 38 63 / 0.55);
+}
+
+.popup header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.popup h2 {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--suave);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.cartao {
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--cartao);
+  box-shadow:
+    0 1px 0 var(--linha),
+    0 12px 30px -18px rgb(0 0 0 / 0.4);
+}
+
+.letreiro {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: var(--marca);
+  color: var(--acao);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.mascote {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  transform: rotate(-3deg);
+}
