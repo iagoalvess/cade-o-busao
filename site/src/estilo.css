@@ -147,11 +147,6 @@
   font-size: 88cqh;
 }
 
-.letreiro-faixa > .letreiro-msg {
-  font-size: 64cqh;
-  letter-spacing: 0.05em;
-}
-
 @keyframes letreiro {
   0%,
   18% {
@@ -178,22 +173,9 @@
   }
 }
 
-/* Com o mouse no ônibus, o letreiro para em "AGORA". */
+/* Com o mouse no ônibus, o letreiro pausa na linha em que estiver. */
 .mascote-hero:hover .letreiro-faixa {
   animation-play-state: paused;
-}
-
-.mascote-hero:hover .letreiro-led::after {
-  content: 'AGORA';
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  background: #16191d;
-  color: #f7a21b;
-  font-weight: 800;
-  font-size: 64cqh;
-  letter-spacing: 0.05em;
 }
 
 /* Hero: pontos de BH flutuando em volta do mascote, cada um contando até "agora". */

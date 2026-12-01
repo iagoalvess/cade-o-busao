@@ -1,7 +1,7 @@
 import { LINKS, Pilula } from './base'
 
 // Só linhas convencionais (azul), conferidas no GTFS: o número precisa combinar com a pintura (marca/GOSTO.md).
-const LETREIRO = ['9202', '4103', '9105', '9202', 'AGORA', '9202']
+const LETREIRO = ['9202', '4103', '9105', '9202', '1502', '9202']
 
 const PONTOS = [
   { linha: '9202', lugar: 'Av. Amazonas', minutos: ['4 min', '3 min', '2 min', 'agora'], classe: 'ponto-1' },
@@ -58,9 +58,7 @@ export function Hero() {
               <span aria-hidden="true" className="letreiro-led">
                 <span className="letreiro-faixa">
                   {LETREIRO.map((v, i) => (
-                    <span key={i} className={v === 'AGORA' ? 'letreiro-msg' : undefined}>
-                      {v}
-                    </span>
+                    <span key={i}>{v}</span>
                   ))}
                 </span>
               </span>
