@@ -1,6 +1,6 @@
 # Referências de BH: imagens e cores
 
-Levantamento de 01/12/2026 para a paleta do app. Só há aqui imagens de **fontes oficiais da Prefeitura de BH**: páginas dos manuais da Sumob renderizadas a partir dos PDFs públicos e duas fotos publicadas no portal da PBH. Servem de referência interna e não devem ser publicadas na extensão nem na landing.
+Levantamento de 01/12/2026 para a paleta do app. As imagens vêm de **fontes oficiais da Prefeitura de BH** (páginas dos manuais da Sumob renderizadas a partir dos PDFs públicos e fotos do portal da PBH) e, desde a rodada 3, de **fotos dos monumentos no Wikimedia Commons**, com licença CC indicada. Servem só de referência interna: não são publicadas na extensão nem na landing, e o `.gitignore` deixa as imagens desta pasta fora do git.
 
 **Hex:** os valores marcados como "amostrado" foram medidos em pixels da imagem (PDF renderizado ou foto), então são aproximados. Foto sofre efeito de luz e câmera. Os valores Pantone e CMYK vêm do próprio manual.
 
@@ -17,6 +17,18 @@ Levantamento de 01/12/2026 para a paleta do app. Só há aqui imagens de **fonte
 | `sumob-move-p14-linha-do-horizonte.png` | "Linha do Horizonte": silhueta do Edifício Niemeyer, da Igreja São Francisco de Assis, do Obelisco da Praça 7 e do Viaduto Santa Tereza | mesmo manual, p. 14 |
 | `pbh-abrigo-amigo-painel.png` | Abrigo Amigo: painel vermelho e ícones azuis de acessibilidade | [PBH, Sumob, Pontos de ônibus](https://prefeitura.pbh.gov.br/sumob/onibus/pontos-de-onibus) ([arquivo](https://prefeitura.pbh.gov.br/sites/default/files/estrutura-de-governo/sumob/2026/abrigo-amigo-01.png)) |
 | `pbh-proxima-parada-painel.jpg` | Painel "Próxima Parada" com minutos até o ônibus; fundo azul, pontinho verde e faixa amarela, vermelha e verde da PBH | mesma página ([arquivo](https://prefeitura.pbh.gov.br/sites/default/files/estrutura-de-governo/sumob/2026/b3236e9f-faae-40f3-a3ff-5c9893820978-2.jpg)) |
+
+## Símbolos de BH: formato conferido (rodada 3)
+
+| Arquivo | Símbolo | Formato usado na silhueta | Fonte e licença |
+|---|---|---|---|
+| `foto-serra-do-curral.jpg` | Serra do Curral | crista longa, quase horizontal, com ondulações largas e encostas íngremes; não é um pico isolado | [Commons: Serra_do_curral.jpg](https://commons.wikimedia.org/wiki/File:Serra_do_curral.jpg), CC BY-SA 2.5 |
+| `foto-pirulito-praca-sete.jpg` | Pirulito da Praça Sete | obelisco que afina para cima, com ponta piramidal, sobre pedestal quadrado com cornija saliente | [Commons: Pirulito_da_Praça_Sete.jpg](https://commons.wikimedia.org/wiki/File:Pirulito_da_Pra%C3%A7a_Sete.jpg), CC BY-SA 4.0 |
+| `foto-igreja-pampulha.jpg` | Igreja São Francisco de Assis (Pampulha) | uma abóbada parabólica grande, uma sequência de abóbadas menores e a torre em trapézio invertido | [Commons: Igreja_São_Francisco_de_Assis-_Pampulha-_BH-MG.jpg](https://commons.wikimedia.org/wiki/File:Igreja_S%C3%A3o_Francisco_de_Assis-_Pampulha-_BH-MG.jpg), CC BY-SA 4.0 |
+| `foto-mineirao.jpg` | Mineirão | volume baixo, com pilares grossos e inclinados que passam acima da cobertura | [Commons: Estádio_Governador_Magalhães_Pinto_à_noite.jpg](https://commons.wikimedia.org/wiki/File:Est%C3%A1dio_Governador_Magalh%C3%A3es_Pinto_%C3%A0_noite.jpg), CC BY-SA 4.0 |
+| `sumob-move-p14-linha-do-horizonte.png` | Viaduto Santa Tereza, Igreja da Pampulha e Obelisco | silhuetas oficiais já simplificadas: o viaduto aparece como dois arcos parabólicos sobre o tabuleiro | manual MOVE, p. 14 (Sumob) |
+
+A foto do Viaduto Santa Tereza achada no Commons só mostrava um poste do viaduto e foi descartada. Para o viaduto vale a silhueta do manual MOVE.
 
 ## Cores dos ônibus
 
