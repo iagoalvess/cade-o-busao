@@ -100,6 +100,9 @@
 
 /* O aviso "hora de sair" acende quando faltam 2 min ou menos. */
 .aviso-sair {
+  /* sem animação (movimento reduzido) fica no estado final, igual à extensão */
+  background-color: var(--color-texto);
+  color: var(--color-acao);
   animation: acender 10s infinite;
 }
 
@@ -112,7 +115,7 @@
   40%,
   100% {
     background-color: var(--color-texto);
-    color: #ffe3a3;
+    color: var(--color-acao);
   }
 }
 

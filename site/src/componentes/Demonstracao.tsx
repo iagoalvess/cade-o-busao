@@ -63,9 +63,24 @@ function Popup() {
         <span className="bg-fundo rounded-full px-3 py-1">depois 12 min</span>
         <span className="bg-fundo rounded-full px-3 py-1">25 min</span>
       </p>
-      <p className="aviso-sair bg-texto mt-4 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-[#ffe3a3]">
-        Hora de sair! O ponto fica a 2 min a pé.
+      {/* Igual ao card da extensão: o balão acende (creme → azul-escuro) quando faltam 2 min. */}
+      <p className="aviso-sair mt-4 rounded-2xl rounded-bl-sm px-3.5 py-2 text-[15px] font-extrabold tracking-tight">
+        Corre que o trem já vem!
       </p>
+      <div className="mt-2 grid grid-cols-2 gap-2">
+        <div className="bg-acao rounded-xl px-3 py-1.5">
+          <small className="block text-[10px] font-bold tracking-wider uppercase opacity-70">
+            Saia a pé às
+          </small>
+          <b className="text-xl font-extrabold tracking-tight">15:48</b>
+        </div>
+        <div className="bg-fundo rounded-xl px-3 py-1.5">
+          <small className="block text-[10px] font-bold tracking-wider uppercase opacity-70">
+            Ônibus chega
+          </small>
+          <b className="text-xl font-extrabold tracking-tight">15:50</b>
+        </div>
+      </div>
     </div>
   )
 }
@@ -79,7 +94,7 @@ export function Demonstracao() {
           <img src="/icones/icone-48.png" alt="" width={40} height={40} className="size-10" />
           <div className="text-sm">
             <p className="font-bold">Linha 9202 chega em 4 min</p>
-            <p className="text-suave">Saia a pé às 15:47</p>
+            <p className="text-suave">Saia a pé às 15:48</p>
           </div>
         </div>
       </div>
