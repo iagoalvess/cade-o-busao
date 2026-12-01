@@ -27,7 +27,7 @@ export default defineConfig({
     define: { VERSAO_DADOS_EMPACOTADOS: JSON.stringify(versaoDosDados()) },
   }),
   manifest: {
-    name: 'Uai, Cadê o Busão?',
+    name: 'Uai, cadê o busão?',
     description: 'Os minutos até o seu ônibus chegar ao ponto, direto no ícone. Feito para BH.',
     permissions: ['storage', 'alarms'],
     host_permissions: ['https://temporeal.pbh.gov.br/*'],

@@ -13,7 +13,7 @@ export function Cabecalho() {
         <a href="#topo" className="flex items-center gap-2.5 font-extrabold tracking-tight">
           <img src="/simbolo-96.png" alt="" width={36} height={36} className="size-9" />
           <span className="text-base sm:text-lg">
-            Uai<span className="-ml-[0.09em]">,</span> Cadê o Busão<span className="-ml-[0.05em]">?</span>
+            Uai<span className="-ml-[0.09em]">,</span> cadê o busão<span className="-ml-[0.05em]">?</span>
           </span>
         </a>
         <nav aria-label="Seções" className="ml-auto hidden md:block">

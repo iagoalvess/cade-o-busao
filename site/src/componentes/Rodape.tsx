@@ -35,7 +35,7 @@ export function Rodape() {
         <div>
           <p className="text-texto flex items-center gap-2.5 text-base font-extrabold">
             <img src="/simbolo-96.png" alt="" width={32} height={32} className="size-8" />
-            Uai, Cadê o Busão?
+            Uai, cadê o busão?
           </p>
           <p className="mt-3 max-w-sm">
             Projeto independente. Não é um app oficial da Prefeitura de Belo Horizonte, da SUMOB nem das

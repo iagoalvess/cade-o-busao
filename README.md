@@ -1,10 +1,10 @@
-# Uai, Cadê o Busão?
+# Uai, cadê o busão?
 
 Extensão do Chrome (e do Edge) para quem pega ônibus em Belo Horizonte e passa o dia no computador. Você escolhe o seu ponto e a sua linha, e o ícone na barra mostra quantos minutos faltam para o ônibus chegar. O popup mostra também a hora de sair, levando em conta quanto tempo você leva a pé até o ponto. Não tem servidor, cadastro nem coleta de dados: a extensão lê direto os dados abertos da Prefeitura.
 
 Página: [cadeobusao.pages.dev](https://cadeobusao.pages.dev)
 
-![Popup da extensão com a linha 9202 no ponto da Avenida Amazonas 1518: 8 min, depois 15 e 23 min, e "Hora de sair às 17:54 (6 min a pé)"](docs/img/popup.png)
+![Popup da extensão com a linha 9202 no ponto da Avenida Amazonas 1518, sentido Pompeia: 4 min, depois 12 min, o balão "Corre que o trem já vem!", "Saia a pé às 15:48" e "Ônibus chega 15:50"](docs/img/popup.png)
 
 ## Como instalar
 
@@ -12,7 +12,7 @@ Pela **[Chrome Web Store](https://chromewebstore.google.com/detail/pogejglcemhna
 
 1. Abra a página da extensão e clique em **Usar no Chrome** (no Edge, permita extensões de outras lojas quando ele perguntar).
 2. Confirme em **Adicionar extensão**.
-3. Fixe o ícone: clique na peça de quebra-cabeça ao lado da barra de endereço e no alfinete do Cadê o Busão.
+3. Fixe o ícone: clique na peça de quebra-cabeça ao lado da barra de endereço e no alfinete do Busão.
 4. Abra o popup, busque o ponto pelo endereço (ex.: "Av. Amazonas 1518"), escolha a linha e diga quantos minutos você leva até o ponto.
 
 As atualizações chegam sozinhas pela loja.

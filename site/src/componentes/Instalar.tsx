@@ -30,7 +30,7 @@ const PASSOS: { titulo: string; texto: ReactNode }[] = [
   },
   {
     titulo: 'Fixe o ícone na barra',
-    texto: 'Clique na peça de quebra-cabeça, ao lado da barra de endereço, e no alfinete do Cadê o Busão.',
+    texto: 'Clique na peça de quebra-cabeça, ao lado da barra de endereço, e no alfinete do Busão.',
   },
   {
     titulo: 'Escolha o seu ponto e a sua linha',

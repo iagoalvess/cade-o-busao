@@ -3,6 +3,6 @@ import { NOME_DO_PRODUTO } from './produto'
 
 describe('produto', () => {
   it('tem o nome que aparece no popup', () => {
-    expect(NOME_DO_PRODUTO).toBe('Uai, Cadê o Busão?')
+    expect(NOME_DO_PRODUTO).toBe('Uai, cadê o busão?')
   })
 })

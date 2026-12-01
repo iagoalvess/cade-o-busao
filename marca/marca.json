@@ -1,6 +1,7 @@
 {
-  "nome": "Uai, Cadê o Busão?",
-  "nome_curto": "Cadê o Busão",
+  "nome": "Uai, cadê o busão?",
+  "nome_curto": "Busão",
+  "nome_regra": "Minúsculas depois da vírgula: \"Uai, cadê o busão?\"; nunca com \"Cadê\" e \"Busão\" em maiúscula. No meio da frase, o apelido \"Busão\".",
   "tagline": "Já vem.",
   "tagline_alternativas": [
     "Uai, já vem.",

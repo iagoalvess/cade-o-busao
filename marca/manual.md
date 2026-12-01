@@ -1,4 +1,4 @@
-# Manual do Uai, Cadê o Busão?
+# Manual do Uai, cadê o busão?
 
 Consolidado em **01/12/2026**, ao fim da exploração do mascote (`mascote/exploracao/`). Os tokens ficam em [marca.json](marca.json); o histórico de escolhas, em [GOSTO.md](GOSTO.md).
 
@@ -6,7 +6,7 @@ Consolidado em **01/12/2026**, ao fim da exploração do mascote (`mascote/explo
 
 Uma extensão do Chrome que mostra quantos minutos faltam para o busão chegar ao ponto em Belo Horizonte, sem precisar pegar o celular. Um número, uma decisão: sair agora ou esperar.
 
-- Nome por extenso: **Uai, Cadê o Busão?**, com vírgula e interrogação. Nome curto: **Cadê o Busão**.
+- Nome por extenso: **Uai, cadê o busão?**, com vírgula e interrogação. O nome é "Uai, cadê o busão?", com minúsculas depois da vírgula (regra do português para títulos e nomes); nunca com "Cadê" e "Busão" em maiúscula. Apelido: **Busão**, o mesmo do mascote, para quando o nome inteiro fica estranho no meio da frase ("no alfinete do Busão").
 - Tagline: **Já vem.** Aparece pouco: no hero, na loja e no post.
 - Mascote: o **Busão**, a frente de um ônibus convencional de BH com o letreiro da linha **9202** (Pompéia/Jardim América, uma linha convencional real que passa pelo Centro).
 
@@ -16,6 +16,7 @@ Uma extensão do Chrome que mostra quantos minutos faltam para o busão chegar a
 
 - Pode: "uai", "busão", "já vem", "sai agora que dá tempo", "o 9202 tá a 4 minutos".
 - No máximo **um "uai" por tela**. O nome já carrega o sotaque.
+- O nome se escreve "Uai, cadê o busão?", com minúsculas depois da vírgula, em título, texto, logo e loja. No meio da frase, quando o nome inteiro fica estranho, use o apelido "Busão".
 - Números sempre em algarismos ("4 min"), porque o número é a informação.
 - Não usar: caricatura ("uai sô" em toda frase, "trem", "nóis"), promessa de horário exato ("chega às 8h02"), jargão (GPS, API, tempo real) nem urgência falsa.
 
@@ -59,7 +60,7 @@ Razões calculadas por luminância relativa sRGB (WCAG):
 
 ## Logo
 
-- `logos/logo.png` e `logos/logo.svg`: símbolo (a v01-convencional no quadrado arredondado) mais "Uai, Cadê o Busão?" em azul-escuro. É o logo do header da landing e do post.
+- `logos/logo.png` e `logos/logo.svg`: símbolo (a v01-convencional no quadrado arredondado) mais "Uai, cadê o busão?" em azul-escuro. É o logo do header da landing e do post.
 - `logos/logo-horizontal.png` e `.svg`: só o texto, para espaços estreitos ou quando o mascote já aparece na tela.
 - `logos/simbolo.png`: só o quadrado com o mascote (512 px).
 - Os SVGs têm a fonte e o símbolo embutidos em base64 e funcionam em navegador (`<img>`). Para gráfica, use o PNG ou converta o texto em curvas.

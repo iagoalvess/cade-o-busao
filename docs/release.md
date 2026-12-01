@@ -43,7 +43,7 @@ O GitHub Actions confere que a tag bate com a versão do `extensao/package.json`
 Modelo de notas:
 
 ```md
-Uai, Cadê o Busão? 2.0: a extensão do Chrome que mostra no ícone quantos minutos faltam para o seu ônibus chegar ao ponto, em BH.
+Uai, cadê o busão? 2.0: a extensão do Chrome que mostra no ícone quantos minutos faltam para o seu ônibus chegar ao ponto, em BH.
 
 **Como instalar**
 1. Baixe `cade-o-busao-v2.0.0.zip` aqui embaixo, em "Assets", e descompacte.
