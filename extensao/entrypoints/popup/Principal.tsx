@@ -183,7 +183,7 @@ function HoraDeSair({ saida, chegada, agora }: { saida: number; chegada: number;
       <div className="grid grid-cols-2 gap-2">
         <div className="bg-acao text-marca rounded-xl px-3 py-1.5">
           <small className="block text-[10px] font-bold tracking-wider uppercase opacity-70">
-            Sai a pé às
+            Saia a pé às
           </small>
           <b className="text-xl font-extrabold tracking-tight">
             {saida - agora < 60_000 ? 'Agora' : formatarHora(saida)}
