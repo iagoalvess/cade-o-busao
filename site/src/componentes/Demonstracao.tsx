@@ -57,7 +57,7 @@ function Popup() {
         Av. Amazonas, 1500
       </p>
       <p className="mt-3 text-5xl font-extrabold tracking-tight">
-        <Contador valores={MINUTOS.map((m) => (m === 'já' ? 'já' : `${m} min`))} />
+        <Contador valores={MINUTOS.map((m) => (m === 'já' ? 'agora' : `${m} min`))} />
       </p>
       <p className="mt-3 flex flex-wrap gap-1.5 text-sm">
         <span className="bg-fundo rounded-full px-3 py-1">depois 12 min</span>
