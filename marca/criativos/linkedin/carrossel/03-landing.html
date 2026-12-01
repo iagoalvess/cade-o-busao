@@ -1,0 +1,100 @@
+<!doctype html>
+<!--
+  Carrossel do LinkedIn, imagem 3 de 3: a landing de verdade dentro da janela do Chrome.
+  landing-hero.png é um print da página construída (npm run build -w site), servida num servidor
+  local temporário e capturada com o Chrome headless em 1360×720, escala 2:
+    chrome --headless --hide-scrollbars --force-device-scale-factor=2 --window-size=1360,720 \
+      --virtual-time-budget=1500 --screenshot=landing-hero.png http://127.0.0.1:<porta>/
+  Renderizar: sh render.sh 03-landing
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>03-landing</title>
+    <link rel="stylesheet" href="base.css" />
+    <style>
+      .aba img {
+        border-radius: 5px;
+      }
+
+      .cadeado {
+        margin-right: 10px;
+        vertical-align: -3px;
+      }
+
+      /* Corta a faixa vazia de baixo do print, para sobrar espaço até a nota. */
+      .print {
+        display: block;
+        width: 100%;
+        height: 450px;
+        object-fit: cover;
+        object-position: top;
+      }
+
+      .nota {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        padding: 22px 28px;
+        border: 1.5px solid var(--linha);
+        border-radius: 26px;
+        background: var(--cartao);
+        box-shadow: var(--sombra);
+        font-size: 26px;
+        line-height: 1.35;
+      }
+
+      .nota img {
+        width: 96px;
+        height: 96px;
+        flex-shrink: 0;
+      }
+
+      .nota b {
+        font-weight: 800;
+      }
+
+      .nota span {
+        color: var(--suave);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="selo"><img src="../../../logos/simbolo.png" alt="" />Uai, Cadê o Busão?</div>
+    <p class="pagina">3/3</p>
+
+    <h1>Testa no seu ponto<span class="p">:</span><br /><span class="sublinhado">cadeobusao.pages.dev</span></h1>
+
+    <div class="palco">
+      <div class="janela">
+        <div class="abas">
+          <span class="semaforo"><i style="background: #ff5f57"></i><i style="background: #febc2e"></i><i style="background: #28c840"></i></span>
+          <span class="aba"><img src="../../../icones/icone-32.png" alt="" />Uai, Cadê o Busão?</span>
+        </div>
+        <div class="barra">
+          <span class="endereco"
+            ><svg class="cadeado" width="18" height="20" viewBox="0 0 18 20" aria-hidden="true">
+              <rect x="2" y="8" width="14" height="11" rx="2.5" fill="#5f6368" />
+              <path d="M5 8V5.5a4 4 0 0 1 8 0V8" fill="none" stroke="#5f6368" stroke-width="2.2" /></svg
+            >cadeobusao.pages.dev</span
+          >
+          <span class="bolinha"></span>
+          <span class="extensao"><img src="../../../icones/icone-32.svg" alt="" /><span class="badge">4</span></span>
+          <span class="perfil"></span>
+        </div>
+        <img class="print" src="landing-hero.png" alt="" />
+      </div>
+
+      <p class="nota">
+        <img src="../../../mascote/esperando.png" alt="" />
+        <span><b>Grátis, sem cadastro, só para BH.</b> Ainda fora da Chrome Web Store: a instalação é pelo GitHub, em 2 minutos.</span>
+      </p>
+    </div>
+
+    <p class="rodape"><i></i>cadeobusao.pages.dev · grátis · só para BH</p>
+  </body>
+</html>
