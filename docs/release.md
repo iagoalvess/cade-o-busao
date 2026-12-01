@@ -68,6 +68,6 @@ Uma vez só, depois de criar a conta no Cloudflare:
 - [ ] Branch de produção: `main`. Framework preset: nenhum.
 - [ ] Build command: `npm run build -w site`. Build output directory: `site/dist`. Root directory: deixar vazio (a raiz do repositório, por causa dos workspaces).
 - [ ] Variável de ambiente `NODE_VERSION` = `22.18.0` (ou mais nova).
-- [ ] Projeto chamado `cade-o-busao`, para sair em `cade-o-busao.pages.dev`. Abrir e conferir o botão de download.
+- [ ] Projeto chamado `cade-o-busao`, para sair em `cade-o-busao-k93.pages.dev`. Abrir e conferir o botão de download.
 
 Depois disso, cada push na `main` publica a landing sozinho.
