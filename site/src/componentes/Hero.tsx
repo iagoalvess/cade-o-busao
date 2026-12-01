@@ -35,7 +35,7 @@ export function Hero() {
             a hora de sair. Sem abrir o celular, sem abrir aba nenhuma.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <Pilula href="#instalar" grande>
+            <Pilula href={LINKS.chromeWebStore} externo grande>
               Instalar no Chrome
             </Pilula>
             <Pilula href={LINKS.github} variante="contorno" externo grande>

@@ -12,7 +12,7 @@ export function ChamadaFinal() {
             Instale, escolha o seu ponto e deixe o ícone contar os minutos por você.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Pilula href="#instalar" grande>
+            <Pilula href={LINKS.chromeWebStore} externo grande>
               Instalar no Chrome
             </Pilula>
             <Pilula href={LINKS.github} externo variante="claro" grande>

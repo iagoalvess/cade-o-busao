@@ -36,8 +36,9 @@ const PERGUNTAS: { pergunta: string; resposta: ReactNode }[] = [
       'Não. Não existe servidor nosso no meio: a extensão consulta a PBH direto e guarda seu ponto, sua linha e seus horários só no seu navegador.',
   },
   {
-    pergunta: 'Por que não está na Chrome Web Store?',
-    resposta: 'Ainda não chegou lá, mas está nos planos. Por enquanto, a instalação é pelo .zip do GitHub.',
+    pergunta: 'Dá para instalar sem a loja?',
+    resposta:
+      'Dá. O .zip de cada versão fica no GitHub Releases: é só descompactar e carregar em chrome://extensions, com o modo do desenvolvedor ligado.',
   },
 ]
 

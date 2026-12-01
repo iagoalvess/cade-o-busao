@@ -1,71 +1,41 @@
-import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { CabecaSecao, LINKS, Numero, Pilula } from './base'
 
-/** chrome://extensions não abre a partir de um link: o botão copia o endereço. */
-function EnderecoCopiavel({ texto }: { texto: string }) {
-  const [copiado, setCopiado] = useState(false)
-
-  async function copiar() {
-    try {
-      await navigator.clipboard.writeText(texto)
-      setCopiado(true)
-      setTimeout(() => setCopiado(false), 2000)
-    } catch {
-      setCopiado(false)
-    }
-  }
-
-  return (
-    <span className="mt-2 inline-flex flex-wrap items-center gap-2">
-      <code className="bg-fundo border-linha rounded-lg border px-2.5 py-1 text-sm font-bold">{texto}</code>
-      <button
-        type="button"
-        onClick={copiar}
-        className="text-texto ring-linha hover:bg-fundo rounded-full px-3 py-1 text-xs font-bold ring-2 transition ring-inset"
-      >
-        {copiado ? 'Copiado!' : 'Copiar'}
-      </button>
-      <output className="sr-only">{copiado ? 'Endereço copiado' : ''}</output>
-    </span>
-  )
-}
-
 const PASSOS: { titulo: string; texto: ReactNode }[] = [
   {
-    titulo: 'Baixe o .zip da última versão',
+    titulo: 'Abra a página na Chrome Web Store',
     texto: (
       <>
-        No{' '}
-        <a href={LINKS.release} target="_blank" rel="noopener noreferrer" className="font-bold underline">
-          GitHub Releases
+        Pelo botão{' '}
+        <a
+          href={LINKS.chromeWebStore}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-bold underline"
+        >
+          Abrir na Chrome Web Store
         </a>
-        , baixe o arquivo <code className="font-bold">.zip</code> e descompacte numa pasta que você não vai
-        apagar.
+        , aqui do lado.
       </>
     ),
   },
   {
-    titulo: 'Abra as extensões do Chrome',
-    texto: (
-      <>
-        Cole na barra de endereço:
-        <br />
-        <EnderecoCopiavel texto="chrome://extensions" />
-      </>
-    ),
+    titulo: 'Clique em "Usar no Chrome"',
+    texto: 'É o botão azul no canto direito da página da extensão.',
   },
   {
-    titulo: 'Ative o "Modo do desenvolvedor"',
-    texto: 'É a chave no canto superior direito da página de extensões.',
-  },
-  {
-    titulo: 'Clique em "Carregar sem compactação"',
-    texto: 'Escolha a pasta que você descompactou. O Busão aparece na lista.',
+    titulo: 'Confirme em "Adicionar extensão"',
+    texto:
+      'O Chrome mostra o que a extensão pode fazer: guardar suas preferências e ler a posição dos ônibus da PBH.',
   },
   {
     titulo: 'Fixe o ícone na barra',
     texto: 'Clique na peça de quebra-cabeça, ao lado da barra de endereço, e no alfinete do Cadê o Busão.',
+  },
+  {
+    titulo: 'Escolha o seu ponto e a sua linha',
+    texto:
+      'Clique no ícone, busque o ponto pelo endereço e marque a linha. Pronto: o número começa a contar.',
   },
 ]
 
@@ -82,8 +52,8 @@ export function Instalar() {
         }
       >
         <p>
-          A extensão ainda não está na Chrome Web Store. Enquanto isso, instala pelo arquivo do GitHub, em uns
-          2 minutos. Funciona também no Edge.
+          Está na Chrome Web Store: instala em poucos cliques, sem cadastro e de graça. Funciona também no
+          Edge.
         </p>
       </CabecaSecao>
 
@@ -109,14 +79,14 @@ export function Instalar() {
             loading="lazy"
             className="mx-auto w-48 lg:w-64"
           />
-          <Pilula href={LINKS.release} externo grande className="w-full">
-            Baixar o .zip no GitHub
+          <Pilula href={LINKS.chromeWebStore} externo grande className="w-full">
+            Abrir na Chrome Web Store
           </Pilula>
           <div className="border-acao bg-cartao rounded-2xl border-2 p-5 text-sm leading-relaxed">
-            <p className="font-bold">Computador da empresa?</p>
+            <p className="font-bold">Usa o Edge?</p>
             <p className="text-suave mt-1">
-              Alguns computadores de trabalho bloqueiam o modo do desenvolvedor. Se a chave estiver travada, a
-              instalação por arquivo não vai funcionar aí: fale com o pessoal de TI ou use em casa.
+              O Edge instala direto da Chrome Web Store. Na primeira vez, ele pergunta se pode: clique em
+              "Permitir extensões de outras lojas" e depois no botão de instalar.
             </p>
           </div>
         </aside>

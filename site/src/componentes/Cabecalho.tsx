@@ -1,4 +1,4 @@
-import { Pilula } from './base'
+import { LINKS, Pilula } from './base'
 
 const NAV = [
   { href: '#como-funciona', rotulo: 'Como funciona' },
@@ -27,7 +27,7 @@ export function Cabecalho() {
             ))}
           </ul>
         </nav>
-        <Pilula href="#instalar" className="ml-auto md:ml-4">
+        <Pilula href={LINKS.chromeWebStore} externo className="ml-auto md:ml-4">
           <span className="sm:hidden">Instalar</span>
           <span className="hidden sm:inline">Instalar no Chrome</span>
         </Pilula>

@@ -8,18 +8,16 @@ Página: [cadeobusao.pages.dev](https://cadeobusao.pages.dev)
 
 ## Como instalar
 
-A extensão ainda não está na Chrome Web Store. Enquanto isso, a instalação é pelo arquivo do GitHub, em modo do desenvolvedor:
+Pela **[Chrome Web Store](https://chromewebstore.google.com/detail/pogejglcemhnapdohibimdbdihnfkmga)**:
 
-1. Baixe o `.zip` da [última versão](https://github.com/iagoalvess/cade-o-busao/releases/latest) e descompacte numa pasta que você não vai apagar.
-2. Abra `chrome://extensions` (no Edge, `edge://extensions`).
-3. Ative o **Modo do desenvolvedor**, no canto superior direito.
-4. Clique em **Carregar sem compactação** e escolha a pasta descompactada.
-5. Fixe o ícone: clique na peça de quebra-cabeça ao lado da barra de endereço e no alfinete do Cadê o Busão.
-6. Abra o popup, busque o ponto pelo endereço (ex.: "Av. Amazonas 1518"), escolha a linha e diga quantos minutos você leva até o ponto.
+1. Abra a página da extensão e clique em **Usar no Chrome** (no Edge, permita extensões de outras lojas quando ele perguntar).
+2. Confirme em **Adicionar extensão**.
+3. Fixe o ícone: clique na peça de quebra-cabeça ao lado da barra de endereço e no alfinete do Cadê o Busão.
+4. Abra o popup, busque o ponto pelo endereço (ex.: "Av. Amazonas 1518"), escolha a linha e diga quantos minutos você leva até o ponto.
 
-Para atualizar, baixe o `.zip` novo, substitua o conteúdo da pasta e clique em recarregar no card da extensão.
+As atualizações chegam sozinhas pela loja.
 
-Computadores de empresa às vezes bloqueiam o modo do desenvolvedor. Se a chave estiver travada, a instalação por arquivo não funciona nessa máquina.
+**Sem a loja**, pelo arquivo: baixe o `.zip` da [última versão](https://github.com/iagoalvess/cade-o-busao/releases/latest), descompacte, abra `chrome://extensions`, ative o **Modo do desenvolvedor** e clique em **Carregar sem compactação** escolhendo a pasta. Computadores de empresa às vezes bloqueiam o modo do desenvolvedor.
 
 ## Como funciona
 
