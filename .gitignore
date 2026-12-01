@@ -98,3 +98,8 @@ logs/
 # Temporary files
 tmp/
 temp/
+# Referências de terceiros: só locais, não publicar
+marca/referencias/**/*.png
+marca/referencias/**/*.jpg
+marca/referencias/**/*.jpeg
+marca/referencias/**/*.webp
