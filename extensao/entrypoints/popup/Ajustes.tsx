@@ -24,11 +24,9 @@ export function Ajustes({
       </Cartao>
       <div className="flex justify-between gap-2">
         <Pilula secundaria onClick={aoVoltar}>
-          Voltar
+          ← Voltar
         </Pilula>
-        <Pilula secundaria onClick={aoTrocarPonto}>
-          Trocar ponto ou linha
-        </Pilula>
+        <Pilula onClick={aoTrocarPonto}>Trocar ponto ou linha</Pilula>
       </div>
     </div>
   )

@@ -164,13 +164,38 @@ function Conteudo({
           </span>
         ))}
       </div>
-      <Aviso>
-        {saida === null
-          ? `Com ${caminhadaMin} min a pé, não dá tempo de pegar nenhum destes.`
-          : saida - agora < 60_000
-            ? `Hora de sair: agora! (${caminhadaMin} min a pé)`
-            : `Hora de sair às ${formatarHora(saida)} (${caminhadaMin} min a pé)`}
-      </Aviso>
+      {saida === null || !paraSair ? (
+        <Aviso>{`Com ${caminhadaMin} min a pé, não dá tempo de pegar nenhum destes.`}</Aviso>
+      ) : (
+        <HoraDeSair saida={saida} chegada={agora + paraSair.segundos * 1000} agora={agora} />
+      )}
     </>
+  )
+}
+
+/** Opção 8 do rascunho: balão escuro com a frase em âmbar (como o letreiro) e as duas horas lado a lado. */
+function HoraDeSair({ saida, chegada, agora }: { saida: number; chegada: number; agora: number }) {
+  return (
+    <div className="flex flex-col gap-2">
+      <p className="bg-marca text-acao rounded-2xl rounded-bl-sm px-3 py-2 text-[15px] font-extrabold tracking-tight">
+        Corre que o trem já vem!
+      </p>
+      <div className="grid grid-cols-2 gap-2">
+        <div className="bg-acao text-marca rounded-xl px-3 py-1.5">
+          <small className="block text-[10px] font-bold tracking-wider uppercase opacity-70">
+            Sai a pé às
+          </small>
+          <b className="text-xl font-extrabold tracking-tight">
+            {saida - agora < 60_000 ? 'Agora' : formatarHora(saida)}
+          </b>
+        </div>
+        <div className="bg-fundo rounded-xl px-3 py-1.5">
+          <small className="block text-[10px] font-bold tracking-wider uppercase opacity-70">
+            Ônibus chega
+          </small>
+          <b className="text-xl font-extrabold tracking-tight">{formatarHora(chegada)}</b>
+        </div>
+      </div>
+    </div>
   )
 }

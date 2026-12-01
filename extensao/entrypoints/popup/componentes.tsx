@@ -47,14 +47,14 @@ export function Pilula({
   disabled?: boolean
 }) {
   const estilo = secundaria
-    ? 'text-texto shadow-[inset_0_0_0_1.5px_var(--color-linha)]'
-    : 'bg-acao text-marca'
+    ? 'text-texto shadow-[inset_0_0_0_2px_var(--color-linha)] hover:bg-cartao'
+    : 'bg-acao text-marca hover:brightness-105 active:translate-y-px'
   return (
     <button
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className={`${estilo} cursor-pointer rounded-full px-4 py-2 text-sm font-bold disabled:cursor-default disabled:opacity-50`}
+      className={`${estilo} cursor-pointer rounded-full px-4 py-2.5 text-sm font-bold whitespace-nowrap transition disabled:cursor-default disabled:opacity-50`}
     >
       {children}
     </button>
