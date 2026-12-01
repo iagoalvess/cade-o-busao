@@ -1,7 +1,8 @@
 // Regras puras do acompanhamento: quando consultar, o que mostrar no ícone e quando avisar.
-import type { Chegada } from './eta'
+import type { Chegada, MemoriaEta } from './eta'
 import type { ResultadoFeed } from './feed'
 import { lerHoraMinuto, minutosDoDia } from './horario'
+import { PARAMETROS_ETA } from './parametros'
 
 const MINUTO_MS = 60_000
 export const ANTES_DO_HABITUAL_MIN = 30
@@ -9,8 +10,6 @@ export const DEPOIS_DO_HABITUAL_MIN = 60
 export const DURACAO_MANUAL_MS = 30 * MINUTO_MS
 /** Avisa quando o ônibus está a (caminhada + isto) minutos. */
 export const FOLGA_AVISO_MIN = 2
-/** O alvo do "acompanhar agora" que some com menos disto para chegar é dado como passado. */
-const PASSOU_SE_SUMIU_COM_S = 180
 
 // ---------- Quando acompanhar ----------
 
@@ -76,21 +75,45 @@ export function proximoInicioHabitual(horario: string | null, agora: number): nu
 export interface Alvo {
   veiculo: string
   segundos: number
+  /** padrão e índice do ponto em que o ônibus seguido foi visto */
+  padraoId: string
+  indice: number
+  /** última vez que apareceu na lista */
+  vistoEm: number
 }
 
 /**
- * Segue o ônibus mais próximo do "acompanhar agora". `passou` é true quando ele some
- * da lista estando a menos de 3 min do ponto. Se sumir longe (sinal), segue o próximo.
+ * Segue o ônibus mais próximo enquanto acompanha. "Passou" vem só da regra híbrida (memória do
+ * veículo, caso 1.2). Se ele some sem ter passado, continua sendo seguido por até 3 min e, depois
+ * de 60 s sumido, fica "sem sinal". Passado esse prazo, segue o próximo da lista.
  */
 export function atualizarAlvo(
   alvo: Alvo | null,
   chegadas: readonly Chegada[],
-): { alvo: Alvo | null; passou: boolean } {
+  memoria: MemoriaEta,
+  agora: number,
+): { alvo: Alvo | null; passou: boolean; semSinal: boolean } {
+  const seguir = (c: Chegada): Alvo => ({
+    veiculo: c.veiculo,
+    segundos: c.segundos,
+    padraoId: c.padraoId,
+    indice: c.indice,
+    vistoEm: agora,
+  })
   const mesmo = alvo ? chegadas.find((c) => c.veiculo === alvo.veiculo) : undefined
-  if (mesmo) return { alvo: { veiculo: mesmo.veiculo, segundos: mesmo.segundos }, passou: false }
-  if (alvo && alvo.segundos <= PASSOU_SE_SUMIU_COM_S) return { alvo: null, passou: true }
+  if (mesmo) return { alvo: seguir(mesmo), passou: false, semSinal: false }
+  if (alvo) {
+    const v = memoria.veiculos[alvo.veiculo]
+    if (v && v.padraoId === alvo.padraoId && v.passou.includes(alvo.indice)) {
+      return { alvo: null, passou: true, semSinal: false }
+    }
+    const sumido = agora - (alvo.vistoEm ?? agora)
+    if (sumido <= PARAMETROS_ETA.alvoSumidoMaxMs) {
+      return { alvo, passou: false, semSinal: sumido > PARAMETROS_ETA.alvoSemSinalMs }
+    }
+  }
   const primeiro = chegadas[0]
-  return { alvo: primeiro ? { veiculo: primeiro.veiculo, segundos: primeiro.segundos } : null, passou: false }
+  return { alvo: primeiro ? seguir(primeiro) : null, passou: false, semSinal: false }
 }
 
 // ---------- O que mostrar ----------
@@ -112,12 +135,23 @@ export function classificarSituacao(feed: ResultadoFeed, chegadas: Chegada[]): S
 
 export const minutosAte = (segundos: number): number => Math.max(0, Math.round(segundos / 60))
 
-/** Texto do badge: "4", "12", "já" (< 1 min), "?" em erro ou sem sinal, "–" sem ônibus, vazio fora de operação. */
+/** Ônibus do badge: o primeiro que não está parado no terminal; o do terminal só se for o único (2.1). */
+export function chegadaDoBadge(chegadas: readonly Chegada[]): Chegada | undefined {
+  return chegadas.find((c) => c.situacao !== 'no-terminal') ?? chegadas[0]
+}
+
+/**
+ * Texto do badge: "4", "12", "já" (< 1 min ou no ponto), "?" em erro ou sem sinal, "–" sem
+ * ônibus, vazio fora de operação.
+ */
 export function textoBadge(situacao: Situacao): string {
   switch (situacao.tipo) {
     case 'chegadas': {
-      const segundos = situacao.chegadas[0]?.segundos ?? 0
-      return segundos < 60 ? 'já' : String(minutosAte(segundos))
+      const chegada = chegadaDoBadge(situacao.chegadas)
+      if (!chegada) return '–'
+      return chegada.segundos < 60 || chegada.situacao === 'no-ponto'
+        ? 'já'
+        : String(minutosAte(chegada.segundos))
     }
     case 'fora-do-ar':
     case 'sem-sinal':
@@ -147,14 +181,20 @@ export function horaDeSair(segundos: number, caminhadaMin: number, agora: number
 export type Notificados = Record<string, number>
 const VALIDADE_AVISO_MS = 90 * MINUTO_MS
 
-/** Ônibus que chegam em até caminhada + 2 min e ainda não foram avisados (um aviso por ônibus). */
+/**
+ * Um aviso por ônibus, só para quem está a caminho, antes da zona de chegada e não passou (1.5),
+ * quando segundos × 0,85 ≤ caminhada + 2 min (margem do §2).
+ */
 export function quemNotificar(
   chegadas: readonly Chegada[],
   caminhadaMin: number,
   notificados: Notificados,
 ): Chegada[] {
   const limite = (caminhadaMin + FOLGA_AVISO_MIN) * 60
-  return chegadas.filter((c) => c.segundos <= limite && notificados[c.veiculo] === undefined)
+  return chegadas.filter(
+    (c) =>
+      c.avisavel && c.segundos * PARAMETROS_ETA.margemAviso <= limite && notificados[c.veiculo] === undefined,
+  )
 }
 
 export function podarNotificados(notificados: Notificados, agora: number): Notificados {

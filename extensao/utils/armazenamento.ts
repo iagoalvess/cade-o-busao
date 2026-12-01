@@ -1,6 +1,6 @@
 // O que a extensão guarda. Configuração no local (fica); o resto no session (some ao fechar o navegador).
 import { storage } from 'wxt/utils/storage'
-import type { Historico } from './eta'
+import type { MemoriaEta } from './eta'
 import type { EstadoDoManual, Notificados, Situacao } from './regras'
 
 export interface Configuracao {
@@ -36,15 +36,21 @@ export function migrarConfiguracaoV1(antiga: ConfiguracaoV1 | Configuracao | nul
   return typeof padraoId === 'string' ? { ...resto, padraoIds: [padraoId] } : null
 }
 
+// Os valores iniciais ficam em constantes à parte: o leitor de exports do WXT (auto-import) toma as
+// chaves de um objeto literal em várias linhas logo depois de "export const" por exports.
+const MANUAL_PARADO: EstadoManual = { ate: null, alvo: null, habitualParadoAte: null }
+const MEMORIA_VAZIA: MemoriaEta = { veiculos: {}, eventos: {} }
+
 export const configuracao = storage.defineItem<Configuracao | null>('local:configuracao', {
   fallback: null,
   version: 2,
   migrations: { 2: migrarConfiguracaoV1 },
 })
-export const estadoManual = storage.defineItem<EstadoManual>('session:manual', {
-  fallback: { ate: null, alvo: null, habitualParadoAte: null },
-})
-export const historicoLeituras = storage.defineItem<Historico>('session:historico', { fallback: {} })
+export const estadoManual = storage.defineItem<EstadoManual>('session:manual', { fallback: MANUAL_PARADO })
+/** Memória do D30 (veículos, cruzamentos, "passou" e tempos de trecho), podada em 30 min. */
+export const memoriaEta = storage.defineItem<MemoriaEta>('session:memoria-eta', { fallback: MEMORIA_VAZIA })
+/** Total de linhas das últimas respostas boas do feed (para descartar resposta parcial). */
+export const totaisFeed = storage.defineItem<number[]>('session:totais-feed', { fallback: [] })
 export const notificados = storage.defineItem<Notificados>('session:notificados', { fallback: {} })
 export const ultimaConsulta = storage.defineItem<UltimaConsulta | null>('session:ultima-consulta', {
   fallback: null,

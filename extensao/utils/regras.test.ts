@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { Chegada } from './eta'
+import { memoriaVazia, type Chegada, type MemoriaEta } from './eta'
 import {
   aoAbrirPopup,
   aoParar,
@@ -14,12 +14,15 @@ import {
 } from './regras'
 
 const br = (h: number, m: number) => Date.UTC(2026, 11, 1, h + 3, m) // horário de Brasília
-const chegada = (veiculo: string, segundos: number): Chegada => ({
+const chegada = (veiculo: string, segundos: number, extra: Partial<Chegada> = {}): Chegada => ({
   veiculo,
   segundos,
   metros: 1000,
-  base: 'perfil',
-  corrigido: false,
+  situacao: 'a-caminho',
+  padraoId: 'P',
+  indice: 5,
+  avisavel: true,
+  ...extra,
 })
 const semManual = { ate: null, habitualParadoAte: null }
 
@@ -60,7 +63,11 @@ describe('abrir e parar', () => {
   })
 
   it('abrir de novo estende para agora + 30 min e segue o mesmo ônibus', () => {
-    const ligado = { ate: br(12, 20), alvo: { veiculo: 'A', segundos: 300 }, habitualParadoAte: null }
+    const ligado = {
+      ate: br(12, 20),
+      alvo: { veiculo: 'A', segundos: 300, padraoId: 'P', indice: 5, vistoEm: br(12, 9) },
+      habitualParadoAte: null,
+    }
     expect(aoAbrirPopup(ligado, br(12, 10))).toEqual({ ...ligado, ate: br(12, 40) })
   })
 
@@ -89,27 +96,63 @@ describe('proximoInicioHabitual', () => {
 })
 
 describe('atualizarAlvo', () => {
-  it('segue o mesmo ônibus e dá como passado quando ele some perto do ponto', () => {
-    expect(atualizarAlvo(null, [chegada('A', 300)])).toEqual({
-      alvo: { veiculo: 'A', segundos: 300 },
+  const agora = br(12, 0)
+  const alvo = { veiculo: 'A', segundos: 120, padraoId: 'P', indice: 5, vistoEm: agora }
+  const memoriaCom = (passou: number[]): MemoriaEta => ({
+    eventos: {},
+    veiculos: {
+      A: {
+        instante: agora,
+        dt: 0,
+        lat: 0,
+        lon: 0,
+        nl: 1,
+        sv: 1,
+        padraoId: 'P',
+        cruzamento: null,
+        passou,
+        ignorado: false,
+      },
+    },
+  })
+
+  it('segue o ônibus mais próximo e atualiza enquanto ele aparece', () => {
+    expect(atualizarAlvo(null, [chegada('A', 300)], memoriaVazia(), agora)).toMatchObject({
+      alvo: { veiculo: 'A', segundos: 300, vistoEm: agora },
       passou: false,
-    })
-    expect(atualizarAlvo({ veiculo: 'A', segundos: 60 }, [chegada('B', 600)])).toEqual({
-      alvo: null,
-      passou: true,
     })
   })
 
-  it('se o alvo some longe do ponto (sinal), passa a seguir o próximo', () => {
-    expect(atualizarAlvo({ veiculo: 'A', segundos: 900 }, [chegada('B', 600)])).toEqual({
-      alvo: { veiculo: 'B', segundos: 600 },
+  it('"passou" vem só da memória do veículo (regra híbrida)', () => {
+    expect(atualizarAlvo(alvo, [chegada('B', 600)], memoriaCom([5]), agora + 30_000)).toEqual({
+      alvo: null,
+      passou: true,
+      semSinal: false,
+    })
+  })
+
+  it('sumiu sem passar: segue com ele, fica sem sinal depois de 60 s e troca de alvo depois de 3 min', () => {
+    const memoria = memoriaCom([])
+    const outros = [chegada('B', 600)]
+    expect(atualizarAlvo(alvo, outros, memoria, agora + 30_000)).toEqual({
+      alvo,
+      passou: false,
+      semSinal: false,
+    })
+    expect(atualizarAlvo(alvo, outros, memoria, agora + 61_000)).toEqual({
+      alvo,
+      passou: false,
+      semSinal: true,
+    })
+    expect(atualizarAlvo(alvo, outros, memoria, agora + 181_000)).toMatchObject({
+      alvo: { veiculo: 'B' },
       passou: false,
     })
   })
 })
 
 describe('classificarSituacao', () => {
-  const lido = { ok: true as const, leituras: [], daLinha: 3, semSinal: 0 }
+  const lido = { ok: true as const, leituras: [], daLinha: 3, semSinal: 0, totalLinhas: 2500 }
   it('separa os estados da tela', () => {
     expect(classificarSituacao({ ok: false, erro: 'http', detalhe: 'HTTP 403' }, []).tipo).toBe('fora-do-ar')
     expect(classificarSituacao(lido, [chegada('A', 60)]).tipo).toBe('chegadas')
@@ -126,13 +169,32 @@ describe('textoBadge', () => {
     expect(textoBadge({ tipo: 'chegadas', chegadas: [chegada('A', 59)] })).toBe('já')
     expect(textoBadge({ tipo: 'fora-do-ar', detalhe: '' })).toBe('?')
   })
+
+  it('"já" para o ônibus no ponto, mesmo com previsão de 90 s', () => {
+    expect(textoBadge({ tipo: 'chegadas', chegadas: [chegada('A', 90, { situacao: 'no-ponto' })] })).toBe(
+      'já',
+    )
+  })
+
+  it('o ônibus parado no terminal só vai para o badge se for o único', () => {
+    const terminal = chegada('T', 360, { situacao: 'no-terminal' })
+    expect(textoBadge({ tipo: 'chegadas', chegadas: [terminal, chegada('A', 540)] })).toBe('9')
+    expect(textoBadge({ tipo: 'chegadas', chegadas: [terminal] })).toBe('6')
+  })
 })
 
 describe('quemNotificar', () => {
-  it('avisa quem chega em até caminhada + 2 min, uma vez por ônibus', () => {
-    const chegadas = [chegada('A', 400), chegada('B', 600)]
-    expect(quemNotificar(chegadas, 6, {}).map((c) => c.veiculo)).toEqual(['A'])
-    expect(quemNotificar(chegadas, 6, { A: br(12, 0) })).toEqual([])
+  it('avisa com segundos × 0,85 ≤ caminhada + 2 min, uma vez por ônibus', () => {
+    // 8 min × 0,85 = 6,8 min ≤ 7; 9 min × 0,85 = 7,65 > 7
+    const chegadas = [chegada('A', 480), chegada('B', 540)]
+    expect(quemNotificar(chegadas, 5, {}).map((c) => c.veiculo)).toEqual(['A'])
+    expect(quemNotificar(chegadas, 5, { A: br(12, 0) })).toEqual([])
+  })
+
+  it('não avisa ônibus no ponto nem dentro da zona de chegada', () => {
+    const noPonto = chegada('A', 90, { situacao: 'no-ponto', avisavel: false })
+    const naZona = chegada('B', 120, { avisavel: false })
+    expect(quemNotificar([noPonto, naZona], 5, {})).toEqual([])
   })
 
   it('monta o texto do aviso', () => {

@@ -1,5 +1,6 @@
 // Leitura do feed em tempo real da PBH (docs/fase-0.md). Tudo que depende do formato do feed fica aqui.
 import { lerHorarioFeed } from './horario'
+import { PARAMETROS_ETA } from './parametros'
 import type { Padrao } from './tipos-dados'
 
 export const ENDERECO_FEED = 'https://temporeal.pbh.gov.br/?param=C'
@@ -41,6 +42,8 @@ export interface FeedLido {
   daLinha: number
   /** do sentido pedido, mas com HR velho ou no futuro */
   semSinal: number
+  /** todas as linhas de ônibus do CSV, antes do filtro (para detectar resposta parcial) */
+  totalLinhas: number
 }
 
 export interface FalhaFeed {
@@ -101,10 +104,12 @@ export function lerFeedCsv(csv: string, filtro: FiltroFeed, agora: number): Resu
   const porVeiculo = new Map<string, LeituraOnibus>()
   let daLinha = 0
   let semSinal = 0
+  let totalLinhas = 0
 
   for (let n = 1; n < linhas.length; n++) {
     const campos = (linhas[n] ?? '').split(';')
     if (campos.length < cabecalho.length) continue
+    totalLinhas++
     const campo = (c: Coluna) => campos[indice[c]]
 
     const nl = numero(campo('NL'))
@@ -137,7 +142,22 @@ export function lerFeedCsv(csv: string, filtro: FiltroFeed, agora: number): Resu
     if (!anterior || anterior.instante < instante) porVeiculo.set(veiculo, leitura)
   }
 
-  return { ok: true, leituras: [...porVeiculo.values()], daLinha, semSinal }
+  return { ok: true, leituras: [...porVeiculo.values()], daLinha, semSinal, totalLinhas }
+}
+
+/**
+ * O feed às vezes responde 200 OK com só parte dos ônibus (caso 2.4). É parcial a resposta com
+ * menos de 90% da mediana das últimas respostas boas, ou, sem histórico, com menos de 1.500 linhas.
+ */
+export function respostaParcial(totalLinhas: number, totaisRecentes: readonly number[]): boolean {
+  const recentes = totaisRecentes.slice(-PARAMETROS_ETA.respostasNaMediana).toSorted((a, b) => a - b)
+  if (recentes.length === 0) return totalLinhas < PARAMETROS_ETA.minimoLinhasSemHistorico
+  const meio = Math.floor(recentes.length / 2)
+  const mediana =
+    recentes.length % 2 === 1
+      ? (recentes[meio] ?? 0)
+      : ((recentes[meio - 1] ?? 0) + (recentes[meio] ?? 0)) / 2
+  return totalLinhas < PARAMETROS_ETA.fracaoMinimaResposta * mediana
 }
 
 /** Busca o feed e lê. Erros de rede e HTTP viram resultado tipado. */

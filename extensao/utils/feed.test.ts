@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buscarFeed, filtroDoPadrao, lerFeedCsv, type FiltroFeed } from './feed'
+import { buscarFeed, filtroDoPadrao, lerFeedCsv, respostaParcial, type FiltroFeed } from './feed'
 import { lerHorarioFeed } from './horario'
 import type { DadosBH } from './tipos-dados'
 import mini from './__fixtures__/bh-mini.json'
@@ -72,6 +72,24 @@ describe('lerFeedCsv', () => {
   it('retorna erro de formato quando vem outra coisa (ex.: página de bloqueio)', () => {
     const r = lerFeedCsv('<html><title>Acesso Bloqueado</title></html>', LINHA_664_VOLTA, AGORA)
     expect(r).toMatchObject({ ok: false, erro: 'formato' })
+  })
+
+  it('conta todas as linhas de ônibus do CSV, antes do filtro', () => {
+    const tres = CSV.split('\n').slice(0, 4).join('\n')
+    expect(lerFeedCsv(tres, LINHA_664_VOLTA, AGORA)).toMatchObject({ ok: true, totalLinhas: 3, leituras: [] })
+    expect(lerFeedCsv(CSV, LINHA_664_VOLTA, AGORA)).toMatchObject({ totalLinhas: 19 })
+  })
+})
+
+describe('respostaParcial', () => {
+  it('é parcial abaixo de 90% da mediana das últimas respostas boas', () => {
+    expect(respostaParcial(1200, [2580, 2590, 2575])).toBe(true)
+    expect(respostaParcial(2400, [2580, 2590, 2575])).toBe(false)
+  })
+
+  it('sem histórico, é parcial com menos de 1.500 linhas', () => {
+    expect(respostaParcial(1499, [])).toBe(true)
+    expect(respostaParcial(2580, [])).toBe(false)
   })
 })
 

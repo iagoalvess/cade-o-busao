@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { buscarPontos, linhasDoPonto } from './dados'
+import { RECORTES } from './__fixtures__/recortes'
+import { buscarPontos, indicesDoPonto, linhasDoPonto } from './dados'
 import type { DadosBH } from './tipos-dados'
 import mini from './__fixtures__/bh-mini.json'
 
@@ -35,5 +36,16 @@ describe('linhasDoPonto', () => {
 
   it('não conta o padrão que termina no ponto', () => {
     expect(ids('105')).toEqual([['9202:1', ['9202-01:1']]])
+  })
+})
+
+describe('indicesDoPonto', () => {
+  it('lista todas as ocorrências do ponto no padrão (ponto repetido)', () => {
+    expect(indicesDoPonto(RECORTES.pontoRepetido!.padrao, '14788481')).toEqual([8, 36])
+  })
+
+  it('ignora o último ponto quando ele é igual ao primeiro (circular)', () => {
+    const circular = dados.padroes.find((p) => p.id === '4103-01:0')!
+    expect(indicesDoPonto(circular, '106')).toEqual([0])
   })
 })

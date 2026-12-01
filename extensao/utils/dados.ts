@@ -1,5 +1,7 @@
 // Dados fixos (bh.json): carregamento e buscas usadas na configuração.
 import { browser } from 'wxt/browser'
+import type { AlvoDoGrupo } from './eta'
+import { filtroDoPadrao } from './feed'
 import type { DadosBH, Linha, Padrao, Ponto } from './tipos-dados'
 
 export type ResultadoDados = { ok: true; dados: DadosBH } | { ok: false; detalhe: string }
@@ -65,6 +67,16 @@ export interface OpcaoDeLinha {
 }
 
 /**
+ * Índices do ponto no padrão, em ordem (o ponto pode se repetir, caso 3.1). O último ponto do
+ * padrão fica de fora: ali o ônibus termina (inclusive quando ele é igual ao primeiro, circular).
+ */
+export function indicesDoPonto(padrao: Padrao, pontoId: string): number[] {
+  const indices: number[] = []
+  for (let i = 0; i < padrao.pontos.length - 1; i++) if (padrao.pontos[i] === pontoId) indices.push(i)
+  return indices
+}
+
+/**
  * Linhas que passam no ponto, juntando os padrões de mesma linha e sentido num item só.
  * O ponto final de um padrão não conta (o ônibus termina ali).
  */
@@ -72,10 +84,7 @@ export function linhasDoPonto(dados: DadosBH, pontoId: string): OpcaoDeLinha[] {
   const linhas = new Map<string, Linha>(dados.linhas.map((l) => [l.numero, l]))
   const grupos = new Map<string, OpcaoDeLinha>()
   const padroes = dados.padroes
-    .filter((p) => {
-      const i = p.pontos.indexOf(pontoId)
-      return i >= 0 && i < p.pontos.length - 1
-    })
+    .filter((p) => indicesDoPonto(p, pontoId).length > 0)
     .toSorted((a, b) => a.id.localeCompare(b.id))
   for (const padrao of padroes) {
     const chave = `${padrao.linha}:${padrao.sentido}`
@@ -99,4 +108,18 @@ export function linhasDoPonto(dados: DadosBH, pontoId: string): OpcaoDeLinha[] {
 /** Os padrões guardados na configuração, na ordem guardada, sem os que sumiram dos dados. */
 export function padroesPorId(dados: DadosBH, ids: readonly string[]): Padrao[] {
   return ids.flatMap((id) => dados.padroes.find((p) => p.id === id) ?? [])
+}
+
+/** Os padrões da configuração prontos para a conta: índices e coordenadas do ponto, e o filtro do feed. */
+export function montarAlvos(dados: DadosBH, pontoId: string, padraoIds: readonly string[]): AlvoDoGrupo[] {
+  const ponto = dados.pontos.find((p) => p.id === pontoId)
+  if (!ponto) return []
+  return padroesPorId(dados, padraoIds)
+    .map((padrao) => ({
+      padrao,
+      indices: indicesDoPonto(padrao, pontoId),
+      ponto: { lat: ponto.lat, lon: ponto.lon },
+      filtro: filtroDoPadrao(padrao, dados.padroes),
+    }))
+    .filter((a) => a.indices.length > 0)
 }

@@ -1,6 +1,13 @@
 import type { Configuracao, UltimaConsulta } from '@/utils/armazenamento'
 import { formatarHora } from '@/utils/horario'
-import { horaDeSair, minutosAte, onibusParaSair, poseDoMascote, type Situacao } from '@/utils/regras'
+import {
+  chegadaDoBadge,
+  horaDeSair,
+  minutosAte,
+  onibusParaSair,
+  poseDoMascote,
+  type Situacao,
+} from '@/utils/regras'
 import type { Padrao, Ponto } from '@/utils/tipos-dados'
 import { Aviso, Cartao, Letreiro, Mascote } from './componentes'
 
@@ -133,20 +140,27 @@ function Conteudo({
     )
   }
 
-  const [proximo, ...seguintes] = situacao.chegadas
+  // O ônibus parado no terminal só fica em destaque se for o único (caso 2.1).
+  const proximo = chegadaDoBadge(situacao.chegadas)
+  const seguintes = situacao.chegadas.filter((c) => c !== proximo)
   const paraSair = onibusParaSair(situacao.chegadas, caminhadaMin)
   const saida = paraSair ? horaDeSair(paraSair.segundos, caminhadaMin, agora) : null
+  const agoraNoPonto = proximo !== undefined && (proximo.segundos < 60 || proximo.situacao === 'no-ponto')
+  const noTerminal = proximo?.situacao === 'no-terminal'
 
   return (
     <>
       <p className="mt-2 text-5xl leading-none font-extrabold tracking-tight">
-        {proximo && proximo.segundos < 60 ? 'Agora' : `${minutosAte(proximo?.segundos ?? 0)} min`}
+        {agoraNoPonto ? 'Agora' : `${noTerminal ? '≥ ' : ''}${minutosAte(proximo?.segundos ?? 0)} min`}
       </p>
-      <div className="my-3 flex gap-1.5">
+      {noTerminal && <p className="text-suave mt-1 text-xs">ainda parado, sai do terminal</p>}
+      {proximo?.situacao === 'no-ponto' && <p className="text-suave mt-1 text-xs">no ponto</p>}
+      <div className="my-3 flex flex-wrap gap-1.5">
         {seguintes.map((c, i) => (
           <span key={c.veiculo} className="bg-fundo rounded-full px-3 py-1 text-sm">
-            {i === 0 ? 'depois ' : ''}
-            {minutosAte(c.segundos)} min
+            {c.situacao === 'no-terminal'
+              ? `sai do terminal, ≥ ${minutosAte(c.segundos)} min`
+              : `${i === 0 ? 'depois ' : ''}${minutosAte(c.segundos)} min`}
           </span>
         ))}
       </div>

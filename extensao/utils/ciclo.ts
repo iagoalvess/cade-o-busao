@@ -3,24 +3,21 @@ import { browser } from 'wxt/browser'
 import {
   configuracao,
   estadoManual,
-  historicoLeituras,
+  memoriaEta,
   notificados as notificadosItem,
+  totaisFeed,
   ultimaConsulta,
   type UltimaConsulta,
 } from './armazenamento'
-import { carregarDados, padroesPorId } from './dados'
-import { atualizarHistorico, estimarChegadasDoGrupo } from './eta'
-import { buscarFeed, filtroDoGrupo, filtroDoPadrao } from './feed'
+import { carregarDados, montarAlvos } from './dados'
+import { buscarFeed, filtroDoGrupo } from './feed'
+import { passoDoCiclo } from './passo'
 import {
-  atualizarAlvo,
-  classificarSituacao,
   coresDoBadge,
   aoAbrirPopup,
   aoParar,
   decidirAcompanhamento,
-  podarNotificados,
   proximoInicioHabitual,
-  quemNotificar,
   textoBadge,
   textoNotificacao,
   type Acompanhamento,
@@ -85,13 +82,7 @@ export async function executarCiclo(agora = Date.now()): Promise<UltimaConsulta 
     return consulta
   }
   const { dados } = carregados
-  const alvos = padroesPorId(dados, config.padraoIds)
-    .map((padrao) => ({
-      padrao,
-      indicePonto: padrao.pontos.indexOf(config.pontoId),
-      filtro: filtroDoPadrao(padrao, dados.padroes),
-    }))
-    .filter((a) => a.indicePonto >= 0)
+  const alvos = montarAlvos(dados, config.pontoId, config.padraoIds)
   const linha = alvos[0]?.padrao.linha
   if (linha === undefined) {
     const detalhe = 'O ponto ou a linha escolhidos não existem mais nos dados. Escolha de novo.'
@@ -100,26 +91,34 @@ export async function executarCiclo(agora = Date.now()): Promise<UltimaConsulta 
     return consulta
   }
 
-  const feed = await buscarFeed(
-    filtroDoGrupo(
-      alvos.map((a) => a.padrao),
-      dados.padroes,
-    ),
-    agora,
+  // Lê os dois sentidos dos NL do grupo: a troca de SV sem zerar o DT (2.3) só aparece assim.
+  const filtro = filtroDoGrupo(
+    alvos.map((a) => a.padrao),
+    dados.padroes,
   )
-  const historico = await historicoLeituras.getValue()
-  const chegadas = feed.ok ? estimarChegadasDoGrupo(alvos, feed.leituras, historico, agora) : []
-  if (feed.ok) await historicoLeituras.setValue(atualizarHistorico(historico, feed.leituras, agora))
+  const feed = await buscarFeed({ nl: filtro.nl, sv: [1, 2] }, agora)
+  const [memoria, totais, manual, notificados] = await Promise.all([
+    memoriaEta.getValue(),
+    totaisFeed.getValue(),
+    estadoManual.getValue(),
+    notificadosItem.getValue(),
+  ])
+  const acompanhando = decidirAcompanhamento(config.horarioHabitual, manual, agora).ativo
+  const passo = passoDoCiclo({ memoria, totais, manual, notificados }, alvos, feed, agora, {
+    caminhadaMin: config.caminhadaMin,
+    acompanhando,
+  })
+  // Resposta parcial: nada muda (nem badge, nem aviso, nem memória).
+  if (passo.descartado || !passo.situacao) return ultimaConsulta.getValue()
 
-  const consulta: UltimaConsulta = { instante: agora, situacao: classificarSituacao(feed, chegadas) }
-  await ultimaConsulta.setValue(consulta)
-
-  // "Acompanhar agora" para sozinho quando o ônibus passa.
-  const manual = await estadoManual.getValue()
-  if (manual.ate !== null && manual.ate > agora && feed.ok) {
-    const { alvo, passou } = atualizarAlvo(manual.alvo, chegadas)
-    await estadoManual.setValue({ ...manual, ate: passou ? null : manual.ate, alvo })
-  }
+  const consulta: UltimaConsulta = { instante: agora, situacao: passo.situacao }
+  await Promise.all([
+    memoriaEta.setValue(passo.estado.memoria),
+    totaisFeed.setValue(passo.estado.totais),
+    estadoManual.setValue(passo.estado.manual),
+    notificadosItem.setValue(passo.estado.notificados),
+    ultimaConsulta.setValue(consulta),
+  ])
 
   const acompanhamento = await sincronizarAlarmes(agora)
   if (!acompanhamento.ativo) return consulta
@@ -129,9 +128,7 @@ export async function executarCiclo(agora = Date.now()): Promise<UltimaConsulta 
   await browser.action.setBadgeTextColor?.({ color: cores.texto })
   await browser.action.setBadgeText({ text: textoBadge(consulta.situacao) })
 
-  const jaAvisados = podarNotificados(await notificadosItem.getValue(), agora)
-  for (const chegada of quemNotificar(chegadas, config.caminhadaMin, jaAvisados)) {
-    jaAvisados[chegada.veiculo] = agora
+  for (const chegada of passo.avisar) {
     await browser.notifications.create(`chegada-${chegada.veiculo}-${agora}`, {
       type: 'basic',
       iconUrl: browser.runtime.getURL('/icon/128.png'),
@@ -139,6 +136,5 @@ export async function executarCiclo(agora = Date.now()): Promise<UltimaConsulta 
       message: textoNotificacao(linha, chegada.segundos),
     })
   }
-  await notificadosItem.setValue(jaAvisados)
   return consulta
 }
