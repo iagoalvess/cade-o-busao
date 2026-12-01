@@ -1,0 +1,41 @@
+# Ao enviar uma tag v* (ex.: v2.0.0), confere o projeto, gera o .zip da extensão
+# e cria a Release no GitHub com o zip anexado. Passo a passo em docs/release.md.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: A tag bate com a versão da extensão
+        run: |
+          versao="v$(node -p "require('./extensao/package.json').version")"
+          if [ "$versao" != "$GITHUB_REF_NAME" ]; then
+            echo "A tag é $GITHUB_REF_NAME, mas extensao/package.json está em $versao."
+            exit 1
+          fi
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run test
+      - run: npm run zip
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: extensao/.output/cade-o-busao-v*.zip
+          generate_release_notes: true
+          fail_on_unmatched_files: true
