@@ -22,3 +22,18 @@
 
   --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
 }
+
+/* Mesmos pesos da landing (site/src/estilo.css): texto médio, títulos 800 com letras juntas. */
+@layer base {
+  body {
+    font-weight: 500;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+}

@@ -136,12 +136,12 @@ function Conteudo({
 
   return (
     <>
-      <p className="mt-2 text-[40px] leading-none font-extrabold tracking-tight">
+      <p className="mt-2 text-5xl leading-none font-extrabold tracking-tight">
         {proximo && proximo.segundos < 60 ? 'Chegando' : `${minutosAte(proximo?.segundos ?? 0)} min`}
       </p>
       <div className="my-3 flex gap-1.5">
         {seguintes.map((c, i) => (
-          <span key={c.veiculo} className="bg-fundo rounded-full px-2.5 py-1 text-xs">
+          <span key={c.veiculo} className="bg-fundo rounded-full px-3 py-1 text-sm">
             {i === 0 ? 'depois ' : ''}
             {minutosAte(c.segundos)} min
           </span>
