@@ -14,7 +14,7 @@ import { decidirAcompanhamento } from '@/utils/regras'
 import { Ajustes } from './Ajustes'
 import { Configurar } from './Configurar'
 import { Mascote } from './componentes'
-import { Principal } from './Principal'
+import { CabecalhoPrincipal, Principal } from './Principal'
 
 type Tela = 'principal' | 'ajustes' | 'configurar'
 const INTERVALO_MS = 30_000
@@ -138,14 +138,22 @@ export function App() {
         acompanhamento={acompanhamento}
         agora={agora}
         aoAlternarAcompanhar={() => void alternarAcompanhar()}
-        aoAbrirAjustes={() => setTela('ajustes')}
       />
     )
   }
 
   return (
     <main className="bg-fundo text-texto w-[340px] p-4">
-      <h1 className="mb-3 text-base font-extrabold tracking-tight">{NOME_DO_PRODUTO}</h1>
+      <header className="mb-3 flex items-center justify-between gap-2">
+        <h1 className="text-base font-extrabold tracking-tight">{NOME_DO_PRODUTO}</h1>
+        {dados?.ok && config && tela === 'principal' && (
+          <CabecalhoPrincipal
+            consulta={consulta}
+            consultando={consultando}
+            aoAbrirAjustes={() => setTela('ajustes')}
+          />
+        )}
+      </header>
       {corpo()}
     </main>
   )
