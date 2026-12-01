@@ -5,7 +5,8 @@ import type { Alvo, Notificados, Situacao } from './regras'
 
 export interface Configuracao {
   pontoId: string
-  padraoId: string
+  /** todos os padrões (sublinhas) da linha e sentido escolhidos que passam no ponto */
+  padraoIds: string[]
   /** minutos a pé até o ponto */
   caminhadaMin: number
   /** "HH:MM" ou null */
@@ -28,7 +29,24 @@ export interface UltimaConsulta {
   situacao: Situacao
 }
 
-export const configuracao = storage.defineItem<Configuracao | null>('local:configuracao', { fallback: null })
+/** Versão 1 (até 01/12/2026) guardava um padrão só. */
+interface ConfiguracaoV1 extends Omit<Configuracao, 'padraoIds'> {
+  padraoId: string
+}
+
+/** v1 → v2: o padrão único vira uma lista de 1. Aceita também o que já está no formato novo. */
+export function migrarConfiguracaoV1(antiga: ConfiguracaoV1 | Configuracao | null): Configuracao | null {
+  if (!antiga) return null
+  if ('padraoIds' in antiga && Array.isArray(antiga.padraoIds)) return antiga
+  const { padraoId, ...resto } = antiga as ConfiguracaoV1
+  return typeof padraoId === 'string' ? { ...resto, padraoIds: [padraoId] } : null
+}
+
+export const configuracao = storage.defineItem<Configuracao | null>('local:configuracao', {
+  fallback: null,
+  version: 2,
+  migrations: { 2: migrarConfiguracaoV1 },
+})
 export const estadoManual = storage.defineItem<EstadoManual>('session:manual', {
   fallback: { ate: null, alvo: null, habitualParadoAte: null },
 })

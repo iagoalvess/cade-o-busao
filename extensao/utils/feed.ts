@@ -61,6 +61,19 @@ export function filtroDoPadrao(padrao: Padrao, padroes: readonly Padrao[]): Filt
   return { nl: padrao.nl, sv }
 }
 
+/** União dos filtros de vários padrões (as sublinhas de uma linha num sentido). */
+export function filtroDoGrupo(grupo: readonly Padrao[], padroes: readonly Padrao[]): FiltroFeed {
+  const filtros = grupo.map((p) => filtroDoPadrao(p, padroes))
+  return {
+    nl: [...new Set(filtros.flatMap((f) => f.nl))],
+    sv: [...new Set(filtros.flatMap((f) => f.sv))].toSorted(),
+  }
+}
+
+/** O ônibus cai no filtro? */
+export const cabeNoFiltro = (leitura: Pick<LeituraOnibus, 'nl' | 'sv'>, filtro: FiltroFeed): boolean =>
+  filtro.nl.includes(leitura.nl) && filtro.sv.includes(leitura.sv)
+
 const COLUNAS = ['HR', 'LT', 'LG', 'NV', 'VL', 'NL', 'SV', 'DT'] as const
 type Coluna = (typeof COLUNAS)[number]
 

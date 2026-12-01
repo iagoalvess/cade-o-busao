@@ -8,12 +8,13 @@ import {
   ultimaConsulta,
   type UltimaConsulta,
 } from './armazenamento'
-import { carregarDados } from './dados'
-import { atualizarHistorico, estimarChegadas } from './eta'
-import { buscarFeed, filtroDoPadrao } from './feed'
+import { carregarDados, padroesPorId } from './dados'
+import { atualizarHistorico, estimarChegadasDoGrupo } from './eta'
+import { buscarFeed, filtroDoGrupo, filtroDoPadrao } from './feed'
 import {
   atualizarAlvo,
   classificarSituacao,
+  coresDoBadge,
   decidirAcompanhamento,
   DURACAO_MANUAL_MS,
   podarNotificados,
@@ -26,8 +27,6 @@ import {
 
 export const ALARME_ACOMPANHAR = 'acompanhar'
 export const ALARME_DESPERTAR = 'despertar'
-const COR_BADGE = '#FFB020'
-const COR_TEXTO_BADGE = '#12263F'
 
 /** Liga o alarme de 30 s só enquanto acompanha; fora disso, agenda o despertar do horário habitual. */
 export async function sincronizarAlarmes(agora = Date.now()): Promise<Acompanhamento> {
@@ -82,18 +81,30 @@ export async function executarCiclo(agora = Date.now()): Promise<UltimaConsulta 
     return consulta
   }
   const { dados } = carregados
-  const padrao = dados.padroes.find((p) => p.id === config.padraoId)
-  const indicePonto = padrao ? padrao.pontos.indexOf(config.pontoId) : -1
-  if (!padrao || indicePonto < 0) {
+  const alvos = padroesPorId(dados, config.padraoIds)
+    .map((padrao) => ({
+      padrao,
+      indicePonto: padrao.pontos.indexOf(config.pontoId),
+      filtro: filtroDoPadrao(padrao, dados.padroes),
+    }))
+    .filter((a) => a.indicePonto >= 0)
+  const linha = alvos[0]?.padrao.linha
+  if (linha === undefined) {
     const detalhe = 'O ponto ou a linha escolhidos não existem mais nos dados. Escolha de novo.'
     const consulta: UltimaConsulta = { instante: agora, situacao: { tipo: 'fora-do-ar', detalhe } }
     await ultimaConsulta.setValue(consulta)
     return consulta
   }
 
-  const feed = await buscarFeed(filtroDoPadrao(padrao, dados.padroes), agora)
+  const feed = await buscarFeed(
+    filtroDoGrupo(
+      alvos.map((a) => a.padrao),
+      dados.padroes,
+    ),
+    agora,
+  )
   const historico = await historicoLeituras.getValue()
-  const chegadas = feed.ok ? estimarChegadas(padrao, indicePonto, feed.leituras, historico, agora) : []
+  const chegadas = feed.ok ? estimarChegadasDoGrupo(alvos, feed.leituras, historico, agora) : []
   if (feed.ok) await historicoLeituras.setValue(atualizarHistorico(historico, feed.leituras, agora))
 
   const consulta: UltimaConsulta = { instante: agora, situacao: classificarSituacao(feed, chegadas) }
@@ -109,8 +120,9 @@ export async function executarCiclo(agora = Date.now()): Promise<UltimaConsulta 
   const acompanhamento = await sincronizarAlarmes(agora)
   if (!acompanhamento.ativo) return consulta
 
-  await browser.action.setBadgeBackgroundColor({ color: COR_BADGE })
-  await browser.action.setBadgeTextColor?.({ color: COR_TEXTO_BADGE })
+  const cores = coresDoBadge(consulta.situacao)
+  await browser.action.setBadgeBackgroundColor({ color: cores.fundo })
+  await browser.action.setBadgeTextColor?.({ color: cores.texto })
   await browser.action.setBadgeText({ text: textoBadge(consulta.situacao) })
 
   const jaAvisados = podarNotificados(await notificadosItem.getValue(), agora)
@@ -120,7 +132,7 @@ export async function executarCiclo(agora = Date.now()): Promise<UltimaConsulta 
       type: 'basic',
       iconUrl: browser.runtime.getURL('/icon/128.png'),
       title: 'Uai, cadê o busão?',
-      message: textoNotificacao(padrao.linha, chegada.segundos),
+      message: textoNotificacao(linha, chegada.segundos),
     })
   }
   await notificadosItem.setValue(jaAvisados)

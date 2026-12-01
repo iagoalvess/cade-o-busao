@@ -1,6 +1,6 @@
 // Conta do tempo até o ponto. PROVISÓRIA: o algoritmo definitivo sai do backtest (docs/algoritmo-eta.md).
 // Para trocar, basta manter a assinatura de `estimarChegadas`.
-import type { LeituraOnibus } from './feed'
+import { cabeNoFiltro, type FiltroFeed, type LeituraOnibus } from './feed'
 import { minutosDoDia } from './horario'
 import type { Padrao, PerfilHorario } from './tipos-dados'
 
@@ -151,4 +151,32 @@ export function atualizarHistorico(
     if (lista.length > 0) novo[veiculo] = lista.slice(-20)
   }
   return novo
+}
+
+/** Um padrão do grupo escolhido, com o índice do ponto nele e os NL/SV do feed que caem nele. */
+export interface AlvoDoGrupo {
+  padrao: Padrao
+  indicePonto: number
+  filtro: FiltroFeed
+}
+
+/**
+ * Junta os tempos das sublinhas de uma linha num sentido: cada ônibus é calculado no padrão
+ * dele (pelo NL e SV) e ficam os 3 menores no total.
+ */
+export function estimarChegadasDoGrupo(
+  alvos: readonly AlvoDoGrupo[],
+  leiturasAtuais: readonly LeituraOnibus[],
+  historico: Historico,
+  agora: number,
+): Chegada[] {
+  const melhores = new Map<string, Chegada>()
+  for (const { padrao, indicePonto, filtro } of alvos) {
+    const leituras = leiturasAtuais.filter((l) => cabeNoFiltro(l, filtro))
+    for (const c of estimarChegadas(padrao, indicePonto, leituras, historico, agora)) {
+      const atual = melhores.get(c.veiculo)
+      if (!atual || c.segundos < atual.segundos) melhores.set(c.veiculo, c)
+    }
+  }
+  return [...melhores.values()].toSorted((a, b) => a.segundos - b.segundos).slice(0, MAXIMO_DE_CHEGADAS)
 }

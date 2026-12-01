@@ -3,6 +3,7 @@ import type { Chegada } from './eta'
 import {
   atualizarAlvo,
   classificarSituacao,
+  coresDoBadge,
   decidirAcompanhamento,
   proximoInicioHabitual,
   quemNotificar,
@@ -109,5 +110,13 @@ describe('quemNotificar', () => {
 
   it('monta o texto do aviso', () => {
     expect(textoNotificacao('9202', 480)).toBe('Linha 9202 chega em 8 min. Hora de sair!')
+  })
+})
+
+describe('coresDoBadge', () => {
+  it('cinza quando o feed cai ou não há sinal, âmbar no resto', () => {
+    expect(coresDoBadge({ tipo: 'fora-do-ar', detalhe: '' }).fundo).toBe('#A7A59D')
+    expect(coresDoBadge({ tipo: 'sem-sinal' }).fundo).toBe('#A7A59D')
+    expect(coresDoBadge({ tipo: 'chegadas', chegadas: [chegada('A', 240)] }).fundo).toBe('#FFB020')
   })
 })

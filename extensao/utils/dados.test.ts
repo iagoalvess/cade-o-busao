@@ -17,13 +17,23 @@ describe('buscarPontos', () => {
   })
 })
 
+const ids = (ponto: string) => linhasDoPonto(dados, ponto).map((o) => [o.chave, o.padroes.map((p) => p.id)])
+
 describe('linhasDoPonto', () => {
-  it('lista os padrões que passam no ponto, sem o padrão que termina nele', () => {
-    expect(linhasDoPonto(dados, '105').map((o) => o.padrao.id)).toEqual(['9202-01:1'])
-    expect(linhasDoPonto(dados, '102').map((o) => o.padrao.id)).toEqual([
-      '4103-01:0',
-      '9202-01:0',
-      '9202-01:1',
+  it('junta as sublinhas de mesma linha e sentido num item só', () => {
+    expect(ids('102')).toEqual([
+      ['4103:0', ['4103-01:0']],
+      ['9202:0', ['9202-01:0', '9202-03:0']],
+      ['9202:1', ['9202-01:1']],
     ])
+    expect(linhasDoPonto(dados, '102')[1]).toMatchObject({
+      numero: '9202',
+      nome: 'Pompéia / Jardim América',
+      destino: 'Jardim América',
+    })
+  })
+
+  it('não conta o padrão que termina no ponto', () => {
+    expect(ids('105')).toEqual([['9202:1', ['9202-01:1']]])
   })
 })

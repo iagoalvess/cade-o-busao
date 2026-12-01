@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { CAMINHADA_PADRAO_MIN, type Configuracao } from '@/utils/armazenamento'
-import { buscarPontos, linhasDoPonto } from '@/utils/dados'
+import { buscarPontos, linhasDoPonto, type OpcaoDeLinha } from '@/utils/dados'
 import type { DadosBH, Ponto } from '@/utils/tipos-dados'
 import { CamposPreferencias, Cartao, Letreiro, Mascote, Pilula } from './componentes'
 
@@ -20,17 +20,17 @@ export function Configurar({
 }) {
   const [termo, setTermo] = useState('')
   const [ponto, setPonto] = useState<Ponto | null>(null)
-  const [padraoId, setPadraoId] = useState<string | null>(null)
+  const [escolhida, setEscolhida] = useState<OpcaoDeLinha | null>(null)
   const [caminhadaMin, setCaminhadaMin] = useState(atual?.caminhadaMin ?? CAMINHADA_PADRAO_MIN)
   const [horarioHabitual, setHorarioHabitual] = useState(atual?.horarioHabitual ?? null)
 
   const resultados = useMemo(() => buscarPontos(dados.pontos, termo), [dados.pontos, termo])
   const opcoes = useMemo(() => (ponto ? linhasDoPonto(dados, ponto.id) : []), [dados, ponto])
 
-  const titulo = !ponto ? 'Qual é o seu ponto?' : !padraoId ? 'E a sua linha?' : 'Quase lá'
+  const titulo = !ponto ? 'Qual é o seu ponto?' : !escolhida ? 'E a sua linha?' : 'Quase lá'
   const subtitulo = !ponto
     ? 'Busque por um trecho do endereço.'
-    : !padraoId
+    : !escolhida
       ? ponto.nome
       : 'Quanto tempo você leva até o ponto?'
 
@@ -69,18 +69,18 @@ export function Configurar({
         </Cartao>
       )}
 
-      {ponto && !padraoId && (
+      {ponto && !escolhida && (
         <Cartao>
           {opcoes.length === 0 && (
             <small className="text-suave">Nenhuma linha municipal passa neste ponto.</small>
           )}
           <ul className="max-h-72 overflow-y-auto">
-            {opcoes.map(({ padrao, linha }) => (
-              <li key={padrao.id}>
-                <button type="button" onClick={() => setPadraoId(padrao.id)} className={BOTAO_LISTA}>
-                  <Letreiro numero={padrao.linha} />
-                  {linha?.nome ?? ''}
-                  <small className="text-suave block">sentido {padrao.destino}</small>
+            {opcoes.map((opcao) => (
+              <li key={opcao.chave}>
+                <button type="button" onClick={() => setEscolhida(opcao)} className={BOTAO_LISTA}>
+                  <Letreiro numero={opcao.numero} />
+                  {opcao.nome}
+                  <small className="text-suave block">sentido {opcao.destino}</small>
                 </button>
               </li>
             ))}
@@ -88,7 +88,7 @@ export function Configurar({
         </Cartao>
       )}
 
-      {ponto && padraoId && (
+      {ponto && escolhida && (
         <Cartao>
           <CamposPreferencias
             caminhadaMin={caminhadaMin}
@@ -103,7 +103,7 @@ export function Configurar({
 
       <div className="flex justify-between gap-2">
         {ponto ? (
-          <Pilula secundaria onClick={() => (padraoId ? setPadraoId(null) : setPonto(null))}>
+          <Pilula secundaria onClick={() => (escolhida ? setEscolhida(null) : setPonto(null))}>
             Voltar
           </Pilula>
         ) : aoCancelar ? (
@@ -113,8 +113,17 @@ export function Configurar({
         ) : (
           <span />
         )}
-        {ponto && padraoId && (
-          <Pilula onClick={() => aoSalvar({ pontoId: ponto.id, padraoId, caminhadaMin, horarioHabitual })}>
+        {ponto && escolhida && (
+          <Pilula
+            onClick={() =>
+              aoSalvar({
+                pontoId: ponto.id,
+                padraoIds: escolhida.padroes.map((p) => p.id),
+                caminhadaMin,
+                horarioHabitual,
+              })
+            }
+          >
             Salvar
           </Pilula>
         )}

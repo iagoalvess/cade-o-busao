@@ -1,5 +1,14 @@
 @import 'tailwindcss';
 
+/* Plus Jakarta Sans variável (OFL), copiada de marca/fontes para public/fontes. */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/fontes/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');
+}
+
 /* Paleta da marca (PLANO.md, seção 2). Os mesmos tokens estão em site/src/estilo.css. */
 @theme {
   --color-fundo: #f5f1e8;
@@ -10,4 +19,6 @@
   --color-linha: #d9d3c7;
   --color-acao: #ffb020;
   --color-cinza: #a7a59d;
+
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
 }

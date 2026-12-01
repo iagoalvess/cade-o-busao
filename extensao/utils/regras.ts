@@ -108,6 +108,13 @@ export function textoBadge(situacao: Situacao): string {
   }
 }
 
+/** Âmbar do letreiro; cinza da frota com "?" quando o feed cai ou não há sinal (PLANO §4). */
+export function coresDoBadge(situacao: Situacao): { fundo: string; texto: string } {
+  return situacao.tipo === 'fora-do-ar' || situacao.tipo === 'sem-sinal'
+    ? { fundo: '#A7A59D', texto: '#12263F' }
+    : { fundo: '#FFB020', texto: '#12263F' }
+}
+
 /** Quando sair para pegar o ônibus que chega em `segundos`. */
 export function horaDeSair(segundos: number, caminhadaMin: number, agora: number): number {
   return agora + (segundos - caminhadaMin * 60) * 1000

@@ -8,7 +8,7 @@ import {
   type UltimaConsulta,
 } from '@/utils/armazenamento'
 import { definirAcompanharAgora, executarCiclo } from '@/utils/ciclo'
-import { carregarDados, type ResultadoDados } from '@/utils/dados'
+import { carregarDados, padroesPorId, type ResultadoDados } from '@/utils/dados'
 import { NOME_DO_PRODUTO } from '@/utils/produto'
 import { decidirAcompanhamento } from '@/utils/regras'
 import { Ajustes } from './Ajustes'
@@ -54,7 +54,7 @@ export function App() {
   }, [])
 
   // Com configuração, consulta o feed ao abrir e depois a cada 30 s enquanto o popup está aberto.
-  const chaveConsulta = config ? `${config.padraoId}|${config.pontoId}` : null
+  const chaveConsulta = config ? `${config.padraoIds.join(',')}|${config.pontoId}` : null
   useEffect(() => {
     if (!chaveConsulta) return
     const primeira = setTimeout(() => void consultar(), 0)
@@ -84,7 +84,7 @@ export function App() {
   }
 
   const salvarEscolha = async (nova: Configuracao) => {
-    if (nova.padraoId !== config?.padraoId || nova.pontoId !== config?.pontoId) {
+    if (nova.padraoIds.join() !== config?.padraoIds.join() || nova.pontoId !== config?.pontoId) {
       await ultimaConsulta.setValue(null)
       setConsulta(null)
     }
@@ -132,7 +132,7 @@ export function App() {
       <Principal
         config={config}
         ponto={dados.dados.pontos.find((p) => p.id === config.pontoId)}
-        padrao={dados.dados.padroes.find((p) => p.id === config.padraoId)}
+        padrao={padroesPorId(dados.dados, config.padraoIds)[0]}
         consulta={consulta}
         consultando={consultando}
         acompanhamento={acompanhamento}

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { atualizarHistorico, estimarChegadas, type Posicao } from './eta'
+import { atualizarHistorico, estimarChegadas, estimarChegadasDoGrupo, type Posicao } from './eta'
+import { filtroDoPadrao, type LeituraOnibus } from './feed'
 import type { DadosBH, Padrao } from './tipos-dados'
 import mini from './__fixtures__/bh-mini.json'
 
@@ -68,5 +69,36 @@ describe('atualizarHistorico', () => {
       A: [{ distancia: 100, instante: AGORA }],
     })
     expect(atualizarHistorico(antes, [onibus('A', 8400)], AGORA).A).toHaveLength(2)
+  })
+})
+
+describe('estimarChegadasDoGrupo', () => {
+  it('calcula cada ônibus no padrão dele e fica com os 3 menores no total', () => {
+    const grupo = [padrao('9202-01:0'), padrao('9202-03:0')] // ponto 103: índice 2 nos dois
+    const alvos = grupo.map((p) => ({ padrao: p, indicePonto: 2, filtro: filtroDoPadrao(p, dados.padroes) }))
+    const leitura = (veiculo: string, nl: number, sv: 1 | 2, distancia: number): LeituraOnibus => ({
+      veiculo,
+      nl,
+      sv,
+      distancia,
+      instante: AGORA,
+      lat: 0,
+      lon: 0,
+      velocidade: 0,
+    })
+    const leituras = [
+      leitura('A', 664, 1, 1500), // 9202-01: 840 − 300 = 540 s
+      leitura('B', 665, 1, 1500), // 9202-03: 860 − 300 = 560 s
+      leitura('C', 665, 1, 0), // 860 s
+      leitura('D', 664, 1, 0), // 840 s
+      leitura('E', 664, 2, 1000), // outro sentido
+      leitura('F', 665, 1, 4500), // já passou
+    ]
+    const chegadas = estimarChegadasDoGrupo(alvos, leituras, {}, AGORA)
+    expect(chegadas.map((c) => [c.veiculo, c.segundos])).toEqual([
+      ['A', 540],
+      ['B', 560],
+      ['D', 840],
+    ])
   })
 })

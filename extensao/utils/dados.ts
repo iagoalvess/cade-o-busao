@@ -54,23 +54,49 @@ export function buscarPontos(pontos: readonly Ponto[], termo: string, limite = L
   return achados
 }
 
+/** Uma linha num sentido, com todas as sublinhas (padrões) que passam no ponto. */
 export interface OpcaoDeLinha {
-  padrao: Padrao
-  linha: Linha | undefined
+  /** "numero:sentido" */
+  chave: string
+  numero: string
+  nome: string
+  destino: string
+  padroes: Padrao[]
 }
 
-/** Padrões que passam no ponto, por número de linha. O ponto final de um padrão não entra (o ônibus termina ali). */
+/**
+ * Linhas que passam no ponto, juntando os padrões de mesma linha e sentido num item só.
+ * O ponto final de um padrão não conta (o ônibus termina ali).
+ */
 export function linhasDoPonto(dados: DadosBH, pontoId: string): OpcaoDeLinha[] {
-  const linhas = new Map(dados.linhas.map((l) => [l.numero, l]))
-  return dados.padroes
+  const linhas = new Map<string, Linha>(dados.linhas.map((l) => [l.numero, l]))
+  const grupos = new Map<string, OpcaoDeLinha>()
+  const padroes = dados.padroes
     .filter((p) => {
       const i = p.pontos.indexOf(pontoId)
       return i >= 0 && i < p.pontos.length - 1
     })
-    .map((padrao) => ({ padrao, linha: linhas.get(padrao.linha) }))
-    .toSorted(
-      (a, b) =>
-        a.padrao.linha.localeCompare(b.padrao.linha, 'pt-BR', { numeric: true }) ||
-        a.padrao.id.localeCompare(b.padrao.id),
-    )
+    .toSorted((a, b) => a.id.localeCompare(b.id))
+  for (const padrao of padroes) {
+    const chave = `${padrao.linha}:${padrao.sentido}`
+    const grupo = grupos.get(chave)
+    if (grupo) grupo.padroes.push(padrao)
+    else {
+      grupos.set(chave, {
+        chave,
+        numero: padrao.linha,
+        nome: linhas.get(padrao.linha)?.nome ?? '',
+        destino: padrao.destino,
+        padroes: [padrao],
+      })
+    }
+  }
+  return [...grupos.values()].toSorted(
+    (a, b) => a.numero.localeCompare(b.numero, 'pt-BR', { numeric: true }) || a.chave.localeCompare(b.chave),
+  )
+}
+
+/** Os padrões guardados na configuração, na ordem guardada, sem os que sumiram dos dados. */
+export function padroesPorId(dados: DadosBH, ids: readonly string[]): Padrao[] {
+  return ids.flatMap((id) => dados.padroes.find((p) => p.id === id) ?? [])
 }
