@@ -177,6 +177,8 @@ Se a velocidade de reserva "tabela de horários do GTFS" (§4, opção 2) entrar
 
 ## Decisões necessárias
 
+> **Decididas em 01/12/2026:** as três recomendações abaixo foram aceitas. O algoritmo do tempo de chegada (velocidade e calibração) vai ser escolhido por backtest com várias linhas, em `docs/algoritmo-eta.md`.
+
 ### Decisão 1 — calibrar o `DT` contra o `shape_dist_traveled`
 O plano diz que a distância do ponto vem do `shape_dist_traveled` e a do ônibus vem do `DT`. Isso confere, mas o `DT` fica em média **2,4% abaixo** do GTFS (mediana 0,976). Usando os dois direto, o erro mediano é de 260 m (p90 750 m), e sempre do mesmo lado: o ônibus parece mais longe, e a previsão chega atrasada. Para um ponto a 20 km do início da rota, são cerca de 480 m, quase 2 min a 15 km/h.
 
