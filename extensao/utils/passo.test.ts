@@ -37,27 +37,23 @@ const estado: EstadoDoCiclo = {
     alvo: { veiculo: 'A', segundos: 120, padraoId: IDA.id, indice: 3, vistoEm: AGORA - 30_000 },
     habitualParadoAte: null,
   },
-  notificados: {},
 }
-const opcoes = { caminhadaMin: 15, acompanhando: true }
 
 describe('passoDoCiclo', () => {
   it('resposta parcial do feed é descartada sem efeito colateral', () => {
     const antes = structuredClone(estado)
-    const r = passoDoCiclo(estado, alvos, feed(1200), AGORA, opcoes)
-    expect(r).toEqual({ descartado: true, estado, situacao: null, avisar: [], alvoSemSinal: false })
+    const r = passoDoCiclo(estado, alvos, feed(1200), AGORA)
+    expect(r).toEqual({ descartado: true, estado, situacao: null, alvoSemSinal: false })
     expect(r.estado).toBe(estado)
     expect(estado).toEqual(antes)
   })
 
-  it('resposta completa atualiza memória, totais, alvo e aviso', () => {
-    const r = passoDoCiclo(estado, alvos, feed(2570), AGORA, opcoes)
+  it('resposta completa atualiza memória, totais e alvo', () => {
+    const r = passoDoCiclo(estado, alvos, feed(2570), AGORA)
     expect(r.descartado).toBe(false)
     expect(r.situacao?.tipo).toBe('chegadas')
     expect(r.estado.totais).toEqual([2580, 2590, 2575, 2570])
     expect(r.estado.memoria.veiculos.A?.dt).toBe(1500)
     expect(r.estado.manual.alvo).toMatchObject({ veiculo: 'A', segundos: 960 })
-    expect(r.avisar.map((c) => c.veiculo)).toEqual(['A']) // 960 × 0,85 = 816 s ≤ 17 min
-    expect(r.estado.notificados.A).toBe(AGORA)
   })
 })

@@ -1,10 +1,9 @@
-// Uma rodada de consulta: feed → tempo → ícone, aviso e alarme. Usada pelo service worker e pelo popup.
+// Uma rodada de consulta: feed → tempo → ícone e alarme. Usada pelo service worker e pelo popup.
 import { browser } from 'wxt/browser'
 import {
   configuracao,
   estadoManual,
   memoriaEta,
-  notificados as notificadosItem,
   totaisFeed,
   ultimaConsulta,
   type UltimaConsulta,
@@ -19,7 +18,6 @@ import {
   decidirAcompanhamento,
   proximoInicioHabitual,
   textoBadge,
-  textoNotificacao,
   type Acompanhamento,
 } from './regras'
 
@@ -58,7 +56,6 @@ export async function ligarAoAbrir(agora = Date.now()): Promise<void> {
 /** "parar": desliga até a próxima abertura do popup (ou a próxima janela habitual). */
 export async function pararAcompanhamento(agora = Date.now()): Promise<void> {
   await estadoManual.setValue(aoParar(await acompanhamentoAtual(agora)))
-  await notificadosItem.setValue({})
   await sincronizarAlarmes(agora)
 }
 
@@ -67,7 +64,7 @@ export async function acompanhamentoAtual(agora = Date.now()): Promise<Acompanha
   return config ? decidirAcompanhamento(config.horarioHabitual, manual, agora) : { ativo: false }
 }
 
-/** Consulta o feed, calcula e guarda a situação. Atualiza ícone e avisos enquanto acompanha. */
+/** Consulta o feed, calcula e guarda a situação. Atualiza o ícone enquanto acompanha. */
 export async function executarCiclo(agora = Date.now()): Promise<UltimaConsulta | null> {
   const config = await configuracao.getValue()
   if (!config) return null
@@ -97,18 +94,13 @@ export async function executarCiclo(agora = Date.now()): Promise<UltimaConsulta 
     dados.padroes,
   )
   const feed = await buscarFeed({ nl: filtro.nl, sv: [1, 2] }, agora)
-  const [memoria, totais, manual, notificados] = await Promise.all([
+  const [memoria, totais, manual] = await Promise.all([
     memoriaEta.getValue(),
     totaisFeed.getValue(),
     estadoManual.getValue(),
-    notificadosItem.getValue(),
   ])
-  const acompanhando = decidirAcompanhamento(config.horarioHabitual, manual, agora).ativo
-  const passo = passoDoCiclo({ memoria, totais, manual, notificados }, alvos, feed, agora, {
-    caminhadaMin: config.caminhadaMin,
-    acompanhando,
-  })
-  // Resposta parcial: nada muda (nem badge, nem aviso, nem memória).
+  const passo = passoDoCiclo({ memoria, totais, manual }, alvos, feed, agora)
+  // Resposta parcial: nada muda (nem badge, nem memória).
   if (passo.descartado || !passo.situacao) return ultimaConsulta.getValue()
 
   const consulta: UltimaConsulta = { instante: agora, situacao: passo.situacao }
@@ -116,7 +108,6 @@ export async function executarCiclo(agora = Date.now()): Promise<UltimaConsulta 
     memoriaEta.setValue(passo.estado.memoria),
     totaisFeed.setValue(passo.estado.totais),
     estadoManual.setValue(passo.estado.manual),
-    notificadosItem.setValue(passo.estado.notificados),
     ultimaConsulta.setValue(consulta),
   ])
 
@@ -127,14 +118,5 @@ export async function executarCiclo(agora = Date.now()): Promise<UltimaConsulta 
   await browser.action.setBadgeBackgroundColor({ color: cores.fundo })
   await browser.action.setBadgeTextColor?.({ color: cores.texto })
   await browser.action.setBadgeText({ text: textoBadge(consulta.situacao) })
-
-  for (const chegada of passo.avisar) {
-    await browser.notifications.create(`chegada-${chegada.veiculo}-${agora}`, {
-      type: 'basic',
-      iconUrl: browser.runtime.getURL('/icon/128.png'),
-      title: 'Uai, cadê o busão?',
-      message: textoNotificacao(linha, chegada.segundos),
-    })
-  }
   return consulta
 }

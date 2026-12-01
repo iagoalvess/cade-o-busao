@@ -1,5 +1,5 @@
 /**
- * Demonstração em HTML/CSS: a barra do Chrome com o ícone e o badge contando, o popup e o aviso.
+ * Demonstração em HTML/CSS: a barra do Chrome com o ícone e o badge contando, o popup e a hora de sair.
  * A contagem é só CSS (estilo.css, .contador-faixa) e para com prefers-reduced-motion.
  */
 
@@ -79,15 +79,15 @@ export function Demonstracao() {
           <img src="/icones/icone-48.png" alt="" width={40} height={40} className="size-10" />
           <div className="text-sm">
             <p className="font-bold">Linha 9202 chega em 4 min</p>
-            <p className="text-suave">Hora de sair! O ponto fica a 2 min a pé.</p>
+            <p className="text-suave">Saia a pé às 15:47</p>
           </div>
         </div>
       </div>
       <Popup />
       <figcaption className="sr-only">
         Exemplo: o ícone da extensão na barra do Chrome mostra 4, os minutos até o próximo ônibus da linha
-        9202 chegar ao ponto da Av. Amazonas, 1500. O popup mostra os próximos ônibus, em 12 e 25 minutos, e o
-        aviso de que é hora de sair.
+        9202 chegar ao ponto da Av. Amazonas, 1500. O popup mostra os próximos ônibus, em 12 e 25 minutos, e a
+        hora de sair.
       </figcaption>
     </figure>
   )

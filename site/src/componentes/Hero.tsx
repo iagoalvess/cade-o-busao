@@ -31,7 +31,7 @@ export function Hero() {
             Uai, cadê o <span className="sublinhado">busão</span>?
           </h1>
           <p className="text-suave mt-7 max-w-xl text-lg leading-relaxed sm:text-xl">
-            Escolha o seu ponto e a sua linha. O ícone do Chrome conta os minutos até o ônibus chegar e avisa
+            Escolha o seu ponto e a sua linha. O ícone do Chrome conta os minutos até o ônibus chegar e mostra
             a hora de sair. Sem abrir o celular, sem abrir aba nenhuma.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">

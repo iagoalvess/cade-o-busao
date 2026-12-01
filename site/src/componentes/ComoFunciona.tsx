@@ -11,8 +11,8 @@ const PASSOS = [
     texto: 'Aparecem só as linhas que passam naquele ponto. Marque a sua e diga quanto tempo leva a pé.',
   },
   {
-    titulo: 'Receba os minutos e o aviso',
-    texto: 'O ícone mostra quantos minutos faltam. Quando der a hora de sair, o Chrome avisa.',
+    titulo: 'Veja os minutos e a hora de sair',
+    texto: 'O ícone mostra quantos minutos faltam. O popup diz a que horas sair.',
   },
 ]
 
@@ -29,8 +29,8 @@ export function ComoFunciona() {
         }
       >
         <p>
-          Você continua no que estava fazendo. O número no canto da tela diminui e, na hora certa, chega o
-          aviso para levantar.
+          Você continua no que estava fazendo. O número no canto da tela diminui e o popup diz a que horas
+          levantar.
         </p>
       </CabecaSecao>
 

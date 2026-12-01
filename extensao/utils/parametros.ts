@@ -22,8 +22,6 @@ export const PARAMETROS_ETA = {
   intervaloMaxCruzamentoMs: 180_000,
   /** Sem perfil nem histórico: 15 km/h. */
   velocidadeReservaMs: 15 / 3.6,
-  /** O aviso "hora de sair" usa segundos × isto (p80 do erro relativo). */
-  margemAviso: 0.85,
   /** Resposta do feed com menos que esta fração da mediana recente é parcial e descartada. */
   fracaoMinimaResposta: 0.9,
   /** Quantas respostas boas entram na mediana. */

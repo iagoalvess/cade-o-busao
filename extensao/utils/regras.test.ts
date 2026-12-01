@@ -7,10 +7,10 @@ import {
   classificarSituacao,
   coresDoBadge,
   decidirAcompanhamento,
+  horaDeSairAgora,
+  poseDoMascote,
   proximoInicioHabitual,
-  quemNotificar,
   textoBadge,
-  textoNotificacao,
 } from './regras'
 
 const br = (h: number, m: number) => Date.UTC(2026, 11, 1, h + 3, m) // horário de Brasília
@@ -21,7 +21,6 @@ const chegada = (veiculo: string, segundos: number, extra: Partial<Chegada> = {}
   situacao: 'a-caminho',
   padraoId: 'P',
   indice: 5,
-  avisavel: true,
   ...extra,
 })
 const semManual = { ate: null, habitualParadoAte: null }
@@ -183,22 +182,23 @@ describe('textoBadge', () => {
   })
 })
 
-describe('quemNotificar', () => {
-  it('avisa com segundos × 0,85 ≤ caminhada + 2 min, uma vez por ônibus', () => {
-    // 8 min × 0,85 = 6,8 min ≤ 7; 9 min × 0,85 = 7,65 > 7
-    const chegadas = [chegada('A', 480), chegada('B', 540)]
-    expect(quemNotificar(chegadas, 5, {}).map((c) => c.veiculo)).toEqual(['A'])
-    expect(quemNotificar(chegadas, 5, { A: br(12, 0) })).toEqual([])
+describe('horaDeSairAgora', () => {
+  it('é hora quando o primeiro ônibus que dá para pegar chega em até caminhada + 2 min', () => {
+    expect(horaDeSairAgora([chegada('A', 420)], 5)).toBe(true) // 7 min ≤ 5 + 2
+    expect(horaDeSairAgora([chegada('A', 421)], 5)).toBe(false)
   })
 
-  it('não avisa ônibus no ponto nem dentro da zona de chegada', () => {
-    const noPonto = chegada('A', 90, { situacao: 'no-ponto', avisavel: false })
-    const naZona = chegada('B', 120, { avisavel: false })
-    expect(quemNotificar([noPonto, naZona], 5, {})).toEqual([])
+  it('ignora o ônibus que já não dá para pegar a pé', () => {
+    // A chega em 4 min (não dá com 5 a pé); B, em 9 min, é o próximo possível e ainda não é hora
+    expect(horaDeSairAgora([chegada('A', 240), chegada('B', 540)], 5)).toBe(false)
+    expect(horaDeSairAgora([chegada('A', 240)], 5)).toBe(false)
   })
+})
 
-  it('monta o texto do aviso', () => {
-    expect(textoNotificacao('9202', 480)).toBe('Linha 9202 chega em 8 min. Hora de sair!')
+describe('poseDoMascote', () => {
+  it('"correndo" na hora de sair, "chegando" antes', () => {
+    expect(poseDoMascote({ tipo: 'chegadas', chegadas: [chegada('A', 400)] }, 5)).toBe('correndo')
+    expect(poseDoMascote({ tipo: 'chegadas', chegadas: [chegada('A', 900)] }, 5)).toBe('chegando')
   })
 })
 

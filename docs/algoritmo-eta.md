@@ -159,6 +159,8 @@ O D30 nunca fica pior que o perfil e melhora sozinho. A regra ATUAL piora justam
 
 ### Margem de segurança e assimetria (4.2)
 
+> **Saiu em 01/12/2026:** a extensão não tem mais notificação do Chrome (decisão do usuário), então a margem × 0,85 do aviso também saiu do código e de `PARAMETROS_ETA`. O ícone e o popup continuam com o D30 sem margem. A análise abaixo fica como registro.
+
 O D30 ainda prevê mais de 1 min tarde em 28% das previsões de 5–15 min. O erro relativo (erro ÷ tempo real, 5–20 min) tem p80 = **+0,15** e p90 = +0,25. Daí a margem: **o aviso usa 85% da previsão**.
 
 Simulação do aviso "hora de sair" para uma caminhada de 5 min com folga de 2 min, avisando quando `previsão × fator − margem ≤ 7 min` e acompanhando desde pelo menos 15 min antes (3.150 chegadas):
@@ -320,7 +322,7 @@ Para outra coleta de pico: `bash coleta.sh <pasta> 135 30`, iniciando às 16:55.
 
 A comparar no pico:
 - se o D30 continua vencendo;
-- se a margem de 0,85 basta;
+- ~~se a margem de 0,85 basta~~ (sem notificação desde 01/12/2026, não se aplica);
 - se M_antes e M_depois mudam;
 - os fatores por padrão: juntar as duas rodadas em `calibracao.json`.
 
@@ -352,7 +354,7 @@ A comparar no pico:
 - **Algoritmos medidos em 10 linhas**, nos pontos de índice par. Os casos de borda usam todas.
 - **O D30 depende de haver ônibus da frente.** Linhas com intervalo maior que 30 min ficam no perfil, como a 4107-01 em parte do tempo.
 - **O fator por padrão vale para 420 de 1.146 padrões.** Os outros não tiveram passagens suficientes nas 2 h.
-- **Parâmetros podem mudar no pico:** 300 m, 350/286 m, 35 m, 30 min e 0,85.
+- **Parâmetros podem mudar no pico:** 300 m, 350/286 m, 35 m e 30 min (a margem 0,85 saiu com a notificação, em 01/12/2026).
 
 ---
 
@@ -382,7 +384,7 @@ Cada item usa um recorte de `dados/fixtures/` ou um caso sintético no Vitest.
 
 **`regras.ts`**
 - [ ] `textoBadge`: `já` quando `segundos < 60` **ou** `situacao === 'no-ponto'`. *Teste:* ônibus `no-ponto` com previsão de 90 s → `já`.
-- [ ] `quemNotificar`: só ônibus `a-caminho` com `DT < dist − 350` e não passados, avisando quando `segundos × 0,85 ≤ (caminhada + 2) × 60`. *Testes:*
+- [x] ~~`quemNotificar`~~ (removido com a notificação em 01/12/2026): só ônibus `a-caminho` com `DT < dist − 350` e não passados, avisando quando `segundos × 0,85 ≤ (caminhada + 2) × 60`. *Testes:*
   - 8 min previstos e caminhada de 5 → avisa (6,8 ≤ 7);
   - um ônibus `no-ponto` ou passado não avisa.
 - [ ] `atualizarAlvo`: o alvo é dado como `passou` só pela regra híbrida. Se sumir sem passar, vira "sem sinal" e é seguido por até 3 min. *Teste:* alvo a 120 s some numa resposta parcial (descartada) → continua; some 2 ciclos sem passar → "sem sinal", não "passou".

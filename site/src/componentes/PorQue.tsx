@@ -3,7 +3,7 @@ import { CabecaSecao } from './base'
 const MOTIVOS = [
   {
     titulo: 'Só faz uma coisa',
-    texto: 'Sem mapa, sem notícia, sem tela de propaganda. Um número no ícone e um aviso na hora de sair.',
+    texto: 'Sem mapa, sem notícia, sem tela de propaganda. Um número no ícone e a hora de sair no popup.',
   },
   {
     titulo: 'Dados abertos da PBH, ao vivo',

@@ -1,4 +1,4 @@
-// Regras puras do acompanhamento: quando consultar, o que mostrar no ícone e quando avisar.
+// Regras puras do acompanhamento: quando consultar e o que mostrar no ícone e no popup.
 import type { Chegada, MemoriaEta } from './eta'
 import type { ResultadoFeed } from './feed'
 import { lerHoraMinuto, minutosDoDia } from './horario'
@@ -8,8 +8,8 @@ const MINUTO_MS = 60_000
 export const ANTES_DO_HABITUAL_MIN = 30
 export const DEPOIS_DO_HABITUAL_MIN = 60
 export const DURACAO_MANUAL_MS = 30 * MINUTO_MS
-/** Avisa quando o ônibus está a (caminhada + isto) minutos. */
-export const FOLGA_AVISO_MIN = 2
+/** "Hora de sair" quando o ônibus que dá para pegar está a (caminhada + isto) minutos. */
+export const FOLGA_SAIDA_MIN = 2
 
 // ---------- Quando acompanhar ----------
 
@@ -175,43 +175,15 @@ export function horaDeSair(segundos: number, caminhadaMin: number, agora: number
   return agora + (segundos - caminhadaMin * 60) * 1000
 }
 
-// ---------- Quando avisar ----------
-
-/** Registro de quem já foi avisado: veículo → instante do aviso. */
-export type Notificados = Record<string, number>
-const VALIDADE_AVISO_MS = 90 * MINUTO_MS
-
-/**
- * Um aviso por ônibus, só para quem está a caminho, antes da zona de chegada e não passou (1.5),
- * quando segundos × 0,85 ≤ caminhada + 2 min (margem do §2).
- */
-export function quemNotificar(
-  chegadas: readonly Chegada[],
-  caminhadaMin: number,
-  notificados: Notificados,
-): Chegada[] {
-  const limite = (caminhadaMin + FOLGA_AVISO_MIN) * 60
-  return chegadas.filter(
-    (c) =>
-      c.avisavel && c.segundos * PARAMETROS_ETA.margemAviso <= limite && notificados[c.veiculo] === undefined,
-  )
-}
-
-export function podarNotificados(notificados: Notificados, agora: number): Notificados {
-  return Object.fromEntries(
-    Object.entries(notificados).filter(([, quando]) => agora - quando < VALIDADE_AVISO_MS),
-  )
-}
-
-export function textoNotificacao(linha: string, segundos: number): string {
-  return segundos < 60
-    ? `Linha ${linha} está chegando. Hora de sair!`
-    : `Linha ${linha} chega em ${minutosAte(segundos)} min. Hora de sair!`
-}
-
 /** O primeiro ônibus que ainda dá para pegar a pé, ou null se nenhum dá. */
 export function onibusParaSair(chegadas: readonly Chegada[], caminhadaMin: number): Chegada | null {
   return chegadas.find((c) => c.segundos >= caminhadaMin * 60) ?? null
+}
+
+/** Está na hora de sair: o primeiro ônibus que dá para pegar chega em até caminhada + 2 min. */
+export function horaDeSairAgora(chegadas: readonly Chegada[], caminhadaMin: number): boolean {
+  const onibus = onibusParaSair(chegadas, caminhadaMin)
+  return onibus !== null && onibus.segundos <= (caminhadaMin + FOLGA_SAIDA_MIN) * 60
 }
 
 export type Pose = 'esperando' | 'chegando' | 'correndo' | 'dormindo' | 'confuso'
@@ -220,7 +192,7 @@ export function poseDoMascote(situacao: Situacao | null, caminhadaMin: number): 
   if (!situacao) return 'esperando'
   switch (situacao.tipo) {
     case 'chegadas':
-      return quemNotificar(situacao.chegadas, caminhadaMin, {}).length > 0 ? 'correndo' : 'chegando'
+      return horaDeSairAgora(situacao.chegadas, caminhadaMin) ? 'correndo' : 'chegando'
     case 'nenhum-a-caminho':
       return 'esperando'
     case 'fora-de-operacao':

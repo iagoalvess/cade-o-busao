@@ -10,7 +10,7 @@ export default defineConfig({
   manifest: {
     name: 'Uai, Cadê o Busão?',
     description: 'Os minutos até o seu ônibus chegar ao ponto, direto no ícone. Feito para BH.',
-    permissions: ['storage', 'alarms', 'notifications'],
+    permissions: ['storage', 'alarms'],
     host_permissions: ['https://temporeal.pbh.gov.br/*'],
     // Ícones em public/icon/ (fontes em marca/icones/). O de 24 px é só da barra, para telas em 150%.
     action: {

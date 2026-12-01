@@ -1,7 +1,7 @@
 // O que a extensão guarda. Configuração no local (fica); o resto no session (some ao fechar o navegador).
 import { storage } from 'wxt/utils/storage'
 import type { MemoriaEta } from './eta'
-import type { EstadoDoManual, Notificados, Situacao } from './regras'
+import type { EstadoDoManual, Situacao } from './regras'
 
 export interface Configuracao {
   pontoId: string
@@ -51,7 +51,7 @@ export const estadoManual = storage.defineItem<EstadoManual>('session:manual', {
 export const memoriaEta = storage.defineItem<MemoriaEta>('session:memoria-eta', { fallback: MEMORIA_VAZIA })
 /** Total de linhas das últimas respostas boas do feed (para descartar resposta parcial). */
 export const totaisFeed = storage.defineItem<number[]>('session:totais-feed', { fallback: [] })
-export const notificados = storage.defineItem<Notificados>('session:notificados', { fallback: {} })
+// O antigo 'session:notificados' (avisos, removidos em 01/12/2026) não é mais lido; some ao fechar o navegador.
 export const ultimaConsulta = storage.defineItem<UltimaConsulta | null>('session:ultima-consulta', {
   fallback: null,
 })

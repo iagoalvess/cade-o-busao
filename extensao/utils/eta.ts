@@ -65,8 +65,6 @@ export interface Chegada {
   padraoId: string
   /** índice do ponto (no padrão do ônibus) a que esta chegada se refere */
   indice: number
-  /** pode disparar o aviso: a caminho e antes da zona de chegada (caso 1.5) */
-  avisavel: boolean
 }
 
 // ---------- Geometria ----------
@@ -310,7 +308,6 @@ export function estimarChegadas(
       situacao,
       padraoId: padrao.id,
       indice,
-      avisavel: situacao === 'a-caminho' && leitura.distancia < dist - P.zonaAntesM,
     })
   }
   return chegadas.toSorted((a, b) => a.segundos - b.segundos)
